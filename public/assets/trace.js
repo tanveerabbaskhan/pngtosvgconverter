@@ -288,7 +288,7 @@ function render(){
   setNum('#mNodes',nodes,v=>Math.round(v).toLocaleString());
   setNum('#mColors',vis.length,v=>Math.round(v));
   const png=src.bytes,mx=Math.max(png,bytes,1);
-  $('#barPng').style.width=(png/mx*100)+'%';$('#barSvg').style.width=(bytes/mx*100)+'%';
+  $('#barPng').style.transform='scaleX('+(png/mx)+')';$('#barSvg').style.transform='scaleX('+(bytes/mx)+')';
   const pct=(1-bytes/png)*100;
   $('#mSizeSub').innerHTML=pct>=0
     ?L('smaller','<span class="delta good">{pct}% smaller</span> than the {size} PNG',{pct:pct.toFixed(0),size:fmtBytes(png)})

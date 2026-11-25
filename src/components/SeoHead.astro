@@ -35,7 +35,7 @@ const ld = JSON.stringify(graph(o)).replace(/</g, '\\u003c');
 {v.yandex && <meta name="yandex-verification" content={v.yandex} />}
 {S.ADSENSE && <meta name="google-adsense-account" content={S.ADSENSE} />}
 {S.ADSENSE && <script async src={'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + S.ADSENSE} crossorigin="anonymous"></script>}
-{S.GA4 && <script async src={'https://www.googletagmanager.com/gtag/js?id=' + S.GA4}></script>}
+{S.GA4 && <script is:inline set:html={'window.addEventListener("load",function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=' + S.GA4 + '";document.head.appendChild(s);});'}></script>}
 {S.GA4 && <script is:inline set:html={'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","' + S.GA4 + '");'}></script>}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={S.NAME} />
