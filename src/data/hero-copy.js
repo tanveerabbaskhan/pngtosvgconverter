@@ -1,6 +1,10 @@
 // Optimised H1 tail + one short lead paragraph per page. The H1 always starts with the exact keyword.
 module.exports={
  '':['Turn Any PNG into a Scalable SVG','Convert PNG to SVG online in seconds. This free PNG to SVG converter traces your image into clean vector paths in your browser, with no upload, signup or watermark.'],
+ 'layered-svg-maker':['Split Any Design into Colour Layers','Turn an image into stacked or knockout colour layers, or split an existing SVG by colour — per-layer SVG and DXF, registration marks and batch ZIP, free in your browser.'],
+ 'png-to-svg-for-cricut':['Cut-Ready Layers for Design Space','Convert a PNG into layered SVG sized for your Cricut, with a weedability check at the finished size before you waste vinyl.'],
+ 'png-to-dxf-converter':['Trace Images into Exact-Size DXF','Turn a PNG into closed DXF outlines at exact millimetre size for Silhouette Studio Basic, laser and CNC — with cut, engrave and score layers.'],
+ 'svg-to-dxf-converter':['Exact Size, Layers and Units Kept','Convert SVG to DXF with the physical size declared, layers preserved and a preflight check for open and duplicate paths.'],
  'jpg-to-svg-converter':['Turn Any JPG into Clean, Scalable Vectors','Re-draw a JPG as vector shapes. Compression noise is smoothed first, and everything runs privately in your browser.'],
  'webp-to-svg-converter':['Vectorize WebP and Keep Transparency','Trace a WebP image into scalable SVG paths. Transparent areas stay transparent, and nothing leaves your device.'],
  'gif-to-svg-converter':['Turn a GIF Frame into Flat Vector Art','Convert the first frame of a GIF into flat-color vector layers, with dithering cleaned up for you.'],

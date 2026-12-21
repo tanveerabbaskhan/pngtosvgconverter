@@ -4,6 +4,7 @@ import Crumbs from './Crumbs.astro';
 import Hero from './Hero.astro';
 import RasterTool from './RasterTool.astro';
 import SvgTool from './SvgTool.astro';
+import CutTool from './CutTool.astro';
 import HomeSections from './HomeSections.astro';
 import ToolSections from './ToolSections.astro';
 import Directory from './Directory.astro';
@@ -14,6 +15,7 @@ const { o } = Astro.props;
   : b.type === 'hero' ? <Hero hero={b.data} />
   : b.type === 'rasterTool' ? <RasterTool tool={b.data} />
   : b.type === 'svgTool' ? <SvgTool tool={b.data} />
+  : b.type === 'cutTool' ? <CutTool tool={b.data} />
   : b.type === 'homeSections' ? <HomeSections o={o} d={b.data} />
   : b.type === 'toolSections' ? <ToolSections d={b.data} />
   : b.type === 'directory' ? <Directory dir={b.data} />

@@ -1,0 +1,71 @@
+// English content for /png-to-dxf-converter/ — tracing a raster image into
+// closed DXF cut outlines. Written for this page only (Silhouette Studio
+// Basic first, then laser/CNC), not adapted from the SVG tool pages.
+module.exports = {
+ lead: 'For Silhouette Studio Basic, laser and CNC: trace a PNG into closed cut outlines at the exact width you type, in millimetres or inches. No Designer Edition, no sign-up, nothing uploaded.',
+ desc: 'Turn a PNG into a closed-outline DXF at the exact width you type. Free, no sign-up, nothing uploaded — for Silhouette Studio Basic, laser and CNC.',
+ def: 'A PNG to DXF converter does not wrap your picture in a CAD file. It traces the shapes in the image and writes them as closed polylines on named layers, sized in real millimetres or inches, for a cutter, laser or CNC machine to follow.',
+ how: [
+  ['Read the image', 'Drop in a PNG, JPG or WebP. Transparent pixels count as background, and Remove background clears a plain backdrop so it never becomes a box around your design.', 'Canvas · alpha respected', 'compare:Before|After'],
+  ['Split it into layers', 'Colour mode reduces artwork to 2–8 colours, one DXF layer per colour. Mono mode uses one brightness threshold for stencils and lettering.', 'Colour layers 2–8 · mono threshold', 'pal'],
+  ['Clean the outlines', 'Despeckle drops dust and JPEG flecks; smoothing removes staircase wobble from traced edges. The aim is outlines that hug the artwork without thousands of needless points.', 'Despeckle · smoothing', 'wire'],
+  ['Size it and write the DXF', 'Type the finished width in mm or inches and tag each layer Cut, Engrave or Score — the role goes into the layer name. Download a combined DXF, a per-colour ZIP, or a batch ZIP.', 'Exact width · closed polylines', 'file:DXF|closed outlines']],
+ why: ['Why DXF, and why this trace', [
+  ['Basic edition opens DXF', 'Silhouette Studio Basic, the free edition, opens DXF but not SVG — SVG import needs the paid Designer Edition. DXF is the route from PNG to cut file that costs nothing.'],
+  ['Real size, not pixel size', 'The width you type is the width in the file, units declared. It should import already measuring what you asked for, not at an arbitrary pixel scale to fix by eye.'],
+  ['Checked before you cut', 'The preflight reports outline and node counts, smallest feature in mm at final size, and thin-line warnings — before you waste a sheet of vinyl.']]],
+ pdef: 'Converting takes four steps. The decisions that matter are colour layers or mono, and the finished width; the rest is tuning until outlines look clean.',
+ steps: [
+  ['Add your image', 'Drop a PNG, JPG or WebP, or try the sample first to see layers and preflight.', 'Large, flat-colour originals trace far better than small, blurry ones.'],
+  ['Choose layers or mono', 'Pick 2–8 colour layers, or mono for a logo, stencil or lettering. Tune despeckle and smoothing until edges are clean, detail intact.', 'Tag each layer Cut, Engrave or Score in the layer list.'],
+  ['Type the finished width', 'Enter width in mm or inches, then read the preflight: outlines, nodes, smallest feature at that size, thin-line warnings.', 'Too fine to weed or cut? Simplify the art or size up.'],
+  ['Download and test cut', 'Save the combined DXF, per-colour ZIP, or batch ZIP. Test cut on scrap first.', 'Check the imported size once against the width you typed.']],
+ cdef: 'Settings depend on the image, not the machine. Start from the table, then judge preview and preflight at finished size.',
+ table: {cap: 'PNG to DXF settings by image type', cols: ['Image type', 'Mode', 'Colours', 'Threshold', 'Despeckle', 'Smoothing', 'Watch out for'], rows: [
+  ['One-colour logo', 'Mono', '—', 'Auto', 'Low', 'Medium', 'Thin strokes vanishing'],
+  ['Multi-colour logo', 'Colour layers', 'Match artwork, 2–8', '—', 'Low', 'Medium', 'Similar shades merging'],
+  ['Stencil or silhouette', 'Mono', '—', 'Raise until solid', 'Medium', 'Medium', 'Islands that fall out'],
+  ['Line art or sketch', 'Mono', '—', 'Lower for faint lines', 'High for paper texture', 'Medium', 'Broken, doubled lines'],
+  ['Clipart', 'Colour layers', '3–6', '—', 'Low', 'Medium', 'Gradients splitting oddly'],
+  ['Photo', 'Mono', '—', 'Raise until it reads', 'High', 'High', 'Expect two tones only']]},
+ bars: {title: 'How cleanly each image type traces to DXF', cap: 'Guide, 1 (poor) to 5 (excellent): flat shapes with hard edges trace best; photographs become two-tone stencils, not shaded pictures.', max: 5, unit: '/5', rows: [['Logo or lettering', 5], ['Clipart', 4], ['Line art', 4], ['Stencil shape', 4], ['Photograph', 2]]},
+ sections: [
+  {h: 'Silhouette Studio Basic? This is your format',
+   p: ['The free Basic edition of Silhouette Studio opens DXF files, while opening an SVG needs the paid Designer Edition. That is why this converter exists: trace here, and a PNG becomes a cut file your free software can use.',
+       'In Studio, File → Open the DXF. It arrives as outlines, not coloured fills. Check the size against the width you typed; if import scaled it, set the width once, aspect ratio locked. For multi-colour work, cut one layer at a time, or open the per-colour ZIP files in turn. Set material and blade in the Send panel from Studio’s starting settings, then test cut on scrap — traced lettering can hide a thin stroke that only shows when you weed.']},
+  {h: 'Will it cut at your size? Read the preflight',
+   p: ['A trace can look perfect on screen and fail at 60 mm wide, where comfortable detail becomes hairlines. The preflight works at your final size: outline and node counts, the smallest feature in millimetres, and a warning when lines are thin enough to tear, lift or refuse to weed.',
+       'Treat that warning as a decision: size up, thicken artwork, drop fine detail, or accept a careful weed. High node count? Raise smoothing or despeckle. Outlines are closed, including O and A counters as their own loops.']},
+  {h: 'Cut, engrave or score: give every layer a job',
+   p: ['Colour alone does not tell a machine what to do, so each layer can be tagged Cut, Engrave or Score, written into the DXF layer name. In laser software you then assign power and speed by layer name instead of guessing which outline cuts through and which is only a surface mark.',
+       'Colours cap at eight on purpose: DXF layer colours use a fixed 255-code palette, and unlimited colours make hundreds of near-identical layers software maps badly. Prefer colours separately? Take the per-colour ZIP.']},
+  {h: 'Kerf: why press-fit joints come out loose',
+   p: ['Kerf is the width of material the beam or bit removes as it travels. A slot drawn exactly as wide as its tab ends up wider than drawn, and the joint wobbles. The fix is an offset — cut paths out, holes in — by about half the kerf.',
+       'As ranges to test from, many desktop lasers remove roughly 0.1–0.3 mm in thin plywood or acrylic; a CNC router removes its full bit diameter. Machine, material and speed move the real number, so cut a test joint, measure it, and offset in your laser or CAM software. For Silhouette vinyl, kerf is usually negligible.']},
+  {h: 'Photos: stencil here, engraving elsewhere',
+   p: ['A photograph has no outlines, only gradual tones, so a DXF from one is always a simplification. Mono mode with the threshold raised until the subject reads gives a two-tone stencil — strong for a portrait sign or spray template, honest about what it is. Raise despeckle and smoothing so skin texture does not become confetti.',
+       'Want a shaded photo engraved? Do not force it through DXF — laser software engraves photos as raster, varying power pixel by pixel. Cut paths here; shading there.']},
+  {h: 'Laser, CNC router and plasma notes',
+   p: ['For laser work, closed outlines on named layers import cleanly into LightBurn and similar software: set each layer to line, fill or score there, using the role names as your map, and preview before running. For CNC, you get exact-size profiles and holes to build toolpaths from.',
+       'Know the boundary: geometry, not machining instructions. Lead-ins, pierce points, tabs and tool offsets belong to CAM — for plasma, pierce placement decides whether an edge survives.']},
+  {h: 'Troubleshooting traced DXF files',
+   p: ['Most bad cut files trace back to the source image or one setting. Match the symptom before re-tracing at random:'],
+   table: {cap: 'Common DXF tracing problems and fixes', cols: ['Symptom', 'Likely cause', 'Fix'], rows: [
+    ['Box around the design', 'Background traced as a shape', 'Remove background on, or use a transparent PNG'],
+    ['Thin lines missing', 'Threshold too high, or too fine at final size', 'Lower threshold; check smallest-feature readout'],
+    ['Shapes merged', 'Too few colours, threshold swallowing gaps', 'Add a colour layer, or move threshold the other way'],
+    ['Jagged, slow cutting', 'Too many nodes from a noisy source', 'Raise smoothing and despeckle; re-check node count'],
+    ['Wrong size on import', 'Software import scale differs', 'Confirm units, set width once in your software'],
+    ['Stencil centres fall out', 'Islands like the middle of an O', 'Add bridges, or choose a stencil font'],
+    ['White parts missing', 'White artwork on transparency', 'Use a dark background, or invert first']]}},
+  {h: 'Choosing the right converter',
+   p: ['Already have a vector? Skip tracing via the <a href="../svg-to-dxf-converter/">SVG to DXF Converter</a>, which converts existing paths. On Cricut, Design Space wants layered SVG: use <a href="../png-to-svg-for-cricut/">PNG to SVG for Cricut</a>. Clean artwork first with the <a href="../black-and-white-image-to-svg-converter/">Black and White Image to SVG Converter</a> or the <a href="../outline-image-to-svg-converter/">Outline Image to SVG Converter</a> for contours, then return here for exact-size DXF.']}],
+ faq: [
+  ['Does this work in Silhouette Studio Basic without Designer Edition?', 'Yes — that is the point of the format. Basic opens DXF, while SVG import is a Designer Edition feature. Open the DXF in Studio, check the size, and cut.'],
+  ['What size will the DXF be?', 'The width you type, in mm or inches, units declared in the file; height follows the image proportions. If your software imports at a different scale, set the width once there, aspect ratio locked.'],
+  ['Are outlines closed, including holes in letters?', 'Yes. Shapes are closed polylines, and counters like the centre of an O or A are their own closed loops, so cutters and CAM software see complete profiles.'],
+  ['Can I convert a photo to DXF?', 'As a two-tone stencil, yes: mono mode, threshold raised until the subject reads. For a shaded engraved photo, load the picture as a raster in laser software instead.'],
+  ['How do colour layers and ZIP downloads work?', 'One layer per colour, capped at eight, each taggable Cut, Engrave or Score in its name. Download a combined DXF, a ZIP with one DXF per colour, or batch several images into one ZIP.'],
+  ['Which image formats can I use?', 'PNG, JPG and WebP. PNG traces cleanest — no compression noise, and transparency is respected. JPG suits flat artwork but may need more despeckle at edges.'],
+  ['Is it free, and are my images uploaded?', 'Free, no sign-up, and tracing happens in your browser, so images are not uploaded. That makes it safe for client logos and unreleased designs.']]
+};

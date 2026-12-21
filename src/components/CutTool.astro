@@ -1,0 +1,145 @@
+---
+// Cut/DXF tool UI (layered SVG, Cricut, SVG->DXF, PNG->DXF).
+// Behaviour lives in /assets/cuttools.js + /assets/cutcore.js.
+const { tool } = Astro.props;
+const { id, ui, h2, unit } = tool;
+const isSvgIn = id === 'svg-to-dxf-converter';
+const isImage = !isSvgIn;
+const dropText = id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dropSvg : ui.dropImage;
+---
+<section class="tool" id="converter" aria-labelledby="h-tool"><h2 class="sr-only" id="h-tool">{h2}</h2>
+  <div class="wrap conv-wrap">
+    <div class="card conv" data-cut-tool={id}>
+      <h3 class="lbl"><b>1</b>{ui.step1}</h3>
+      <div class="drop" id="cutDrop" role="button" tabindex="0" aria-label={dropText}>
+        <div class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 20h16"/></svg></div>
+        <div class="dtxt">
+          <b>{dropText}</b>
+          <span>{ui.paste}</span>
+          <div class="samples" onclick="event.stopPropagation()">{ui.sample}
+            <button type="button" id="cutSample">{ui.trySample}</button>
+          </div>
+          {id !== 'png-to-svg-for-cricut' && <span class="cut-batchnote">{ui.batchNote}</span>}
+        </div>
+        <button class="btn primary" id="cutChoose" type="button">{ui.choose}</button>
+      </div>
+      {isSvgIn && (
+        <details class="adv cut-paste">
+          <summary>{ui.pasteCode}</summary>
+          <label class="sr-only" for="cutPaste">{ui.pasteCode}</label>
+          <textarea id="cutPaste" rows="5" dir="ltr" placeholder={ui.pastePlaceholder}></textarea>
+          <button class="btn" id="cutLoadCode" type="button">{ui.loadCode}</button>
+        </details>
+      )}
+
+      <div class="opts">
+        <h3 class="lbl"><b>2</b>{ui.step2}</h3>
+        <div class="opts-grid">
+          {isImage && (
+            <div class="og controls">
+              {id === 'png-to-dxf-converter' && (
+                <div class="seg" id="cutMode" role="group" aria-label={ui.layerMode}>
+                  <button type="button" data-m="color" class="on">{ui.colorMode}</button>
+                  <button type="button" data-m="mono">{ui.monoMode}</button>
+                </div>
+              )}
+              <div class="row" id="cutColorsRow"><label for="cutColors">{ui.colors} <output id="cutColorsOut"></output></label>
+                <input type="range" id="cutColors" min="2" max={id === 'layered-svg-maker' ? 12 : 8} step="1" value={id === 'png-to-svg-for-cricut' ? 5 : 6}></div>
+              {id === 'png-to-dxf-converter' && (
+                <div class="row off" id="cutThreshRow"><label for="cutThresh">{ui.threshold} <output id="cutThreshOut"></output></label>
+                  <input type="range" id="cutThresh" min="40" max="230" step="1" value="150"></div>
+              )}
+              <div class="row"><label for="cutSmooth">{ui.smoothing} <output id="cutSmoothOut"></output></label>
+                <input type="range" id="cutSmooth" min="0" max="100" step="1" value="50"></div>
+              <div class="row"><label for="cutSpeck">{ui.despeckle} <output id="cutSpeckOut"></output></label>
+                <input type="range" id="cutSpeck" min="0" max="120" step="1" value="14"></div>
+            </div>
+          )}
+          <div class="og">
+            {(id === 'layered-svg-maker' || id === 'png-to-svg-for-cricut') && (
+              <>
+                <h4>{ui.layerMode}</h4>
+                <div class="seg" id="cutStack" role="group" aria-label={ui.layerMode}>
+                  <button type="button" data-s="stacked" class="on">{ui.stacked}</button>
+                  <button type="button" data-s="knockout">{id === 'png-to-svg-for-cricut' ? ui.sliced : ui.knockout}</button>
+                </div>
+              </>
+            )}
+            {isImage && (
+              <div class="row inline">
+                <label style="margin:0" for="cutRmbg">{ui.removeBg}<small>{ui.removeBgSub}</small></label>
+                <span class="switch"><input type="checkbox" id="cutRmbg" checked><i></i></span>
+              </div>
+            )}
+            {(id === 'layered-svg-maker' || id === 'png-to-svg-for-cricut') && (
+              <div class="row inline">
+                <label style="margin:0" for="cutReg">{ui.regMarks}<small>{ui.regMarksSub}</small></label>
+                <span class="switch"><input type="checkbox" id="cutReg"><i></i></span>
+              </div>
+            )}
+            {id === 'png-to-svg-for-cricut' && (
+              <div class="row"><label for="cutMachine">{ui.machine}</label>
+                <select id="cutMachine">
+                  <option value="joy">{ui.machineJoy}</option>
+                  <option value="explore" selected>{ui.machineExplore}</option>
+                  <option value="maker">{ui.machineMaker}</option>
+                  <option value="custom">{ui.machineCustom}</option>
+                </select></div>
+            )}
+            {isSvgIn && (
+              <div class="row"><label for="cutDpi">{ui.dpi}<small>{ui.dpiNote}</small></label>
+                <select id="cutDpi"><option value="96" selected>96</option><option value="72">72</option><option value="90">90</option></select></div>
+            )}
+          </div>
+          <div class="og controls">
+            <div class="row"><label for="cutWidth">{ui.width}</label>
+              <span class="cut-size"><input type="number" id="cutWidth" min="1" step="any" value={unit === 'in' ? 8 : unit === 'cm' ? 20 : 200}>
+              <label class="sr-only" for="cutUnit">{ui.unit}</label>
+              <select id="cutUnit">
+                <option value="mm" selected={unit === 'mm'}>mm</option>
+                <option value="cm" selected={unit === 'cm'}>cm</option>
+                <option value="in" selected={unit === 'in'}>in</option>
+              </select></span>
+              <small>{ui.height}: <output id="cutHeight">–</output> · {ui.sizeNote}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="out">
+        <h3 class="lbl"><b>3</b>{ui.step3}</h3>
+        <div class="ws-bar">
+          <div class="file"><span class="live"><i></i>{ui.preview}</span>
+            <div><b id="cutFname">{ui.noFile}</b><small id="cutFmeta"></small></div>
+          </div>
+          <div class="out-actions">
+            {(id === 'layered-svg-maker' || id === 'png-to-svg-for-cricut') &&
+              <button class="btn primary" id="cutDlSvg" type="button">{ui.downloadSvg}</button>}
+            <button class="btn" id="cutDlDxf" type="button">{ui.downloadDxf}</button>
+            <button class="btn" id="cutDlZip" type="button">{ui.downloadZip}</button>
+            {id !== 'png-to-svg-for-cricut' &&
+              <button class="btn" id="cutDlBatch" type="button" hidden>{ui.downloadBatch}</button>}
+          </div>
+        </div>
+        <div class="viewer cut-viewer" id="cutViewer">
+          <div class="pane vec"><div class="stage" id="cutStage" role="img" aria-label={ui.preview}></div></div>
+        </div>
+        <div class="metrics m3">
+          <div class="tile"><div class="k">{ui.layers}</div><div class="v" id="cutMLayers">–</div></div>
+          <div class="tile"><div class="k">{ui.paths}</div><div class="v" id="cutMPaths">–</div></div>
+          <div class="tile"><div class="k">{ui.nodes}</div><div class="v" id="cutMNodes">–</div></div>
+        </div>
+        <div class="ws-lower">
+          <div class="card panel">
+            <div class="panel-h"><h4>{ui.layers}</h4></div>
+            <div class="layers" id="cutLayers"></div>
+          </div>
+          <div class="card panel">
+            <div class="panel-h"><h4>{ui.preflight}</h4></div>
+            <div id="cutCheck" class="cut-check" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

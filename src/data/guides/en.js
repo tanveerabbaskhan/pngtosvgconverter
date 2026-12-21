@@ -58,6 +58,8 @@ module.exports = {
       ['Logo to SVG converter', '/logo-to-svg-converter/'],
       ['Transparent image to SVG converter', '/transparent-image-to-svg-converter/'],
       ['How to reduce SVG nodes', '/guides/how-to-reduce-svg-nodes/'],
+      ['PNG to SVG for Cricut (layered cut file)', '/png-to-svg-for-cricut/'],
+      ['Layered SVG maker', '/layered-svg-maker/'],
     ],
   },
   compare: {

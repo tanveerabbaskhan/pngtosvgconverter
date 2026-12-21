@@ -1,6 +1,6 @@
 # pngtosvgconverter.com (Astro)
 
-Static Astro site in 17 languages, 867 pages (17 locales × 51: the home page, 42 tool pages, 3 guide/compare pages and 5 static pages per language), plus 404, robots, llms and the sitemaps. Guide/compare pages (restored 2026-12-21): `/guides/how-to-convert-png-to-svg/`, `/compare/png-vs-svg/`, `/guides/how-to-reduce-svg-nodes/` — content in `src/data/guides/<locale>.js`, written per page and per language, not templated. English is the default (no URL prefix); other languages live under `/<locale>/`.
+Static Astro site in 17 languages, 935 pages (17 locales × 55: the home page, 46 tool pages, 3 guide/compare pages and 5 static pages per language), plus 404, robots, llms and the sitemaps. Guide/compare pages (restored 2026-12-21): `/guides/how-to-convert-png-to-svg/`, `/compare/png-vs-svg/`, `/guides/how-to-reduce-svg-nodes/` — content in `src/data/guides/<locale>.js`, written per page and per language, not templated. English is the default (no URL prefix); other languages live under `/<locale>/`.
 
 Languages: en, hi, es, ru, fr, de, it, pt, ja, ko, ms, pl, id, ar (right-to-left), bg, tr, sv.
 Bengali (`bn`) was removed from the site and its data files were deleted (see "Bengali").
@@ -35,7 +35,7 @@ Run `npm run build` before `verify` / `audit`; both read `dist/`. `audit` also w
 | `src/data/i18n/<loc>.js` | homepage and interface dictionary per locale |
 | `src/data/i18n/svg/<loc>.js`, `<loc>-copy.js` | labels and copy for the 18 SVG tools |
 | `src/data/i18n/static/<loc>.js` | about, contact, terms, privacy, sitemap |
-| `src/data/i18n/tools/<loc>-content-1..9.js` | long-form text for the 42 tool pages (auto-loaded by `tool-translations.js`) |
+| `src/data/i18n/tools/<loc>-content-1..9.js` | long-form text for the 42 original tool pages (`<loc>-content-10.js` holds the 4 cut/DXF tools) (auto-loaded by `tool-translations.js`) |
 | `src/data/i18n/sub-ui.js`, `sub-ui-<loc>.js` | section headings, chart labels and control labels used inside the long-form sections |
 | `src/data/*.js` | tool list (`pages.js`), English long-form content, directory, hero copy, JSON-LD graph helpers |
 | `public/assets/` | browser scripts and CSS (`trace.js`, `svgtools.js`, `site.js`, `dir.js`, `hero.js`, `style.css`) |
@@ -59,6 +59,10 @@ Browser check done in the preview pane: Arabic right-to-left layout and the lang
 ### Bengali
 
 Removed from the site on request and its data files deleted. To add it back, follow "Adding a language" (it needs every file listed there, from scratch).
+
+## Cut / DXF tools (added 2026-12-21)
+
+`/layered-svg-maker/`, `/png-to-svg-for-cricut/`, `/svg-to-dxf-converter/`, `/png-to-dxf-converter/` in all 17 languages (site total 47 tools incl. homepage). Engine: `public/assets/cutcore.js` (tracing, SVG parsing, DXF writer with declared units, store-method ZIP; also Node-loadable) + `public/assets/cuttools.js` UI + `src/components/CutTool.astro`. English content in `src/data/content-cut-*.js`, localised in `src/data/i18n/tools/<loc>-content-10.js`, UI strings in `src/data/i18n/cut-ui.js` + `cut-ui-<loc>.js`, names in `cut-names-*.js`. Content is per-tool/per-language adapted from competitor-gap blueprints, not templated; German layered page is Plotter-led. Tests: `node scripts/test-cutcore.mjs`. HEIC is deliberately not claimed (no decoder shipped).
 
 ## Known gaps
 

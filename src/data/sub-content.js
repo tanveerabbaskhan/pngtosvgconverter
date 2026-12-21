@@ -3,6 +3,9 @@ const subUi=require('./i18n/sub-ui');
 const raster=Object.assign({},require('./content-raster'),require('./content-raster2'));
 const svgc=require('./content-svg');
 const CONTENT=Object.assign({},raster,svgc);
+for(const [slug,file] of [['layered-svg-maker','content-cut-layered'],['png-to-svg-for-cricut','content-cut-cricut'],['svg-to-dxf-converter','content-cut-svgdxf'],['png-to-dxf-converter','content-cut-pngdxf']]){
+  try{CONTENT[slug]=require('./'+file)}catch(e){console.warn('MISSING CUT CONTENT',slug)}
+}
 
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // escape text but keep our own <a href> links
@@ -44,6 +47,8 @@ function art(spec,p){
 
 /* ------------------------------------------------------------ process mock visuals (labelled per page) */
 const CTL={
+ 'layered-svg-maker':['Colours','Stacked / knockout','Registration marks'],'png-to-svg-for-cricut':['Colours','Cut width','Weed check'],
+ 'svg-to-dxf-converter':['Exact width','DPI','Preflight'],'png-to-dxf-converter':['Layers','Exact width','Role tags'],
  'svg-compressor':['Precision','Whitespace','Metadata'],'svg-optimizer':['Precision','Comments','Colors'],'svg-minifier':['Whitespace','Comments','Precision'],
  'svg-resizer':['Width','Height','Scale'],'svg-cropper':['X / Y','Width','Aspect'],'svg-color-changer':['Hue shift','Invert','Grayscale'],
  'svg-background-remover':['Candidates','Root style','Backdrop'],'svg-viewer':['Zoom','Background','Pan'],'svg-to-base64-converter':['Encoding','Wrapper','Minify'],
@@ -74,7 +79,11 @@ function parts(p,translated,locale='en'){
   const L10=x=>loc?subUi.apply(x,locale,kw):x;
   const procArts=[mDrop(dropLabel),mTune(ctl),art(p.group==='raster'?'compare:Original|SVG':'compare:Before|After',p),mFile(outFmt,p.slug.replace(/-converter$/,'')+'.'+(outFmt.toLowerCase()))].map(L10);
   const best=[...c.bars.rows].sort((a,b)=>b[1]-a[1]),isRating=(c.bars.unit===undefined);
-  return {kw,c,L:loc?subUi.map(locale,kw):{},stages:c.how.map(([h,d,tech,a])=>({h,d,tech,art:L10(art(a,p))})),procArts,bars:L10(barsFig(p,c.bars)),isRating,bestFirst:best[0][0],bestLast:best[best.length-1][0],faq:c.faq.map(([q,a])=>[q,rich(a)])};
+  return {kw,c,L:loc?subUi.map(locale,kw):{},stages:c.how.map(([h,d,tech,a])=>({h,d,tech,art:L10(art(a,p))})),procArts,bars:L10(barsFig(p,c.bars)),isRating,bestFirst:best[0][0],bestLast:best[best.length-1][0],faq:c.faq.map(([q,a])=>[q,rich(a)]),
+    sections:(c.sections||[]).map(sec=>({h:sec.h,
+      p:(sec.p||[]).map(x=>rich(x).replace(/href="\/(?!\w\w\/)/g,'href="'+(locale==='en'?'/':'/'+locale+'/'))),
+      list:(sec.list||[]).map(x=>rich(x).replace(/href="\/(?!\w\w\/)/g,'href="'+(locale==='en'?'/':'/'+locale+'/'))),
+      table:sec.table||null}))};
 }
 function graph(p,url,desc){
   const c=CONTENT[p.slug];

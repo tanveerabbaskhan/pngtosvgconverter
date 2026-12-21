@@ -59,6 +59,13 @@ const slugs=['jpg-to-svg-converter','webp-to-svg-converter','gif-to-svg-converte
 const exps=['svg-to-png-converter','svg-to-jpg-converter','svg-to-webp-converter','svg-to-pdf-converter','svg-to-ico-converter'],expF=['PNG','JPG','WebP','PDF','ICO'];
 const utils=['svg-compressor','svg-optimizer','svg-resizer','svg-cropper','svg-color-changer','svg-background-remover','svg-viewer','svg-to-base64-converter','svg-code-formatter','svg-minifier','svg-metadata-remover','svg-validator','svg-to-data-uri-converter'];
 const fill=(p,x)=>p.replace('{x}',x);
+// Cut/DXF tools: hand-written names per locale (adapted, not pattern-generated).
+const CUT={
+ en:{'layered-svg-maker':'Layered SVG Maker','png-to-svg-for-cricut':'PNG to SVG for Cricut','png-to-dxf-converter':'PNG to DXF Converter','svg-to-dxf-converter':'SVG to DXF Converter'},
+};
+try{const fs=require('fs'),path=require('path');
+for(const f of fs.readdirSync(__dirname).filter(f=>/^cut-names-.*\.js$/.test(f)))Object.assign(CUT,require(path.join(__dirname,f)));
+}catch(e){}
 function names(loc){
   const d=L[loc];if(!d)return null;const o={};
   o['']=fill(d.pat,'PNG');
@@ -69,7 +76,8 @@ function names(loc){
   o['raster-to-vector-converter']=fill(d.vec,d.n[17]);
   exps.forEach((s,i)=>o[s]=fill(d.exp,expF[i]));
   utils.forEach((s,i)=>o[s]=d.u[i]);
+  Object.assign(o,CUT[loc]||CUT.en);
   return o;
 }
-module.exports={names,locales:Object.keys(L),slugs:['',...slugs,'photo-to-vector-converter','raster-to-vector-converter',...exps,...utils]};
+module.exports={names,locales:Object.keys(L),slugs:['',...slugs,'photo-to-vector-converter','raster-to-vector-converter','layered-svg-maker','png-to-svg-for-cricut','png-to-dxf-converter','svg-to-dxf-converter',...exps,...utils]};
 module.exports.img={en:'image',es:'imagen',pl:'obraz',fr:'image',de:'Bild',it:'immagine',pt:'imagem',ru:'изображение',tr:'görsel',sv:'bild',id:'gambar',ms:'imej',bg:'изображение',hi:'इमेज',ja:'画像',ko:'이미지',ar:'صورة'};

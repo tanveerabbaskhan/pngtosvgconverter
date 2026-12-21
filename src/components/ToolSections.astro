@@ -41,6 +41,24 @@ const t = (s) => (Object.prototype.hasOwnProperty.call(L, s) ? L[s] : s);
   </tbody></table></div>
 </div></section>
 
+{d.sections && d.sections.length > 0 && (
+<section class="block sx" id="deep-dive"><div class="wrap">
+  {d.sections.map((sec) => (
+    <div class="sx-deep">
+      <h2 class="title">{sec.h}</h2>
+      {sec.p.map((para) => <p class="sx-def" set:html={para}></p>)}
+      {sec.list.length > 0 && <ul class="sx-checks">{sec.list.map((li) => <li set:html={li}></li>)}</ul>}
+      {sec.table && (
+        <div class="sx-tblwrap"><table class="sx-tbl"><caption>{sec.table.cap}</caption>
+          <thead><tr>{sec.table.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{sec.table.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((x) => <td>{x}</td>)}</tr>)}</tbody>
+        </table></div>
+      )}
+    </div>
+  ))}
+</div></section>
+)}
+
 <section class="block sx" id="faq" aria-labelledby="h-faq"><div class="wrap">
   <header class="sx-h"><p class="eyebrow">{t('Answers')}</p><h2 class="title" id="h-faq">{t(kw + ' FAQ')}</h2><p class="sx-def">{t('Questions people ask about the ' + kw + ', answered for this specific use case.')}</p></header>
   <div class="sx-faq sx-faq1"><section class="sx-fg sx-fg2" aria-label={t(kw + ' questions')}>{d.faq.map(([q, a], i) => (

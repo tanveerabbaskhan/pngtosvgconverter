@@ -17,6 +17,7 @@ const SP=require('./static-pages');
 const EN=require('./i18n/en');
 const NAMES_I18N=require('./i18n/tool-names');
 const toolTranslations=require('./tool-translations');
+const CUT_UI=require('./i18n/cut-ui');
 
 const badge=p=>p.kw.replace(/ to .*/,'');
 // SEO title pattern per locale: Free + tool name + Online, localised word order.
@@ -54,6 +55,11 @@ function svgTool(p){
   return '<!--@@STOOL@@-->';
 }
 
+function cutToolBlock(p,loc,name){
+  const unit=loc==='en'?'in':['de','fr','es','it','pt'].includes(loc)?'cm':'mm';
+  PEND.ctool={id:p.slug,ui:{...CUT_UI.en,...(CUT_UI[loc]||{})},h2:name||p.kw,unit};
+  return '<!--@@CTOOL@@-->';
+}
 function pageJson(p){
   let o;
   if(p.group==='raster')o={subject:p.main?undefined:p.subject,hero:p.main?p.subject:undefined,post:p.post,params:p.params,preset:p.preset,sampleName:p.sampleName};
@@ -62,7 +68,14 @@ function pageJson(p){
 }
 const stripA=s=>s.replace(/<a [^>]*>/g,'').replace(/<\/a>/g,'');
 
-function toolScripts(r,p,T,withDir){
+function toolScripts(r,p,T,withDir,loc='en'){
+  if(p&&p.custom){
+    return `<script>window.CUTUI=${JSON.stringify({...CUT_UI.en,...(CUT_UI[loc]||{})}).replace(/</g,'\\u003c')};window.PAGE=${JSON.stringify({tool:p.slug})};</script>
+<script src="${r}assets/site.js" defer></script>
+<script>(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.src='${r}assets/dir.js';document.body.appendChild(s)}var el=document.getElementById('all');if(el&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load()}},{rootMargin:'700px'});io.observe(el)}else load()})();</script>
+<script src="${r}assets/cutcore.js" defer></script>
+<script src="${r}assets/cuttools.js" defer></script>`;
+  }
   const sc=p&&p.group!=='raster'?'svgtools':'trace';
   return `<script>window.I18N=${JSON.stringify(T.js).replace(/</g,'\\u003c')};window.PAGE=${p?pageJson(p):'{}'};</script>
 <script src="${r}assets/site.js" defer></script>
@@ -75,15 +88,15 @@ const written=[];
 function write(rel,content){OUT.push({file:rel,text:content});written.push(rel)}
 function page(rel,o){
   if(o.main){
-    const data={HERO:PEND.hero,CRUMB:PEND.crumb,RTOOL:PEND.rtool,STOOL:PEND.stool,HOME:PEND.home,SECTIONS:PEND.sections,DIR:LASTDIR};
-    const kind={HERO:'hero',CRUMB:'crumbs',RTOOL:'rasterTool',STOOL:'svgTool',HOME:'homeSections',SECTIONS:'toolSections',DIR:'directory'};
+    const data={HERO:PEND.hero,CRUMB:PEND.crumb,RTOOL:PEND.rtool,STOOL:PEND.stool,CTOOL:PEND.ctool,HOME:PEND.home,SECTIONS:PEND.sections,DIR:LASTDIR};
+    const kind={HERO:'hero',CRUMB:'crumbs',RTOOL:'rasterTool',STOOL:'svgTool',CTOOL:'cutTool',HOME:'homeSections',SECTIONS:'toolSections',DIR:'directory'};
     o.blocks=[];
     for(const part of o.main.split(/<!--@@([A-Z]+)@@-->/)){}
     const re=/<!--@@([A-Z]+)@@-->/g;let m;
     while((m=re.exec(o.main))){o.blocks.push({type:kind[m[1]],data:data[m[1]]})}
     delete o.main;
   }
-  PEND.hero=PEND.crumb=PEND.rtool=PEND.stool=PEND.home=PEND.sections=null;LASTDIR=null;
+  PEND.hero=PEND.crumb=PEND.rtool=PEND.stool=PEND.ctool=PEND.home=PEND.sections=null;LASTDIR=null;
   OUT.push({file:rel,o});written.push(rel);
 }
 
@@ -105,16 +118,16 @@ function homePage(loc){
 function toolPage(p){
   const T=EN,r='../',url=urlOf('/'+p.slug+'/');
   const art=/^(AVIF|ICO|icon|outline)/.test(p.inL||'')?'an ':'a ';
-  const desc=p.group==='raster'?`${p.kw} — convert ${p.inL==='image'?'any image':art+p.inL} to clean, scalable SVG with a live preview. Free, private, runs in your browser.`
+  const desc=p.custom&&subContent.CONTENT[p.slug]?subContent.CONTENT[p.slug].desc:p.group==='raster'?`${p.kw} — convert ${p.inL==='image'?'any image':art+p.inL} to clean, scalable SVG with a live preview. Free, private, runs in your browser.`
     :p.group==='export'?`${p.kw} — render your SVG as ${p.fmt} at any size with a live preview. Free, private, runs in your browser.`
     :`${p.kw} — free online tool with a live visual preview. Private, runs entirely in your browser.`;
   const hero=heroMark({kw:p.kw,tail:heroCopy[p.slug][0],lead:heroCopy[p.slug][1],sub:true});
-  const tool=p.group==='raster'?rasterTool(p,T):svgTool(p);
+  const tool=p.custom?cutToolBlock(p,'en',p.kw):p.group==='raster'?rasterTool(p,T):svgTool(p);
   const c=subContent.CONTENT[p.slug];
-  const o={locale:'en',T,path:'/'+p.slug+'/',r,base:r,kind:'tool',alt:toolTranslations.locales(p.slug).length>1,title:seoTitle('en',p.kw),desc,hue:p.hue,homeHref:'../',uploadBtn:p.group==='raster'?'Upload image':'Upload SVG',
+  const o={locale:'en',T,path:'/'+p.slug+'/',r,base:r,kind:'tool',alt:toolTranslations.locales(p.slug).length>1,title:seoTitle('en',p.kw),desc,hue:p.hue,homeHref:'../',uploadBtn:p.slug==='svg-to-dxf-converter'?'Upload SVG':'Upload image',
     crumbs:[{name:S.NAME,url:DOMAIN+'/'},{name:p.kw,url}],app:{name:p.kw,desc},faq:c.faq.map(([q,a])=>({q,a:stripA(a)})),faqName:p.kw+' FAQ',itemList:dirModule.itemList(),directory:true,
     main:`${crumbMark(r,p.kw)}\n${hero}\n${tool}\n${(PEND.sections=subContent.parts(p),'<!--@@SECTIONS@@-->')}\n${dirModule.html(p,r,T,true)}`,
-    afterFooter:`<input type="file" id="file" accept="${p.group==='raster'?'image/*':'.svg,image/svg+xml,text/plain'}" hidden>`,scripts:toolScripts(r,p,T)};
+    afterFooter:`<input type="file" id="file" accept="${p.group==='raster'?'image/*':'.svg,image/svg+xml,text/plain'}" hidden>`,scripts:toolScripts(r,p,T,false,'en')};
   page(`${p.slug}/index.html`,o);
 }
 
@@ -122,13 +135,13 @@ function translatedSvgPage(p,loc,tr,base,r,pagePath,url){
   const D=toolTranslations.dict(loc);
   const T={...base,js:{...base.js,svg:D}};
   const pdesc=(base.svgCopy&&base.svgCopy[p.group==='export'?'export':'util'])||'';
-  const name=tr.title,lead=tr.lead||(base.svgCopy?base.svgCopy.lead(name):base.lead),desc=(tr.desc||lead);
+  const name=tr.title,lead=(tr.content&&tr.content.lead)||tr.lead||(base.svgCopy?base.svgCopy.lead(name):base.lead),desc=(tr.content&&tr.content.desc)||tr.desc||lead;
   const fit=t=>{const a=[...t];return a.length<=160?t:a.slice(0,157).join('').replace(/s+S*$/,'')+'…'};
-  const tool=svgTool(p);PEND.stool.dict=D;PEND.stool.h2=name;
+  const tool=p.custom?cutToolBlock(p,loc,name):svgTool(p);if(PEND.stool){PEND.stool.dict=D;PEND.stool.h2=name}
   const content=tr.content?(PEND.sections=subContent.parts({...p,kw:name},tr.content,loc),'<!--@@SECTIONS@@-->'):'';
   const dir=dirModule.html(p,r,T,false,loc);
   const faq=tr.content?tr.content.faq.map(([q,a])=>({q,a})):[];
-  const o={locale:loc,T,path:pagePath,r,base:r,kind:'tool',alt:true,title:seoTitle(loc,name),desc:fit(desc),hue:p.hue,homeHref:'/'+loc+'/',uploadBtn:(D['Upload SVG']||'Upload SVG'),crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name,url}],app:{name,desc:fit(desc)},faq,faqName:T.faq.title,itemList:dirModule.itemList(),directory:true,main:`${crumbMark('/'+loc+'/',name)}${heroMark({h1:name,lead,sub:true})}${tool}${content}${dir}`,afterFooter:`<input type="file" id="file" accept="${p.group==='raster'?'image/*':'.svg,image/svg+xml,text/plain'}" hidden>`,scripts:toolScripts(r,p,T)};
+  const o={locale:loc,T,path:pagePath,r,base:r,kind:'tool',alt:true,title:seoTitle(loc,name),desc:fit(desc),hue:p.hue,homeHref:'/'+loc+'/',uploadBtn:(D['Upload SVG']||'Upload SVG'),crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name,url}],app:{name,desc:fit(desc)},faq,faqName:T.faq.title,itemList:dirModule.itemList(),directory:true,main:`${crumbMark('/'+loc+'/',name)}${heroMark({h1:name,lead,sub:true})}${tool}${content}${dir}`,afterFooter:`<input type="file" id="file" accept="${p.group==='raster'?'image/*':'.svg,image/svg+xml,text/plain'}" hidden>`,scripts:toolScripts(r,p,T,false,loc)};
   page(`${loc}/${p.slug}/index.html`,o);
 }
 function translatedToolPage(p,loc,tr){
@@ -141,13 +154,13 @@ function translatedToolPage(p,loc,tr){
   const chipL=fmt||tr.input?base.ui.chipL.replace('PNG',input):base.ui.chipL.replace(/s*·s*PNG/,'');
   const T={...base,ui:{...base.ui,toolH2:tr.title,drop:tr.drop||sw(base.ui.drop),chipL,legPng:sw(base.ui.legPng)},js:{...base.js,smaller:sw(base.js.smaller),larger:sw(base.js.larger)}};
   const fit=(t,n)=>{if([...t].length<=n)return t;const parts=t.match(/[^.。।!?]+[.。।!?]?s*/g)||[t];let o='';for(const x of parts){if([...(o+x).trim()].length>n)break;o+=x}o=o.trim();if(o)return o;return [...t].slice(0,n-1).join('').replace(/s+S*$/,'')+'…'};
-  const lead=tr.lead||sw(base.lead),desc=fit(tr.desc||sw(base.meta.desc),160);
+  const lead=(tr.content&&tr.content.lead)||tr.lead||sw(base.lead),desc=fit((tr.content&&tr.content.desc)||tr.desc||sw(base.meta.desc),160);
   const content=tr.content?(PEND.sections=subContent.parts({...p,kw:tr.title},tr.content,loc),'<!--@@SECTIONS@@-->'):'';
   const dir=dirModule.html(p,r,T,false,loc);
-  let tool=rasterTool({...p,main:true},T);
-  if(fmt||tr.input)PEND.rtool.barPng=input;
+  let tool=p.custom?cutToolBlock(p,loc,tr.title):rasterTool({...p,main:true},T);
+  if(!p.custom&&(fmt||tr.input))PEND.rtool.barPng=input;
   const faq=tr.content?tr.content.faq.map(([q,a])=>({q,a})):[];
-  const o={locale:loc,T,path:pagePath,r,base:r,kind:'tool',alt:true,title:seoTitle(loc,tr.title),desc,hue:p.hue,homeHref:'/'+loc+'/',uploadBtn:T.nav.upload,crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name:tr.title,url}],app:{name:tr.title,desc},faq,faqName:T.faq.title,itemList:dirModule.itemList(),directory:true,main:`${crumbMark('/'+loc+'/',tr.title)}${heroMark({h1:tr.title,lead,sub:true})}${tool}${content}${dir}`,afterFooter:'<input type="file" id="file" accept="image/*" hidden>',scripts:toolScripts(r,p,T)};
+  const o={locale:loc,T,path:pagePath,r,base:r,kind:'tool',alt:true,title:seoTitle(loc,tr.title),desc,hue:p.hue,homeHref:'/'+loc+'/',uploadBtn:T.nav.upload,crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name:tr.title,url}],app:{name:tr.title,desc},faq,faqName:T.faq.title,itemList:dirModule.itemList(),directory:true,main:`${crumbMark('/'+loc+'/',tr.title)}${heroMark({h1:tr.title,lead,sub:true})}${tool}${content}${dir}`,afterFooter:'<input type="file" id="file" accept="image/*" hidden>',scripts:toolScripts(r,p,T,false,loc)};
   page(`${loc}/${p.slug}/index.html`,o);
 }
 

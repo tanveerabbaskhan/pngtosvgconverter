@@ -1,0 +1,67 @@
+// Functional tests for the cut/DXF engine (public/assets/cutcore.js).
+// Run: node scripts/test-cutcore.mjs
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+require('../public/assets/cutcore.js');
+const C = globalThis.CutCore;
+let fail = 0;
+const ok = (name, cond, extra = '') => { console.log((cond ? 'PASS' : 'FAIL') + ' ' + name + (extra ? ' — ' + extra : '')); if (!cond) fail++; };
+
+// synthetic image: white bg, red disc, blue rect, tiny black dot
+const w = 200, h = 150, d = new Uint8ClampedArray(w * h * 4);
+for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+  const i = (y * w + x) * 4; let c = [255, 255, 255];
+  if (Math.hypot(x - 70, y - 75) < 45) c = [220, 30, 40];
+  if (x > 120 && x < 180 && y > 40 && y < 110) c = [30, 80, 220];
+  if (Math.hypot(x - 160, y - 125) < 3) c = [0, 0, 0];
+  d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
+}
+const knock = C.traceImage(d, w, h, { colors: 4, rmbg: true, speckle: 8, eps: 1, smooth: .5, stacked: false });
+ok('knockout trace finds 3 colour layers', knock.layers.length === 3, knock.layers.map(l => l.hex).join(' '));
+ok('knockout layers have closed loops', knock.layers.every(l => l.loops.length >= 1 && l.nodes >= 4));
+const stacked = C.traceImage(d, w, h, { colors: 4, rmbg: true, speckle: 8, eps: 1, smooth: .5, stacked: true });
+ok('stacked base layer covers silhouette', stacked.layers[0].loops.length >= 2, 'loops=' + stacked.layers[0].loops.length);
+const mono = C.traceImage(d, w, h, { mode: 'mono', thresh: 150, rmbg: false, speckle: 4, eps: 1, smooth: .5 });
+ok('mono trace 1 layer', mono.layers.length === 1);
+const svg = C.layeredSvg(knock.layers, w, h, { widthMm: 100, regMarks: true });
+ok('layered SVG width 100mm + reg marks', svg.includes('width="100mm"') && svg.includes('registration-marks') && (svg.match(/<g id="layer-/g) || []).length === 3);
+const one = C.layeredSvg(knock.layers, w, h, { widthMm: 100, only: 1 });
+ok('per-layer SVG single group', (one.match(/<g id="layer-/g) || []).length === 1);
+
+// SVG parse: 100x50mm plate, use holes, open + duplicate paths, text
+const src = `<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="50mm" viewBox="0 0 100 50">
+<defs><circle id="hole" cx="0" cy="0" r="5" fill="#ff0000"/></defs>
+<g id="cut"><rect x="0" y="0" width="100" height="50" fill="#0000ff"/>
+<use href="#hole" x="20" y="25"/><use href="#hole" x="80" y="25"/>
+<path d="M10 40 L90 40" stroke="#00ff00" fill="none"/>
+<path d="M10 45 L90 45" stroke="#00ff00" fill="none"/>
+<path d="M10 45 L90 45" stroke="#00ff00" fill="none"/></g>
+<text x="5" y="5">Hi</text></svg>`;
+const p = C.parseSvg(src);
+ok('parse shapes (rect+2 use+3 lines)', p.shapes.length === 6, 'shapes=' + p.shapes.length);
+ok('defs not emitted as shape, extents exact', p.extents.minX === 0 && p.extents.maxX === 100 && p.extents.maxY === 50);
+ok('warnings text/use', p.warnings.text === 1 && p.warnings.use === 2);
+const layers = C.shapesToLayers(p.shapes);
+const pf = C.preflight(layers, 1);
+ok('preflight open=3 duplicates=1', pf.open === 3 && pf.duplicates === 1, JSON.stringify(pf));
+const dxf = C.dxfWrite(C.scaleLayers(layers, 100, 50, 100), { unit: 'mm' });
+ok('DXF $INSUNITS mm', /\$INSUNITS\n70\n4/.test(dxf));
+ok('DXF entities = shapes', (dxf.match(/\nPOLYLINE\n/g) || []).length === 6);
+ok('DXF extents 100x50', dxf.includes('$EXTMAX\n10\n100') && dxf.includes('20\n0'));
+// exact-size scaling: 960px at 96dpi = 254mm
+ok('960px@96dpi = 254mm', Math.abs(C.lengthToMm({ v: 960, unit: 'px' }, 96) - 254) < 1e-9);
+ok('960px@72dpi = 338.67mm', Math.abs(C.lengthToMm({ v: 960, unit: 'px' }, 72) - 338.6667) < 0.01);
+// curve flattening + transforms + arc
+const p2 = C.parseSvg('<svg viewBox="0 0 10 10"><g transform="translate(5 5) scale(2)"><path d="M0 0 C1 2 3 2 4 0 A2 2 0 0 1 8 0 Z" fill="#123456"/></g></svg>');
+ok('transform+curve+arc flattened', p2.shapes.length === 1 && p2.shapes[0].closed && p2.shapes[0].pts.length > 10,
+  'pts=' + (p2.shapes[0] || {}).pts?.length + ' maxX=' + p2.extents.maxX);
+// ZIP store + CRC
+const zip = C.zipStore([{ name: 'a.svg', data: svg }, { name: 'b/c.dxf', data: dxf }]);
+ok('ZIP signatures', zip[0] === 0x50 && zip[1] === 0x4B && zip.length > dxf.length);
+ok('CRC32 known value', C.crc32(new TextEncoder().encode('123456789')) === 0xCBF43926);
+// PNG->DXF roles in layer names
+const roleLayers = knock.layers.map((l, i) => ({ ...l, name: 'layer-' + (i + 1), role: ['cut', 'engrave', 'score'][i] }));
+const rdxf = C.dxfWrite(C.scaleLayers(roleLayers, w, h, 200), { unit: 'mm' });
+ok('DXF role layer names', rdxf.includes('layer-1-cut') && rdxf.includes('layer-2-engrave') && rdxf.includes('layer-3-score'));
+console.log(fail ? `\n${fail} FAILURES` : '\nALL PASS');
+process.exit(fail ? 1 : 0);
