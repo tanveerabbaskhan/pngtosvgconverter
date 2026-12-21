@@ -1,5 +1,5 @@
 ---
-import { layoutLib } from '../lib/site.mjs';
+import { layoutLib, dataModule } from '../lib/site.mjs';
 import Logo from './Logo.astro';
 import LangLinks from './LangLinks.astro';
 const { o } = Astro.props;
@@ -7,11 +7,14 @@ const F = o.T.foot, b = o.base;
 const homeHref = o.locale === 'en' ? (b || './') : (o.kind === 'home' ? './' : b + o.locale + '/');
 const sr = layoutLib.sroot(o, b);
 const [copyA, copyB] = F.copy.split('{year}');
+let guideData; try { guideData = dataModule('guides/' + o.locale + '.js'); } catch (e) { guideData = dataModule('guides/en.js'); }
+const guideRoot = o.locale === 'en' ? b : '/' + o.locale + '/';
+const guideLinks = [['convert', 'guides/how-to-convert-png-to-svg/'], ['compare', 'compare/png-vs-svg/'], ['nodes', 'guides/how-to-reduce-svg-nodes/']].map(([k, gp]) => ({ label: guideData[k].crumb, href: guideRoot + gp }));
 ---
 <footer class="foot"><div class="wrap">
   <div class="foot-grid">
     <div class="foot-brand"><Logo href={homeHref} /><p>{F.blurb}</p></div>
-    <nav class="foot-col" aria-label={F.colExplore}><h2>{F.colExplore}</h2><ul><li><a href={homeHref}>{F.home}</a></li><li><a href={sr + 'sitemap/'}>{F.sitemap}</a></li></ul></nav>
+    <nav class="foot-col" aria-label={F.colExplore}><h2>{F.colExplore}</h2><ul><li><a href={homeHref}>{F.home}</a></li><li><a href={sr + 'sitemap/'}>{F.sitemap}</a></li>{guideLinks.map((g) => <li><a href={g.href}>{g.label}</a></li>)}</ul></nav>
     <nav class="foot-col" aria-label={F.colCompany}><h2>{F.colCompany}</h2><ul><li><a href={sr + 'about-us/'}>{F.about}</a></li><li><a href={sr + 'contact-us/'}>{F.contact}</a></li></ul></nav>
     <nav class="foot-col" aria-label={F.colLegal}><h2>{F.colLegal}</h2><ul><li><a href={sr + 'terms/'}>{F.terms}</a></li><li><a href={sr + 'privacy/'}>{F.privacy}</a></li></ul></nav>
   </div>

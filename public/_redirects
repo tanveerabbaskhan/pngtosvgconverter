@@ -8,7 +8,6 @@
 /blog/why-is-my-svg-blurry/ / 301
 /bulk-png-to-svg/ / 301
 /compare/ /sitemap/ 301
-/compare/png-vs-svg/ / 301
 /compare/raster-vs-vector/ /raster-to-vector-converter/ 301
 /contact/ /contact-us/ 301
 /convert/ /sitemap/ 301
@@ -19,8 +18,6 @@
 /convert/jpg-to-svg/ /jpg-to-svg-converter/ 301
 /convert/webp-to-svg/ /webp-to-svg-converter/ 301
 /guides/ /sitemap/ 301
-/guides/how-to-convert-png-to-svg/ / 301
-/guides/how-to-reduce-svg-nodes/ /svg-optimizer/ 301
 /guides/how-to-vectorize-an-image/ /image-to-svg-converter/ 301
 /svg/ /sitemap/ 301
 /svg/what-is-image-tracing/ /image-to-svg-converter/ 301
@@ -34,7 +31,6 @@
 /de/blog/why-is-my-svg-blurry/ /de/ 301
 /de/bulk-png-to-svg/ /de/ 301
 /de/compare/ /de/sitemap/ 301
-/de/compare/png-vs-svg/ /de/ 301
 /de/compare/raster-vs-vector/ /de/raster-to-vector-converter/ 301
 /de/contact/ /de/contact-us/ 301
 /de/convert/ /de/sitemap/ 301
@@ -45,8 +41,6 @@
 /de/convert/jpg-to-svg/ /de/jpg-to-svg-converter/ 301
 /de/convert/webp-to-svg/ /de/webp-to-svg-converter/ 301
 /de/guides/ /de/sitemap/ 301
-/de/guides/how-to-convert-png-to-svg/ /de/ 301
-/de/guides/how-to-reduce-svg-nodes/ /de/svg-optimizer/ 301
 /de/guides/how-to-vectorize-an-image/ /de/image-to-svg-converter/ 301
 /de/svg/ /de/sitemap/ 301
 /de/svg/what-is-image-tracing/ /de/image-to-svg-converter/ 301
@@ -60,7 +54,6 @@
 /es/blog/why-is-my-svg-blurry/ /es/ 301
 /es/bulk-png-to-svg/ /es/ 301
 /es/compare/ /es/sitemap/ 301
-/es/compare/png-vs-svg/ /es/ 301
 /es/compare/raster-vs-vector/ /es/raster-to-vector-converter/ 301
 /es/contact/ /es/contact-us/ 301
 /es/convert/ /es/sitemap/ 301
@@ -71,8 +64,6 @@
 /es/convert/jpg-to-svg/ /es/jpg-to-svg-converter/ 301
 /es/convert/webp-to-svg/ /es/webp-to-svg-converter/ 301
 /es/guides/ /es/sitemap/ 301
-/es/guides/how-to-convert-png-to-svg/ /es/ 301
-/es/guides/how-to-reduce-svg-nodes/ /es/svg-optimizer/ 301
 /es/guides/how-to-vectorize-an-image/ /es/image-to-svg-converter/ 301
 /es/svg/ /es/sitemap/ 301
 /es/svg/what-is-image-tracing/ /es/image-to-svg-converter/ 301
@@ -86,7 +77,6 @@
 /fr/blog/why-is-my-svg-blurry/ /fr/ 301
 /fr/bulk-png-to-svg/ /fr/ 301
 /fr/compare/ /fr/sitemap/ 301
-/fr/compare/png-vs-svg/ /fr/ 301
 /fr/compare/raster-vs-vector/ /fr/raster-to-vector-converter/ 301
 /fr/contact/ /fr/contact-us/ 301
 /fr/convert/ /fr/sitemap/ 301
@@ -97,8 +87,6 @@
 /fr/convert/jpg-to-svg/ /fr/jpg-to-svg-converter/ 301
 /fr/convert/webp-to-svg/ /fr/webp-to-svg-converter/ 301
 /fr/guides/ /fr/sitemap/ 301
-/fr/guides/how-to-convert-png-to-svg/ /fr/ 301
-/fr/guides/how-to-reduce-svg-nodes/ /fr/svg-optimizer/ 301
 /fr/guides/how-to-vectorize-an-image/ /fr/image-to-svg-converter/ 301
 /fr/svg/ /fr/sitemap/ 301
 /fr/svg/what-is-image-tracing/ /fr/image-to-svg-converter/ 301
@@ -112,7 +100,6 @@
 /ja/blog/why-is-my-svg-blurry/ /ja/ 301
 /ja/bulk-png-to-svg/ /ja/ 301
 /ja/compare/ /ja/sitemap/ 301
-/ja/compare/png-vs-svg/ /ja/ 301
 /ja/compare/raster-vs-vector/ /ja/raster-to-vector-converter/ 301
 /ja/contact/ /ja/contact-us/ 301
 /ja/convert/ /ja/sitemap/ 301
@@ -123,8 +110,6 @@
 /ja/convert/jpg-to-svg/ /ja/jpg-to-svg-converter/ 301
 /ja/convert/webp-to-svg/ /ja/webp-to-svg-converter/ 301
 /ja/guides/ /ja/sitemap/ 301
-/ja/guides/how-to-convert-png-to-svg/ /ja/ 301
-/ja/guides/how-to-reduce-svg-nodes/ /ja/svg-optimizer/ 301
 /ja/guides/how-to-vectorize-an-image/ /ja/image-to-svg-converter/ 301
 /ja/svg/ /ja/sitemap/ 301
 /ja/svg/what-is-image-tracing/ /ja/image-to-svg-converter/ 301
@@ -138,7 +123,7 @@
 /nl/blog/why-is-my-svg-blurry/ / 301
 /nl/bulk-png-to-svg/ / 301
 /nl/compare/ /sitemap/ 301
-/nl/compare/png-vs-svg/ / 301
+/nl/compare/png-vs-svg/ /compare/png-vs-svg/ 301
 /nl/compare/raster-vs-vector/ /raster-to-vector-converter/ 301
 /nl/contact/ /contact-us/ 301
 /nl/convert/ /sitemap/ 301
@@ -149,8 +134,8 @@
 /nl/convert/jpg-to-svg/ /jpg-to-svg-converter/ 301
 /nl/convert/webp-to-svg/ /webp-to-svg-converter/ 301
 /nl/guides/ /sitemap/ 301
-/nl/guides/how-to-convert-png-to-svg/ / 301
-/nl/guides/how-to-reduce-svg-nodes/ /svg-optimizer/ 301
+/nl/guides/how-to-convert-png-to-svg/ /guides/how-to-convert-png-to-svg/ 301
+/nl/guides/how-to-reduce-svg-nodes/ /guides/how-to-reduce-svg-nodes/ 301
 /nl/guides/how-to-vectorize-an-image/ /image-to-svg-converter/ 301
 /nl/svg/ /sitemap/ 301
 /nl/svg/what-is-image-tracing/ /image-to-svg-converter/ 301

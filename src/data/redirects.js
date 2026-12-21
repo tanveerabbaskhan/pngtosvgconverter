@@ -8,7 +8,7 @@ const NEW_LOCALES = new Set(['', 'de', 'es', 'fr', 'ja']);   // locales that sti
 // old path (without locale, with leading and trailing slash) -> new path (same form). Rules:
 //  /convert/<fmt>-to-svg/  -> /<fmt>-to-svg-converter/        (same tool, new slug)
 //  hub pages (/convert/, /compare/, /guides/, /svg/) -> /sitemap/ (the directory of all converters and tools)
-//  guides and explainers -> the tool that does what the article explains
+//  guides and explainers -> the tool that does what the article explains (except restored guide/compare pages, identity-mapped)
 //  blog hub + posts -> the home page (the live site already 301s every /blog/* URL to its locale home; /nl/* -> English home)
 const RULES = {
   '/blog/': '/',                                                 // live site 301s /blog/* to the locale home; keep that behaviour
@@ -19,7 +19,7 @@ const RULES = {
   '/blog/why-is-my-svg-blurry/': '/',
   '/bulk-png-to-svg/': '/',                                     // PNG to SVG tool lives on the home page
   '/compare/': '/sitemap/',
-  '/compare/png-vs-svg/': '/',                                  // PNG vs SVG -> the PNG to SVG converter
+  '/compare/png-vs-svg/': '/compare/png-vs-svg/',                // restored as a real page 2026-12-21 (identity = no redirect; nl -> English page)
   '/compare/raster-vs-vector/': '/raster-to-vector-converter/',
   '/contact/': '/contact-us/',
   '/convert/': '/sitemap/',
@@ -30,8 +30,8 @@ const RULES = {
   '/convert/jpg-to-svg/': '/jpg-to-svg-converter/',
   '/convert/webp-to-svg/': '/webp-to-svg-converter/',
   '/guides/': '/sitemap/',
-  '/guides/how-to-convert-png-to-svg/': '/',
-  '/guides/how-to-reduce-svg-nodes/': '/svg-optimizer/',        // fewer nodes = simplify / optimise the SVG
+  '/guides/how-to-convert-png-to-svg/': '/guides/how-to-convert-png-to-svg/',   // restored real page 2026-12-21
+  '/guides/how-to-reduce-svg-nodes/': '/guides/how-to-reduce-svg-nodes/',       // restored real page 2026-12-21
   '/guides/how-to-vectorize-an-image/': '/image-to-svg-converter/',
   '/svg/': '/sitemap/',
   '/svg/what-is-image-tracing/': '/image-to-svg-converter/',    // tracing is what the converter does

@@ -19,6 +19,21 @@ const NAMES_I18N=require('./i18n/tool-names');
 const toolTranslations=require('./tool-translations');
 
 const badge=p=>p.kw.replace(/ to .*/,'');
+// SEO title pattern per locale: Free + tool name + Online, localised word order.
+// Length-safe: fall back to name + brand, then bare name.
+const TITLE_T={
+  en:n=>'Free '+n+' Online',hi:n=>'मुफ़्त '+n+' ऑनलाइन',es:n=>n+' Gratis Online',
+  ru:n=>n+' бесплатно онлайн',fr:n=>n+' gratuit en ligne',de:n=>n+' kostenlos online',
+  it:n=>n+' gratis online',pt:n=>n+' grátis online',ja:n=>'無料'+n+' オンライン',
+  ko:n=>'무료 '+n+' 온라인',ms:n=>n+' percuma dalam talian',pl:n=>n+' za darmo online',
+  id:n=>n+' gratis online',ar:n=>n+' مجانًا عبر الإنترنت',bg:n=>n+' безплатно онлайн',
+  tr:n=>n+' ücretsiz çevrimiçi',sv:n=>n+' gratis online'};
+const seoTitle=(loc,name)=>{
+  const t=(TITLE_T[loc]||TITLE_T.en)(name);
+  if([...t].length<=62)return t;
+  const b=name+' | '+S.NAME;
+  return [...b].length<=62?b:name;
+};
 
 function rasterTool(p,T){
   const t={ui:T.ui,h2:p.main?T.ui.toolH2:p.kw+' tool',sub:false,sample:null,pixelMode:false,outline:false,barPng:'PNG'};
@@ -52,7 +67,7 @@ function toolScripts(r,p,T,withDir){
   return `<script>window.I18N=${JSON.stringify(T.js).replace(/</g,'\\u003c')};window.PAGE=${p?pageJson(p):'{}'};</script>
 <script src="${r}assets/site.js" defer></script>
 <script src="${r}assets/hero.js" defer></script>
-<script src="${r}assets/dir.js" defer></script>
+<script>(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.src='${r}assets/dir.js';document.body.appendChild(s)}var el=document.getElementById('all');if(el&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load()}},{rootMargin:'700px'});io.observe(el)}else load()})();</script>
 <script src="${r}assets/${sc}.js" defer></script>`;
 }
 
@@ -89,13 +104,14 @@ function homePage(loc){
 /* ---------------- tool pages (English) */
 function toolPage(p){
   const T=EN,r='../',url=urlOf('/'+p.slug+'/');
-  const desc=p.group==='raster'?`${p.kw} — convert ${p.inL==='image'?'any image':'a '+p.inL} to clean, scalable SVG with a live preview. Free, private, runs in your browser.`
+  const art=/^(AVIF|ICO|icon|outline)/.test(p.inL||'')?'an ':'a ';
+  const desc=p.group==='raster'?`${p.kw} — convert ${p.inL==='image'?'any image':art+p.inL} to clean, scalable SVG with a live preview. Free, private, runs in your browser.`
     :p.group==='export'?`${p.kw} — render your SVG as ${p.fmt} at any size with a live preview. Free, private, runs in your browser.`
     :`${p.kw} — free online tool with a live visual preview. Private, runs entirely in your browser.`;
   const hero=heroMark({kw:p.kw,tail:heroCopy[p.slug][0],lead:heroCopy[p.slug][1],sub:true});
   const tool=p.group==='raster'?rasterTool(p,T):svgTool(p);
   const c=subContent.CONTENT[p.slug];
-  const o={locale:'en',T,path:'/'+p.slug+'/',r,base:r,kind:'tool',alt:toolTranslations.locales(p.slug).length>1,title:p.kw,desc,hue:p.hue,homeHref:'../',uploadBtn:p.group==='raster'?'Upload image':'Upload SVG',
+  const o={locale:'en',T,path:'/'+p.slug+'/',r,base:r,kind:'tool',alt:toolTranslations.locales(p.slug).length>1,title:seoTitle('en',p.kw),desc,hue:p.hue,homeHref:'../',uploadBtn:p.group==='raster'?'Upload image':'Upload SVG',
     crumbs:[{name:S.NAME,url:DOMAIN+'/'},{name:p.kw,url}],app:{name:p.kw,desc},faq:c.faq.map(([q,a])=>({q,a:stripA(a)})),faqName:p.kw+' FAQ',itemList:dirModule.itemList(),directory:true,
     main:`${crumbMark(r,p.kw)}\n${hero}\n${tool}\n${(PEND.sections=subContent.parts(p),'<!--@@SECTIONS@@-->')}\n${dirModule.html(p,r,T,true)}`,
     afterFooter:`<input type="file" id="file" accept="${p.group==='raster'?'image/*':'.svg,image/svg+xml,text/plain'}" hidden>`,scripts:toolScripts(r,p,T)};
@@ -112,7 +128,7 @@ function translatedSvgPage(p,loc,tr,base,r,pagePath,url){
   const content=tr.content?(PEND.sections=subContent.parts({...p,kw:name},tr.content,loc),'<!--@@SECTIONS@@-->'):'';
   const dir=dirModule.html(p,r,T,false,loc);
   const faq=tr.content?tr.content.faq.map(([q,a])=>({q,a})):[];
-  const o={locale:loc,T,path:pagePath,r,base:r,kind:'tool',alt:true,title:[...(name+' | '+S.NAME)].length<=60?name+' | '+S.NAME:name,desc:fit(desc),hue:p.hue,homeHref:'/'+loc+'/',uploadBtn:(D['Upload SVG']||'Upload SVG'),crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name,url}],app:{name,desc:fit(desc)},faq,faqName:T.faq.title,itemList:dirModule.itemList(),directory:true,main:`${crumbMark('/'+loc+'/',name)}${heroMark({h1:name,lead,sub:true})}${tool}${content}${dir}`,afterFooter:`<input type="file" id="file" accept="${p.group==='raster'?'image/*':'.svg,image/svg+xml,text/plain'}" hidden>`,scripts:toolScripts(r,p,T)};
+  const o={locale:loc,T,path:pagePath,r,base:r,kind:'tool',alt:true,title:seoTitle(loc,name),desc:fit(desc),hue:p.hue,homeHref:'/'+loc+'/',uploadBtn:(D['Upload SVG']||'Upload SVG'),crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name,url}],app:{name,desc:fit(desc)},faq,faqName:T.faq.title,itemList:dirModule.itemList(),directory:true,main:`${crumbMark('/'+loc+'/',name)}${heroMark({h1:name,lead,sub:true})}${tool}${content}${dir}`,afterFooter:`<input type="file" id="file" accept="${p.group==='raster'?'image/*':'.svg,image/svg+xml,text/plain'}" hidden>`,scripts:toolScripts(r,p,T)};
   page(`${loc}/${p.slug}/index.html`,o);
 }
 function translatedToolPage(p,loc,tr){
@@ -131,7 +147,7 @@ function translatedToolPage(p,loc,tr){
   let tool=rasterTool({...p,main:true},T);
   if(fmt||tr.input)PEND.rtool.barPng=input;
   const faq=tr.content?tr.content.faq.map(([q,a])=>({q,a})):[];
-  const o={locale:loc,T,path:pagePath,r,base:r,kind:'tool',alt:true,title:[...(tr.title+' | '+S.NAME)].length<=60?tr.title+' | '+S.NAME:tr.title,desc,hue:p.hue,homeHref:'/'+loc+'/',uploadBtn:T.nav.upload,crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name:tr.title,url}],app:{name:tr.title,desc},faq,faqName:T.faq.title,itemList:dirModule.itemList(),directory:true,main:`${crumbMark('/'+loc+'/',tr.title)}${heroMark({h1:tr.title,lead,sub:true})}${tool}${content}${dir}`,afterFooter:'<input type="file" id="file" accept="image/*" hidden>',scripts:toolScripts(r,p,T)};
+  const o={locale:loc,T,path:pagePath,r,base:r,kind:'tool',alt:true,title:seoTitle(loc,tr.title),desc,hue:p.hue,homeHref:'/'+loc+'/',uploadBtn:T.nav.upload,crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name:tr.title,url}],app:{name:tr.title,desc},faq,faqName:T.faq.title,itemList:dirModule.itemList(),directory:true,main:`${crumbMark('/'+loc+'/',tr.title)}${heroMark({h1:tr.title,lead,sub:true})}${tool}${content}${dir}`,afterFooter:'<input type="file" id="file" accept="image/*" hidden>',scripts:toolScripts(r,p,T)};
   page(`${loc}/${p.slug}/index.html`,o);
 }
 
@@ -154,12 +170,49 @@ function sitemapPage(loc='en',L){
   const X=L||{main:'Main pages',home:'Home: PNG to SVG Converter',about:'About us',contact:'Contact us',terms:'Terms & Conditions',privacy:'Privacy Policy',sitemap:'Sitemap',gRaster:'Image to SVG converters',gExport:'SVG to image converters',gUtil:'SVG tools',gLang:'Home page in other languages',title:'Sitemap | pngtosvgconverter.com',desc:`Browse every page on pngtosvgconverter.com: all free image to SVG converters, SVG to image converters, SVG tools and the home page in ${LOCALES.length} languages.`,h1:'Sitemap',lead:'Every page on pngtosvgconverter.com in one place.',crumb:'Sitemap'};
   const body=
     grp(X.main,[li(lp,X.home),li(lp+'about-us/',X.about),li(lp+'contact-us/',X.contact),li(lp+'terms/',X.terms),li(lp+'privacy/',X.privacy),li(lp+'sitemap/',X.sitemap)].join(''))+
+    grp(X.gGuides||'Guides',Object.entries(GUIDE_PATHS).map(([k,gp])=>{const gd=guideData(loc);return li(lp+gp+'/',gd&&gd[k]?gd[k].crumb:gp)}).join(''))+
     grp(X.gRaster,raster.map(toolLi).join(''))+
     grp(X.gExport,exportPages.map(toolLi).join(''))+
     grp(X.gUtil,util.map(toolLi).join(''))+
     grp(X.gLang,LOCALES.map(l=>li(l.code==='en'?pre:pre+l.code+'/',l.name,` lang="${l.code}" hreflang="${l.code}"`)).join(''));
   staticPage({slug:'sitemap',type:'CollectionPage',title:X.title,desc:X.desc,h1:X.h1,lead:X.lead,crumb:X.crumb,body},loc);
 }
+
+/* ---------------- guide / compare pages (restored 2026-12-21) */
+const GUIDE_PATHS={convert:'guides/how-to-convert-png-to-svg',compare:'compare/png-vs-svg',nodes:'guides/how-to-reduce-svg-nodes'};
+const GUIDE_HUES={convert:258,compare:172,nodes:140};
+function guideData(loc){try{return require('./guides/'+loc)}catch(e){return null}}
+function guideBody(g,loc){
+  const pre=loc==='en'?'':'/'+loc;
+  const tbl=t=>'<div class="sx-tblwrap"><table class="sx-tbl"><caption>'+esc(t.cap)+'</caption><thead><tr>'+t.cols.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  let h='';
+  for(const sec of g.sections){
+    h+='<h2>'+esc(sec.h)+'</h2>';
+    for(const para of sec.p||[])h+='<p>'+esc(para)+'</p>';
+    if(sec.list)h+='<ul>'+sec.list.map(li=>'<li>'+esc(li)+'</li>').join('')+'</ul>';
+    if(sec.table)h+=tbl(sec.table);
+  }
+  h+='<p><a class="btn primary lg" href="'+pre+g.cta.path+'">'+esc(g.cta.label)+'</a></p>';
+  h+='<h2 id="faq">FAQ</h2>'+g.faq.map(([q,a])=>'<details class="sx-q"><summary><h3>'+esc(q)+'</h3></summary><div class="sx-a"><p>'+esc(a)+'</p></div></details>').join('');
+  h+='<ul>'+g.related.map(([label,path])=>'<li><a href="'+pre+path+'">'+esc(label)+'</a></li>').join('')+'</ul>';
+  return h;
+}
+function guidePage(key,loc){
+  const data=guideData(loc);if(!data||!data[key])return;
+  const g=data[key],path='/'+GUIDE_PATHS[key]+'/',url=urlOf(path,loc);
+  const T=loc==='en'?EN:require('./i18n/'+loc);
+  const r=loc==='en'?'../../':'../../../';
+  const o={locale:loc,T,path,r,base:r,kind:'static',alt:true,avail:LOCALES.map(l=>l.code),
+    title:g.title,desc:g.desc,pageType:'Article',hue:GUIDE_HUES[key],
+    homeHref:loc==='en'?'../../':'/'+loc+'/',uploadBtn:T.nav.upload,
+    crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name:g.crumb,url}],
+    faq:g.faq.map(([q,a])=>({q,a})),faqName:g.crumb+' FAQ',
+    scripts:`<script src="${r}assets/site.js" defer></script>`};
+  o.def={h1:g.h1,lead:g.lead,crumb:g.crumb,body:guideBody(g,loc)};
+  o.crumbBase='../../';
+  page(loc==='en'?GUIDE_PATHS[key]+'/index.html':loc+'/'+GUIDE_PATHS[key]+'/index.html',o);
+}
+
 function notFoundPage(){
   const def=SP.notFound,r='';
   const o={locale:'en',T:EN,path:'/404.html',r,base:r,kind:'404',base404:true,noindex:true,title:def.title,desc:def.desc,hue:258,homeHref:'/',
@@ -175,15 +228,17 @@ for(const p of all)for(const l of LOCALES){const tr=toolTranslations.get(l.code,
 [SP.about,SP.contact,SP.terms,SP.privacy].forEach(d=>staticPage(d));
 sitemapPage();
 for(const loc of staticLocales.filter(c=>c!=='en')){const SPL=require('./i18n/static/'+loc)(S);[SPL.about,SPL.contact,SPL.terms,SPL.privacy].forEach(d=>staticPage(d,loc));sitemapPage(loc,SPL.sitemap)}
+for(const loc of LOCALES.map(l=>l.code))for(const key of Object.keys(GUIDE_PATHS))guidePage(key,loc);
 notFoundPage();
 
 /* ---------------- sitemaps, robots, llms */
 const xhtml=(p)=>LOCALES.map(l=>`    <xhtml:link rel="alternate" hreflang="${l.code}" href="${urlOf(p,l.code)}"/>`).join('\n')+`\n    <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(p,'en')}"/>`;
-const ent=(loc,alt,pri)=>`  <url>\n    <loc>${loc}</loc>\n${alt?alt+'\n':''}    <priority>${pri}</priority>\n  </url>`;
+const ent=(loc,alt,pri,lastmod)=>`  <url>\n    <loc>${loc}</loc>${lastmod?'\n    <lastmod>'+lastmod+'</lastmod>':''}\n${alt?alt+'\n':''}    <priority>${pri}</priority>\n  </url>`;
 const urlset=(items)=>`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${items.join('\n')}\n</urlset>\n`;
 const STATICS=['about-us','contact-us','terms','privacy','sitemap'];
 const sx=s=>staticLocales.length>1?staticLocales.map(c=>'    <xhtml:link rel="alternate" hreflang="'+c+'" href="'+urlOf('/'+s+'/',c)+'"/>').join('\n')+'\n    <xhtml:link rel="alternate" hreflang="x-default" href="'+urlOf('/'+s+'/','en')+'"/>':'';
-const pagesItems=[...LOCALES.map(l=>ent(urlOf('/',l.code),xhtml('/'),l.code==='en'?'1.0':'0.9')),...STATICS.map(s=>ent(urlOf('/'+s+'/'),sx(s),'0.5')),...staticLocales.filter(c=>c!=='en').flatMap(c=>STATICS.map(s=>ent(urlOf('/'+s+'/',c),sx(s),'0.4')))];
+const guideItems=Object.values(GUIDE_PATHS).flatMap(gp=>LOCALES.map(l=>ent(urlOf('/'+gp+'/',l.code),xhtml('/'+gp+'/'),'0.7','2026-12-21')));
+const pagesItems=[...LOCALES.map(l=>ent(urlOf('/',l.code),xhtml('/'),l.code==='en'?'1.0':'0.9')),...guideItems,...STATICS.map(s=>ent(urlOf('/'+s+'/'),sx(s),'0.5')),...staticLocales.filter(c=>c!=='en').flatMap(c=>STATICS.map(s=>ent(urlOf('/'+s+'/',c),sx(s),'0.4')))];
 write('sitemap-pages.xml',urlset(pagesItems));
 const tx=slug=>{const ls=toolTranslations.locales(slug);return ls.map(c=>'    <xhtml:link rel="alternate" hreflang="'+c+'" href="'+urlOf('/'+slug+'/',c)+'"/>').join('\n')+'\n    <xhtml:link rel="alternate" hreflang="x-default" href="'+urlOf('/'+slug+'/','en')+'"/>'};
 write('sitemap-tools.xml',urlset(all.flatMap(p=>toolTranslations.locales(p.slug).map(loc=>ent(urlOf('/'+p.slug+'/',loc),tx(p.slug),'0.8')))));

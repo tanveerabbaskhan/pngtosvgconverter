@@ -289,7 +289,7 @@ function render(){
   setNum('#mColors',vis.length,v=>Math.round(v));
   const png=src.bytes,mx=Math.max(png,bytes,1);
   $('#barPng').style.transform='scaleX('+(png/mx)+')';$('#barSvg').style.transform='scaleX('+(bytes/mx)+')';
-  const pct=(1-bytes/png)*100;
+  const pct=png>0?(1-bytes/png)*100:0;
   $('#mSizeSub').innerHTML=pct>=0
     ?L('smaller','<span class="delta good">{pct}% smaller</span> than the {size} PNG',{pct:pct.toFixed(0),size:fmtBytes(png)})
     :L('larger','<span class="delta warn">{pct}% larger</span> than the {size} PNG',{pct:Math.abs(pct).toFixed(0),size:fmtBytes(png)});
@@ -364,12 +364,14 @@ function setNum(sel,to,fmt){
   const t0=performance.now(),d=380;
   const st={v:to,id:0};tweens.set(el,st);
   const step=t=>{
-    const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);
-    el.textContent=fmt(from+(to-from)*e);
+    const k=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-k,3);
+    el.textContent=fmt(Math.max(0,from+(to-from)*e));
     if(k<1&&tweens.get(el)===st)st.id=requestAnimationFrame(step);
   };requestAnimationFrame(step);
+  // safety: if rAF stalls (busy main thread / background tab), land on the final value anyway
+  setTimeout(()=>{if(tweens.get(el)===st)el.textContent=fmt(Math.max(0,to))},d+120);
 }
-function fmtBytes(b){b=Math.round(b);return b<1024?b+' B':b<1048576?(b/1024).toFixed(b<10240?1:0)+' KB':(b/1048576).toFixed(2)+' MB'}
+function fmtBytes(b){b=Math.max(0,Math.round(b)||0);return b<1024?b+' B':b<1048576?(b/1024).toFixed(b<10240?1:0)+' KB':(b/1048576).toFixed(2)+' MB'}
 const toHex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
 function hexToRgb(h){const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255]}
 
@@ -819,7 +821,7 @@ $('#handle').addEventListener('keydown',e=>{
 function revealSweep(){
   const t0=performance.now(),d=1100;
   const step=t=>{
-    const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);
+    const k=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-k,3);
     setSplit(0,100-(100-50)*e);
     if(k<1)requestAnimationFrame(step);
   };setSplit(0,100);requestAnimationFrame(step);
@@ -851,5 +853,7 @@ $('#ctaBtn')?.addEventListener('click',()=>setTimeout(()=>$('#drop').focus({prev
 /* ------------------------------------------------------------------ INIT */
 Object.assign(P,PRESETS.logo,PG.params||{});
 syncUI();markPreset(PG.preset===undefined?'logo':PG.preset);
-if(PG.subject)loadSubject(PG);else loadSample('logo');
+// defer the sample trace to idle time so first paint / LCP is not blocked by tracing work
+const idle=window.requestIdleCallback?cb=>requestIdleCallback(cb,{timeout:900}):cb=>setTimeout(cb,60);
+idle(()=>{if(PG.subject)loadSubject(PG);else loadSample('logo')});
 })();

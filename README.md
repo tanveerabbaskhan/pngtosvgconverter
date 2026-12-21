@@ -1,6 +1,6 @@
 # pngtosvgconverter.com (Astro)
 
-Static Astro site in 17 languages, 816 pages (17 locales × 48: the home page, 42 tool pages and 5 static pages per language), plus 404, robots, llms and the sitemaps. English is the default (no URL prefix); other languages live under `/<locale>/`.
+Static Astro site in 17 languages, 867 pages (17 locales × 51: the home page, 42 tool pages, 3 guide/compare pages and 5 static pages per language), plus 404, robots, llms and the sitemaps. Guide/compare pages (restored 2026-12-21): `/guides/how-to-convert-png-to-svg/`, `/compare/png-vs-svg/`, `/guides/how-to-reduce-svg-nodes/` — content in `src/data/guides/<locale>.js`, written per page and per language, not templated. English is the default (no URL prefix); other languages live under `/<locale>/`.
 
 Languages: en, hi, es, ru, fr, de, it, pt, ja, ko, ms, pl, id, ar (right-to-left), bg, tr, sv.
 Bengali (`bn`) was removed from the site and its data files were deleted (see "Bengali").
@@ -68,16 +68,16 @@ Removed from the site on request and its data files deleted. To add it back, fol
 
 ## Redirects from the old site
 
-The old site (`/convert/…`, `/guides/…`, `/compare/…`, `/svg/…`, `/blog/…`, `/contact/`, plus `/de /es /fr /ja /nl` copies) is mapped to the new URLs by semantic rules in `src/data/redirects.js` (159 redirects):
+The old site (`/convert/…`, `/guides/…`, `/compare/…`, `/svg/…`, `/blog/…`, `/contact/`, plus `/de /es /fr /ja /nl` copies) is mapped to the new URLs by semantic rules in `src/data/redirects.js` (144 redirects):
 
 | Old | New |
 | --- | --- |
 | `/convert/<fmt>-to-svg/` | `/<fmt>-to-svg-converter/` (avif, bmp, gif, image, jpg, webp) |
 | `/convert/`, `/compare/`, `/guides/`, `/svg/` (hubs) | `/sitemap/` |
-| `/bulk-png-to-svg/`, `/compare/png-vs-svg/`, `/guides/how-to-convert-png-to-svg/` | `/` (the PNG to SVG tool) |
+| `/bulk-png-to-svg/` | `/` (the PNG to SVG tool) |
+| `/compare/png-vs-svg/`, `/guides/how-to-convert-png-to-svg/`, `/guides/how-to-reduce-svg-nodes/` | restored real pages (identity-mapped; `/nl/…` copies go to the English page) |
 | `/compare/raster-vs-vector/`, `/svg/what-is-image-vectorization/` | `/raster-to-vector-converter/` |
 | `/guides/how-to-vectorize-an-image/`, `/svg/what-is-image-tracing/` | `/image-to-svg-converter/` |
-| `/guides/how-to-reduce-svg-nodes/` | `/svg-optimizer/` |
 | `/svg/what-is-svg/` | `/svg-viewer/` |
 | `/blog/`, `/blog/<slug>/` (5 posts) | `/` (the live site already 301s every `/blog/*` URL to its locale home) |
 | `/contact/` | `/contact-us/` |
@@ -92,6 +92,6 @@ Two outputs come from the one list: Astro emits a redirect page (meta refresh + 
 ## Deploying on Cloudflare Pages
 
 - Project settings (repo root is this folder): root directory `/` (blank), build command `npm run build`, output directory `dist`, Node 20 or newer (set `NODE_VERSION` if needed).
-- `npm run build` writes `public/_redirects` first, so it ends up in `dist/_redirects`; Pages applies it as 301s. The 159 rules are static redirects (Pages allows 2000), and absolute-host rules are not supported in `_redirects`.
+- `npm run build` writes `public/_redirects` first, so it ends up in `dist/_redirects`; Pages applies it as 301s. The 144 rules are static redirects (Pages allows 2000), and absolute-host rules are not supported in `_redirects`.
 - `www` → apex: Pages cannot do this in `_redirects`. Add the `www` custom domain to the project (or a proxied DNS record for `www`) and create a Redirect Rule in Cloudflare (Rules → Redirect Rules): when hostname equals `www.pngtosvgconverter.com`, redirect with dynamic expression `concat("https://pngtosvgconverter.com", http.request.uri.path)` (preserve query string), status 301.
 - After the first deploy, spot-check with `curl -sI https://pngtosvgconverter.com/convert/avif-to-svg/` (expect `301` and `location: /avif-to-svg-converter/`), then submit `https://pngtosvgconverter.com/sitemap.xml` in Search Console.

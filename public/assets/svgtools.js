@@ -82,11 +82,11 @@ function optimize(src,o){
 function ctlHTML(items){
   return items.map(it=>{
     if(it.t==='h')return `<h4>${esc(it.l)}</h4>`;
-    if(it.t==='slider')return `<div class="row"><label>${esc(it.l)} <output data-o="${it.k}">${esc((it.f||String)(it.v))}</output></label><input type="range" data-k="${it.k}" min="${it.min}" max="${it.max}" step="${it.step||1}" value="${it.v}"></div>`;
-    if(it.t==='switch')return `<div class="row inline"><label style="margin:0">${esc(it.l)}${it.s?`<small>${esc(it.s)}</small>`:''}</label><span class="switch"><input type="checkbox" data-k="${it.k}" ${it.v?'checked':''}><i></i></span></div>`;
+    if(it.t==='slider')return `<div class="row"><label>${esc(it.l)} <output data-o="${it.k}">${esc((it.f||String)(it.v))}</output></label><input type="range" aria-label="${esc(it.l)}" data-k="${it.k}" min="${it.min}" max="${it.max}" step="${it.step||1}" value="${it.v}"></div>`;
+    if(it.t==='switch')return `<div class="row inline"><label style="margin:0">${esc(it.l)}${it.s?`<small>${esc(it.s)}</small>`:''}</label><span class="switch"><input type="checkbox" aria-label="${esc(it.l)}" data-k="${it.k}" ${it.v?'checked':''}><i></i></span></div>`;
     if(it.t==='seg')return `<div class="row"><label>${esc(it.l)}</label><div class="seg" style="--n:${it.opts.length}" data-seg="${it.k}"><span class="thumb"></span>${it.opts.map(([v,l])=>`<button type="button" data-k="${it.k}" data-v="${v}" class="${String(it.v)===String(v)?'on':''}">${esc(l)}</button>`).join('')}</div></div>`;
-    if(it.t==='color')return `<div class="row inline"><label style="margin:0">${esc(it.l)}</label><input type="color" data-k="${it.k}" value="${it.v}"></div>`;
-    if(it.t==='num')return `<div class="row inline"><label style="margin:0">${esc(it.l)}</label><input class="numin" type="number" data-k="${it.k}" value="${it.v}" ${it.min!=null?`min="${it.min}"`:''} step="${it.step||1}"></div>`;
+    if(it.t==='color')return `<div class="row inline"><label style="margin:0">${esc(it.l)}</label><input type="color" aria-label="${esc(it.l)}" data-k="${it.k}" value="${it.v}"></div>`;
+    if(it.t==='num')return `<div class="row inline"><label style="margin:0">${esc(it.l)}</label><input class="numin" type="number" aria-label="${esc(it.l)}" data-k="${it.k}" value="${it.v}" ${it.min!=null?`min="${it.min}"`:''} step="${it.step||1}"></div>`;
     if(it.t==='btns')return `<div class="qbtns">${it.items.map(([id,l])=>`<button type="button" class="btn" data-act="${id}">${esc(l)}</button>`).join('')}</div>`;
     if(it.t==='html')return it.h;
     return '';

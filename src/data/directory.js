@@ -56,6 +56,13 @@ const ICONS=['<path d="M3 17l5-6 4 4 3-3 6 5"/><circle cx="8" cy="7" r="2"/><rec
 const GROUP_META=[{key:'raster',id:'dx-raster',list:()=>[main,...raster]},{key:'export',id:'dx-export',list:()=>exportPages},{key:'util',id:'dx-util',list:()=>util}];
 const fill=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
 let n=0;
+const GUIDE_HEADING={en:'Guides',hi:'गाइड',es:'Guías',ru:'Руководства',fr:'Guides',de:'Anleitungen',it:'Guide',pt:'Guias',ja:'ガイド',ko:'가이드',ms:'Panduan',pl:'Poradniki',id:'Panduan',ar:'أدلة',bg:'Ръководства',tr:'Rehberler',sv:'Guider'};
+const GUIDE_PATHS={convert:'guides/how-to-convert-png-to-svg',compare:'compare/png-vs-svg',nodes:'guides/how-to-reduce-svg-nodes'};
+function guideCards(locale){
+  let data;try{data=require('./guides/'+locale)}catch(e){data=require('./guides/en')}
+  const pre=locale==='en'?'':'/'+locale;
+  return Object.entries(GUIDE_PATHS).map(([k,gp])=>({title:data[k].crumb,blurb:data[k].lead,href:pre+'/'+gp+'/',hue:{convert:258,compare:172,nodes:140}[k]}));
+}
 function data(cur,base,T,showBlurb,locale='en'){
   const total=1+raster.length+exportPages.length+util.length;
   const groups=GROUP_META.map((gm,gi)=>{
@@ -67,7 +74,7 @@ function data(cur,base,T,showBlurb,locale='en'){
       return {key:gm.key,kind:g[0],title,blurb,hue:p.hue,href,hreflang:(translated||p.main)?locale:'en',cur:isCur,search:(title+' '+p.kw+' '+blurb).toLowerCase()};
     })};
   });
-  return {total,groups,d:T.dir,lead:fill(T.dir.lead,{n:total})};
+  return {total,groups,d:T.dir,lead:fill(T.dir.lead,{n:total}),guides:guideCards(locale),guidesHeading:GUIDE_HEADING[locale]||'Guides'};
 }
 function itemList(){
   const items=[main,...raster,...exportPages,...util];

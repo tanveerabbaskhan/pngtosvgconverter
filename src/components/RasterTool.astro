@@ -47,29 +47,29 @@ const { ui, h2, sub, sample, pixelMode, outline, barPng } = tool;
               </div>
               {outline && (
                 <div class="row inline">
-                  <label style="margin:0">Outline only<small>Strokes with no fill</small></label>
+                  <label style="margin:0" for="outline">Outline only<small>Strokes with no fill</small></label>
                   <span class="switch"><input type="checkbox" id="outline"><i></i></span>
                 </div>
               )}
               <div class="row inline">
-                <label style="margin:0">{ui.rmbg}<small>{ui.rmbgSub}</small></label>
+                <label style="margin:0" for="rmbg">{ui.rmbg}<small>{ui.rmbgSub}</small></label>
                 <span class="switch"><input type="checkbox" id="rmbg"><i></i></span>
               </div>
             </div>
             <div class="og controls">
-              <div class="row" data-key="colors" data-modes="color gray pixel"><label>{ui.colors} <output></output></label><input type="range" min="2" max="64" step="1"></div>
-              {sub && <div class="row off" data-key="cell" data-modes="pixel"><label>Pixel size <output></output></label><input type="range" min="0" max="32" step="1"></div>}
-              <div class="row off" data-key="thresh" data-modes="mono"><label>{ui.thresh} <output></output></label><input type="range" min="20" max="235" step="1"></div>
-              <div class="row off inline" id="inkRow" data-modes="mono"><label style="margin:0">{ui.ink}</label><input type="color" id="ink" value="#111111"></div>
-              <div class="row" data-key="smooth" data-modes="color gray mono"><label>{ui.smooth} <output></output></label><input type="range" min="0" max="100" step="1"></div>
+              <div class="row" data-key="colors" data-modes="color gray pixel"><label>{ui.colors} <output></output></label><input type="range" aria-label={ui.colors} min="2" max="64" step="1"></div>
+              {sub && <div class="row off" data-key="cell" data-modes="pixel"><label>Pixel size <output></output></label><input type="range" aria-label="Pixel size" min="0" max="32" step="1"></div>}
+              <div class="row off" data-key="thresh" data-modes="mono"><label>{ui.thresh} <output></output></label><input type="range" aria-label={ui.thresh} min="20" max="235" step="1"></div>
+              <div class="row off inline" id="inkRow" data-modes="mono"><label style="margin:0" for="ink">{ui.ink}</label><input type="color" id="ink" value="#111111"></div>
+              <div class="row" data-key="smooth" data-modes="color gray mono"><label>{ui.smooth} <output></output></label><input type="range" aria-label={ui.smooth} min="0" max="100" step="1"></div>
             </div>
           </div>
           <details class="adv">
             <summary>{ui.more}</summary>
             <div class="adv-grid">
-              <div class="row" data-key="detail" data-modes="color gray mono"><label>{ui.detail} <output></output></label><input type="range" min="10" max="100" step="1"></div>
-              <div class="row" data-key="speckle" data-modes="color gray mono"><label>{ui.specks} <output></output></label><input type="range" min="0" max="120" step="1"></div>
-              <div class="row" data-key="blur" id="blurRow" data-modes="color gray mono"><label>{ui.denoise} <output></output></label><input type="range" min="0" max="4" step="0.5"></div>
+              <div class="row" data-key="detail" data-modes="color gray mono"><label>{ui.detail} <output></output></label><input type="range" aria-label={ui.detail} min="10" max="100" step="1"></div>
+              <div class="row" data-key="speckle" data-modes="color gray mono"><label>{ui.specks} <output></output></label><input type="range" aria-label={ui.specks} min="0" max="120" step="1"></div>
+              <div class="row" data-key="blur" id="blurRow" data-modes="color gray mono"><label>{ui.denoise} <output></output></label><input type="range" aria-label={ui.denoise} min="0" max="4" step="0.5"></div>
             </div>
           </details>
         </div>

@@ -29,4 +29,21 @@ const D = dir.d;
     ))}
   </nav>
   <p class="dx-empty" id="dxe" hidden>{D.empty}</p>
+  {dir.guides && (
+    <section class="dx-group" aria-labelledby="dx-guides-h">
+      <header class="dx-gh"><div><h3 id="dx-guides-h">{dir.guidesHeading}</h3></div><span class="dx-count">{dir.guides.length}</span></header>
+      <ul class="dx-grid" role="list">
+        {dir.guides.map((g) => (
+          <li style={'--h:' + g.hue}>
+            <a class="dx-card" href={g.href}>
+              <span class="dx-kind">{dir.guidesHeading}</span>
+              <h4>{g.title}</h4>
+              <p>{g.blurb}</p>
+              <span class="dx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </div></section>

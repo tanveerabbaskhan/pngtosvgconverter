@@ -17,7 +17,7 @@ function hueCss(h){
   const h2=(h+55)%360;
   return `<style>
 :root{--accent:hsl(${h} 95% 72%);--accent-2:hsl(${h2} 85% 60%);--grad:linear-gradient(135deg,var(--accent),var(--accent-2))}
-[data-theme=light]{--accent:hsl(${h} 72% 50%);--accent-2:hsl(${h2} 80% 36%)}
+[data-theme=light]{--accent:hsl(${h} 75% 40%);--accent-2:hsl(${h2} 80% 28%)}
 .glow{background:radial-gradient(900px 500px at 15% -5%,hsla(${h},95%,70%,.18),transparent 60%),radial-gradient(800px 480px at 90% 0%,hsla(${h2},85%,60%,.12),transparent 60%)}
 [data-theme=light] .glow{background:radial-gradient(900px 500px at 15% -5%,hsla(${h},80%,55%,.14),transparent 60%),radial-gradient(800px 480px at 90% 0%,hsla(${h2},80%,40%,.10),transparent 60%)}
 .hv-art.before svg{filter:saturate(.3) contrast(.8) brightness(.92)}
@@ -56,6 +56,7 @@ function graph(o){
   g.push({'@type':'ImageObject','@id':imgId,url:DOMAIN+S.OG.path,contentUrl:DOMAIN+S.OG.path,width:S.OG.w,height:S.OG.h,caption:o.ogAlt||S.OG.alt,inLanguage:lang});
   const wp={'@type':o.pageType||'WebPage','@id':pageId,url,name:o.title,description:o.desc,inLanguage:lang,isPartOf:{'@id':siteId},primaryImageOfPage:{'@id':imgId},image:{'@id':imgId},datePublished:PUBLISHED,dateModified:MODIFIED,potentialAction:[{'@type':'ReadAction',target:[url]}]};
   if(o.about)wp.about={'@id':orgId};
+  if(o.pageType==='Article'){wp.headline=o.title;wp.author={'@id':orgId};wp.publisher={'@id':orgId};wp.mainEntityOfPage={'@id':pageId}}
   if(o.pageType==='ContactPage')wp.mainEntity={'@id':orgId};
   if(o.crumbs&&o.crumbs.length){wp.breadcrumb={'@id':url+'#breadcrumb'}}
   if(o.app){wp.mainEntity={'@id':url+'#app'}}
