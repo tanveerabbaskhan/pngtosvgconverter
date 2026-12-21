@@ -72,6 +72,20 @@ function traceCurrent(){
       for(const s of p.shapes)s.pts=s.pts.map(q=>[q[0]-p.extents.minX,q[1]-p.extents.minY]);
     }
     state.layers=C.shapesToLayers(p.shapes);
+    // merge near-identical colours down to the slider count (SVG repair route)
+    const maxLayers=parseInt(($('#cutColors')||{}).value,10)||0;
+    if(tool==='layered-svg-maker'&&maxLayers&&state.layers.length>maxLayers){
+      const dist=(a,b)=>{const A=C.hexToRgb(a.hex)||[0,0,0],B=C.hexToRgb(b.hex)||[0,0,0];
+        return (A[0]-B[0])**2+(A[1]-B[1])**2+(A[2]-B[2])**2};
+      while(state.layers.length>maxLayers){
+        let bi=-1,bj=-1,bd=1e18;
+        for(let i=0;i<state.layers.length;i++)for(let j=i+1;j<state.layers.length;j++){
+          const d=dist(state.layers[i],state.layers[j]);if(d<bd){bd=d;bi=i;bj=j}}
+        state.layers[bi].loops.push(...state.layers[bj].loops);
+        state.layers[bi].nodes+=state.layers[bj].nodes;
+        state.layers.splice(bj,1);
+      }
+    }
     state.layers.forEach(l=>{l.role=l.role||'cut'});
     // exact width: from SVG physical size if present, else viewBox units at DPI
     const dpi=parseInt(($('#cutDpi')||{}).value,10)||96;
@@ -221,9 +235,13 @@ async function batchZip(){
         stacked:!$('#cutStack')||$('#cutStack .on').dataset.s==='stacked'});
       r.layers.forEach((l,i)=>{l.name='layer-'+(i+1);l.role='cut'});
       if(tool==='layered-svg-maker'){
-        out.push({name:name+'-layered.svg',data:C.layeredSvg(r.layers,w,h,{widthMm:widthMm(),regMarks:$('#cutReg')&&$('#cutReg').checked})});
-        r.layers.forEach((l,i)=>out.push({name:name+'-layer-'+(i+1)+'.svg',
-          data:C.layeredSvg(r.layers,w,h,{widthMm:widthMm(),only:i,regMarks:$('#cutReg')&&$('#cutReg').checked})}));
+        const reg=$('#cutReg')&&$('#cutReg').checked;
+        out.push({name:name+'/'+name+'-layered.svg',data:C.layeredSvg(r.layers,w,h,{widthMm:widthMm(),regMarks:reg})});
+        r.layers.forEach((l,i)=>{
+          out.push({name:name+'/'+name+'-layer-'+(i+1)+'.svg',
+            data:C.layeredSvg(r.layers,w,h,{widthMm:widthMm(),only:i,regMarks:reg})});
+          out.push({name:name+'/'+name+'-layer-'+(i+1)+'.dxf',
+            data:C.dxfWrite(C.scaleLayers([l],w,h,widthMm(),reg),{unit:'mm'})});});
       }else{
         out.push({name:name+'.dxf',data:C.dxfWrite(C.scaleLayers(r.layers,w,h,widthMm()),{unit:'mm'})});
       }
