@@ -20,7 +20,7 @@ module.exports={
  },
  js:{
   needImage:'Wybierz plik obrazu',readFail:'Nie udało się odczytać tego obrazu',tracedAt:'trasowanie w {w}×{h}',
-  smaller:'<span class="delta good">o {pct}% mniejszy</span> niż PNG ({size})',larger:'<span class="delta warn">o {pct}% większy</span> niż PNG ({size})',
+  smaller:'<span class="delta good">o {pct}% mniejszy</span> niż {fmt} ({size})',larger:'<span class="delta warn">o {pct}% większy</span> niż {fmt} ({size})',
   noShapes:'Brak widocznych kształtów — spróbuj zmniejszyć „Usuń plamki”.',pts:'pkt',moreChars:'… jeszcze {n} znaków',lines:'wierszy: {n}',previewOnly:'tylko podgląd — Kopiuj lub Pobierz daje cały plik',
   runs:'przebiegów: {n} · teraz {size}',run1:'1 przebieg · teraz {size}',fullCopied:'Skopiowano cały SVG',downloaded:'Pobrano SVG · {size}',copied:'Skopiowano kod SVG',
   dirStatus:'Wyświetlono {a} z {b} narzędzi'

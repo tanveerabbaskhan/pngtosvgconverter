@@ -20,7 +20,7 @@ module.exports={
  },
  js:{
   needImage:'يرجى اختيار ملف صورة',readFail:'تعذّرت قراءة هذه الصورة',tracedAt:'تم التتبّع بأبعاد {w}×{h}',
-  smaller:'أصغر بنسبة <span class="delta good">{pct}%</span> من PNG بحجم {size}',larger:'أكبر بنسبة <span class="delta warn">{pct}%</span> من PNG بحجم {size}',
+  smaller:'أصغر بنسبة <span class="delta good">{pct}%</span> من {fmt} بحجم {size}',larger:'أكبر بنسبة <span class="delta warn">{pct}%</span> من {fmt} بحجم {size}',
   noShapes:'لا توجد أشكال لعرضها. جرّب خفض «إزالة البقع».',pts:'نقاط',moreChars:'… و{n} حرفًا أخرى',lines:'{n} سطرًا',previewOnly:'معاينة فقط — انسخ أو نزّل للحصول على الملف كاملًا',
   runs:'{n} تشغيلات · الآن {size}',run1:'تشغيل واحد · الآن {size}',fullCopied:'تم نسخ SVG كاملًا',downloaded:'تم تنزيل SVG · {size}',copied:'تم نسخ شيفرة SVG',
   dirStatus:'عرض {a} من {b} أداة'

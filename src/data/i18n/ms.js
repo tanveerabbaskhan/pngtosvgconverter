@@ -20,7 +20,7 @@ module.exports={
  },
  js:{
   needImage:'Sila pilih fail imej',readFail:'Imej itu tidak dapat dibaca',tracedAt:'dijejak pada {w}×{h}',
-  smaller:'<span class="delta good">{pct}% lebih kecil</span> daripada PNG {size}',larger:'<span class="delta warn">{pct}% lebih besar</span> daripada PNG {size}',
+  smaller:'<span class="delta good">{pct}% lebih kecil</span> daripada {fmt} {size}',larger:'<span class="delta warn">{pct}% lebih besar</span> daripada {fmt} {size}',
   noShapes:'Tiada bentuk kelihatan — cuba kurangkan “Buang bintik”.',pts:'titik',moreChars:'… {n} aksara lagi',lines:'{n} baris',previewOnly:'pratonton sahaja — Salin atau Muat turun memberi fail penuh',
   runs:'{n} larian · kini {size}',run1:'1 larian · kini {size}',fullCopied:'SVG penuh disalin',downloaded:'SVG dimuat turun · {size}',copied:'Kod SVG disalin',
   dirStatus:'Memaparkan {a} daripada {b} alat'

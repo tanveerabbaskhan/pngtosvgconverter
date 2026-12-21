@@ -20,7 +20,7 @@ module.exports={
  },
  js:{
   needImage:'Выберите файл изображения',readFail:'Не удалось прочитать это изображение',tracedAt:'трассировка при {w}×{h}',
-  smaller:'<span class="delta good">на {pct}% меньше</span>, чем PNG в {size}',larger:'<span class="delta warn">на {pct}% больше</span>, чем PNG в {size}',
+  smaller:'<span class="delta good">на {pct}% меньше</span>, чем {fmt} в {size}',larger:'<span class="delta warn">на {pct}% больше</span>, чем {fmt} в {size}',
   noShapes:'Видимых фигур нет — попробуйте уменьшить «Убрать пятна».',pts:'тч.',moreChars:'… ещё {n} симв.',lines:'строк: {n}',previewOnly:'только предпросмотр — «Копировать» или «Скачать» дают весь файл',
   runs:'запусков: {n} · сейчас {size}',run1:'1 запуск · сейчас {size}',fullCopied:'Весь SVG скопирован',downloaded:'SVG скачан · {size}',copied:'Код SVG скопирован',
   dirStatus:'Показано инструментов: {a} из {b}'

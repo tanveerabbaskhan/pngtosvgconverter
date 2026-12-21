@@ -290,9 +290,11 @@ function render(){
   const png=src.bytes,mx=Math.max(png,bytes,1);
   $('#barPng').style.transform='scaleX('+(png/mx)+')';$('#barSvg').style.transform='scaleX('+(bytes/mx)+')';
   const pct=png>0?(1-bytes/png)*100:0;
+  const fmt=((src.name||'').match(/\.([a-z0-9]+)$/i)||[])[1];
+  const fmtLabel=fmt?fmt.toUpperCase():'PNG';
   $('#mSizeSub').innerHTML=pct>=0
-    ?L('smaller','<span class="delta good">{pct}% smaller</span> than the {size} PNG',{pct:pct.toFixed(0),size:fmtBytes(png)})
-    :L('larger','<span class="delta warn">{pct}% larger</span> than the {size} PNG',{pct:Math.abs(pct).toFixed(0),size:fmtBytes(png)});
+    ?L('smaller','<span class="delta good">{pct}% smaller</span> than the {size} {fmt}',{pct:pct.toFixed(0),size:fmtBytes(png),fmt:fmtLabel})
+    :L('larger','<span class="delta warn">{pct}% larger</span> than the {size} {fmt}',{pct:Math.abs(pct).toFixed(0),size:fmtBytes(png),fmt:fmtLabel});
   $('#mStack').innerHTML=vis.map(l=>`<i style="width:${l.share*100}%;background:${l.hex}"></i>`).join('');
   renderLayers();
   renderCode(str);

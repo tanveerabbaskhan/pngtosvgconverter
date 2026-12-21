@@ -20,7 +20,7 @@ module.exports={
  },
  js:{
   needImage:'Elige un archivo de imagen',readFail:'No se pudo leer esa imagen',tracedAt:'trazado a {w}×{h}',
-  smaller:'<span class="delta good">{pct}% más pequeño</span> que el PNG de {size}',larger:'<span class="delta warn">{pct}% más grande</span> que el PNG de {size}',
+  smaller:'<span class="delta good">{pct}% más pequeño</span> que el {fmt} de {size}',larger:'<span class="delta warn">{pct}% más grande</span> que el {fmt} de {size}',
   noShapes:'No hay formas visibles: prueba a reducir «Quitar motas».',pts:'pts',moreChars:'… {n} caracteres más',lines:'{n} líneas',previewOnly:'solo vista previa: Copiar o Descargar da el archivo completo',
   runs:'{n} ejecuciones · ahora {size}',run1:'1 ejecución · ahora {size}',fullCopied:'SVG completo copiado',downloaded:'SVG descargado · {size}',copied:'Código SVG copiado',
   dirStatus:'Mostrando {a} de {b} herramientas'

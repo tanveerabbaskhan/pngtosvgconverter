@@ -33,6 +33,9 @@ const RULES = {
   '/guides/how-to-convert-png-to-svg/': '/guides/how-to-convert-png-to-svg/',   // restored real page 2026-12-21
   '/guides/how-to-reduce-svg-nodes/': '/guides/how-to-reduce-svg-nodes/',       // restored real page 2026-12-21
   '/guides/how-to-vectorize-an-image/': '/image-to-svg-converter/',
+  '/guides/png-vs-svg/': '/compare/png-vs-svg/',                // old guide slug seen in GSC 404s 2026-12-21
+  '/guides/convert-logo-to-svg/': '/logo-to-svg-converter/',    // GSC 404 fr/ja 2026-12-21
+  '/guides/how-image-tracing-works/': '/image-to-svg-converter/', // GSC 404 fr 2026-12-21
   '/svg/': '/sitemap/',
   '/svg/what-is-image-tracing/': '/image-to-svg-converter/',    // tracing is what the converter does
   '/svg/what-is-image-vectorization/': '/raster-to-vector-converter/',
@@ -57,4 +60,8 @@ function build() {
   return out.filter((r) => r.from !== r.to);
 }
 
-module.exports = { build, RULES, OLD_LOCALES, NEW_LOCALES: [...NEW_LOCALES] };
+// Wildcard rules for the host _redirects file only (not Astro pages): old WordPress
+// install under /news/ (wp-admin, feeds, plugins) seen in GSC 404s 2026-12-21.
+const WILDCARDS = [['/news/*', '/', 301]];
+
+module.exports = { build, RULES, WILDCARDS, OLD_LOCALES, NEW_LOCALES: [...NEW_LOCALES] };

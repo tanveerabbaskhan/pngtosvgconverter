@@ -20,7 +20,7 @@ module.exports={
  },
  js:{
   needImage:'कृपया इमेज फ़ाइल चुनें',readFail:'यह इमेज पढ़ी नहीं जा सकी',tracedAt:'{w}×{h} पर ट्रेस किया गया',
-  smaller:'{size} के PNG से <span class="delta good">{pct}% छोटा</span>',larger:'{size} के PNG से <span class="delta warn">{pct}% बड़ा</span>',
+  smaller:'{size} के {fmt} से <span class="delta good">{pct}% छोटा</span>',larger:'{size} के {fmt} से <span class="delta warn">{pct}% बड़ा</span>',
   noShapes:'दिखाने के लिए कोई आकृति नहीं। “धब्बे हटाएँ” घटाकर देखें।',pts:'बिंदु',moreChars:'… {n} और अक्षर',lines:'{n} पंक्तियाँ',previewOnly:'केवल प्रीव्यू — पूरी फ़ाइल के लिए कॉपी या डाउनलोड करें',
   runs:'{n} बार चलाया · अभी {size}',run1:'1 बार चलाया · अभी {size}',fullCopied:'पूरा SVG कॉपी हो गया',downloaded:'SVG डाउनलोड हो गया · {size}',copied:'SVG कोड कॉपी हो गया',
   dirStatus:'{b} में से {a} टूल दिखाए जा रहे हैं'

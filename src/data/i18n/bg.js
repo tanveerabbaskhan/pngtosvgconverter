@@ -20,7 +20,7 @@ module.exports={
  },
  js:{
   needImage:'Изберете файл с изображение',readFail:'Изображението не можа да бъде прочетено',tracedAt:'трасирано на {w}×{h}',
-  smaller:'<span class="delta good">с {pct}% по-малък</span> от PNG с размер {size}',larger:'<span class="delta warn">с {pct}% по-голям</span> от PNG с размер {size}',
+  smaller:'<span class="delta good">с {pct}% по-малък</span> от {fmt} с размер {size}',larger:'<span class="delta warn">с {pct}% по-голям</span> от {fmt} с размер {size}',
   noShapes:'Няма видими форми — опитайте да намалите „Премахване на петна“.',pts:'т.',moreChars:'… още {n} знака',lines:'{n} реда',previewOnly:'само преглед — „Копиране“ или „Изтегляне“ дава целия файл',
   runs:'{n} изпълнения · сега {size}',run1:'1 изпълнение · сега {size}',fullCopied:'Целият SVG е копиран',downloaded:'SVG е изтеглен · {size}',copied:'SVG кодът е копиран',
   dirStatus:'Показани {a} от {b} инструмента'

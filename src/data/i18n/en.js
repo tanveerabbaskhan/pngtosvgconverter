@@ -22,7 +22,7 @@ module.exports={
  },
  js:{
   needImage:'Please choose an image file',readFail:'Could not read that image',tracedAt:'traced at {w}×{h}',
-  smaller:'<span class="delta good">{pct}% smaller</span> than the {size} PNG',larger:'<span class="delta warn">{pct}% larger</span> than the {size} PNG',
+  smaller:'<span class="delta good">{pct}% smaller</span> than the {size} {fmt}',larger:'<span class="delta warn">{pct}% larger</span> than the {size} {fmt}',
   noShapes:'No visible shapes — try lowering “Remove specks”.',pts:'pts',moreChars:'… {n} more characters',lines:'{n} lines',previewOnly:'preview only — Copy or Download gives the full file',
   runs:'{n} runs · now {size}',run1:'1 run · now {size}',fullCopied:'Full SVG copied',downloaded:'SVG downloaded · {size}',copied:'SVG code copied',
   dirStatus:'Showing {a} of {b} tools'

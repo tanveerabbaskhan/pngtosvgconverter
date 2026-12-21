@@ -20,7 +20,7 @@ module.exports={
  },
  js:{
   needImage:'이미지 파일을 선택하세요',readFail:'이 이미지를 읽을 수 없습니다',tracedAt:'{w}×{h}로 추적됨',
-  smaller:'{size} PNG보다 <span class="delta good">{pct}% 작음</span>',larger:'{size} PNG보다 <span class="delta warn">{pct}% 큼</span>',
+  smaller:'{size} {fmt}보다 <span class="delta good">{pct}% 작음</span>',larger:'{size} {fmt}보다 <span class="delta warn">{pct}% 큼</span>',
   noShapes:'표시할 도형이 없습니다. “점 잡티 제거” 값을 낮춰 보세요.',pts:'점',moreChars:'… {n}자 더 있음',lines:'{n}줄',previewOnly:'미리보기만 표시 — 복사 또는 다운로드로 전체 파일을 받으세요',
   runs:'{n}회 실행 · 현재 {size}',run1:'1회 실행 · 현재 {size}',fullCopied:'전체 SVG를 복사했습니다',downloaded:'SVG를 다운로드했습니다 · {size}',copied:'SVG 코드를 복사했습니다',
   dirStatus:'도구 {b}개 중 {a}개 표시 중'

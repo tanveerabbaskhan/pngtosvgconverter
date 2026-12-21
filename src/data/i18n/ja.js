@@ -20,7 +20,7 @@ module.exports={
  },
  js:{
   needImage:'画像ファイルを選択してください',readFail:'この画像を読み込めませんでした',tracedAt:'{w}×{h} でトレース',
-  smaller:'{size}のPNGより<span class="delta good">{pct}%小さい</span>',larger:'{size}のPNGより<span class="delta warn">{pct}%大きい</span>',
+  smaller:'{size}の{fmt}より<span class="delta good">{pct}%小さい</span>',larger:'{size}の{fmt}より<span class="delta warn">{pct}%大きい</span>',
   noShapes:'表示できるシェイプがありません。「ノイズ除去」を下げてみてください。',pts:'点',moreChars:'… あと{n}文字',lines:'{n}行',previewOnly:'プレビューのみ — コピーまたはダウンロードで全体を取得できます',
   runs:'{n}回実行 · 現在 {size}',run1:'1回実行 · 現在 {size}',fullCopied:'SVG全体をコピーしました',downloaded:'SVGをダウンロードしました · {size}',copied:'SVGコードをコピーしました',
   dirStatus:'{b}件中{a}件のツールを表示'

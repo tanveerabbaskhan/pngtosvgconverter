@@ -20,7 +20,7 @@ module.exports={
  },
  js:{
   needImage:'Lütfen bir görsel dosyası seçin',readFail:'Bu görsel okunamadı',tracedAt:'{w}×{h} üzerinde izlendi',
-  smaller:'{size} PNG’den <span class="delta good">%{pct} daha küçük</span>',larger:'{size} PNG’den <span class="delta warn">%{pct} daha büyük</span>',
+  smaller:'{size} {fmt}’den <span class="delta good">%{pct} daha küçük</span>',larger:'{size} {fmt}’den <span class="delta warn">%{pct} daha büyük</span>',
   noShapes:'Görünür şekil yok — “Lekeleri kaldır” değerini düşürmeyi deneyin.',pts:'nokta',moreChars:'… {n} karakter daha',lines:'{n} satır',previewOnly:'yalnızca önizleme — Kopyala veya İndir tüm dosyayı verir',
   runs:'{n} çalıştırma · şimdi {size}',run1:'1 çalıştırma · şimdi {size}',fullCopied:'Tüm SVG kopyalandı',downloaded:'SVG indirildi · {size}',copied:'SVG kodu kopyalandı',
   dirStatus:'{b} araçtan {a} tanesi gösteriliyor'
