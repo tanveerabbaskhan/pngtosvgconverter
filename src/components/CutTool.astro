@@ -121,8 +121,8 @@ const dropText = id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dro
               <button class="btn" id="cutDlBatch" type="button" hidden>{ui.downloadBatch}</button>}
           </div>
         </div>
-        <div class="viewer cut-viewer" id="cutViewer">
-          <div class="pane vec"><div class="stage" id="cutStage" role="img" aria-label={ui.preview}></div></div>
+        <div class="cut-viewer" id="cutViewer" style="position:relative;min-height:280px;border-radius:14px;overflow:hidden;border:1px solid var(--line,#ddd);display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(var(--surface-2,#f4f4f8) 0% 25%,var(--surface-3,#e9e9f2) 0% 50%) 0 0/22px 22px">
+          <div class="cut-pane" style="width:100%"><div class="cut-stage" id="cutStage" role="img" aria-label={ui.preview} style="display:flex;align-items:center;justify-content:center;padding:18px;width:100%;box-sizing:border-box"></div></div>
         </div>
         <div class="metrics m3">
           <div class="tile"><div class="k">{ui.layers}</div><div class="v" id="cutMLayers">–</div></div>

@@ -1,5 +1,5 @@
 ---
-import { layoutLib, S } from '../lib/site.mjs';
+import { layoutLib, S, assetVersion } from '../lib/site.mjs';
 const { o } = Astro.props;
 const { urlOf, avail, graph, hueCss, LB } = layoutLib;
 const url = urlOf(o.path, o.locale);
@@ -56,5 +56,5 @@ const ld = JSON.stringify(graph(o)).replace(/</g, '\\u003c');
 <meta name="twitter:image:alt" content={o.ogAlt || S.OG.alt} />
 <script type="application/ld+json" is:inline set:html={ld}></script>
 <script is:inline set:html={themeInit}></script>
-<link rel="stylesheet" href={o.r + 'assets/style.css'} />
+<link rel="stylesheet" href={o.r + assetVersion.assetUrl('style.css')} />
 <style is:inline set:html={hue}></style>

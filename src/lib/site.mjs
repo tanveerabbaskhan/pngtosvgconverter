@@ -7,6 +7,7 @@ export const dataModule = (f) => require(path.join(process.cwd(), 'src', 'data',
 export const collected = dataModule('page-model.js').pages;
 export const layoutLib = dataModule('layout.js');
 export const S = dataModule('site.js');
+export const assetVersion = dataModule('asset-version.js');
 
 /** Map a generated file path to an Astro rest-route param ('' = site root). */
 export const routeOf = (file) => file.replace(/(^|\/)index\.html$/, '').replace(/\/$/, '');

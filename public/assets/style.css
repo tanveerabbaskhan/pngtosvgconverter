@@ -823,8 +823,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .cut-size input[type=number]{width:110px;height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-weight:700}
 .conv select{height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-weight:600}
 .cut-viewer{height:auto;min-height:280px;cursor:default;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(var(--surface-2) 0% 25%,var(--surface-3) 0% 50%) 0 0/22px 22px}
-.cut-viewer .pane{position:static;width:100%}
-.cut-viewer .stage{display:flex;align-items:center;justify-content:center;padding:18px}
+.cut-viewer .cut-pane{width:100%}
+.cut-viewer .cut-stage{display:flex;align-items:center;justify-content:center;padding:18px;width:100%;box-sizing:border-box}
 .cut-layer{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--surface-2);flex-wrap:wrap}
 .cut-layer.off{opacity:.45}
 .cut-eye{width:30px;height:30px;border-radius:9px;border:1px solid var(--line-2);display:grid;place-items:center;background:var(--surface)}
@@ -843,8 +843,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .sx-deep .sx-checks{max-width:78ch;margin:14px 0}
 
 [data-cut-tool] [hidden]{display:none!important}
-.cut-viewer .pane{position:static;clip-path:none;background:none;overflow:visible}
-.cut-viewer .stage{position:static}
-.cut-viewer .stage svg{width:min(100%,560px)!important;height:auto!important;max-height:460px}
+.cut-viewer .cut-stage svg{width:min(100%,560px)!important;height:auto!important;max-height:460px}
 
 [data-cut-tool] .row.inline label small{display:block;font-weight:400;color:var(--muted)}

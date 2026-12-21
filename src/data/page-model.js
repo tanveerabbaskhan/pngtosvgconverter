@@ -18,6 +18,7 @@ const EN=require('./i18n/en');
 const NAMES_I18N=require('./i18n/tool-names');
 const toolTranslations=require('./tool-translations');
 const CUT_UI=require('./i18n/cut-ui');
+const {assetUrl}=require('./asset-version');
 
 const badge=p=>p.kw.replace(/ to .*/,'');
 // SEO title pattern per locale: Free + tool name + Online, localised word order.
@@ -71,17 +72,17 @@ const stripA=s=>s.replace(/<a [^>]*>/g,'').replace(/<\/a>/g,'');
 function toolScripts(r,p,T,withDir,loc='en'){
   if(p&&p.custom){
     return `<script>window.CUTUI=${JSON.stringify({...CUT_UI.en,...(CUT_UI[loc]||{})}).replace(/</g,'\\u003c')};window.PAGE=${JSON.stringify({tool:p.slug})};</script>
-<script src="${r}assets/site.js" defer></script>
-<script>(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.src='${r}assets/dir.js';document.body.appendChild(s)}var el=document.getElementById('all');if(el&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load()}},{rootMargin:'700px'});io.observe(el)}else load()})();</script>
-<script src="${r}assets/cutcore.js" defer></script>
-<script src="${r}assets/cuttools.js" defer></script>`;
+<script src="${r}${assetUrl('site.js')}" defer></script>
+<script>(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.src='${r}${assetUrl('dir.js')}';document.body.appendChild(s)}var el=document.getElementById('all');if(el&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load()}},{rootMargin:'700px'});io.observe(el)}else load()})();</script>
+<script src="${r}${assetUrl('cutcore.js')}" defer></script>
+<script src="${r}${assetUrl('cuttools.js')}" defer></script>`;
   }
   const sc=p&&p.group!=='raster'?'svgtools':'trace';
   return `<script>window.I18N=${JSON.stringify(T.js).replace(/</g,'\\u003c')};window.PAGE=${p?pageJson(p):'{}'};</script>
-<script src="${r}assets/site.js" defer></script>
-<script src="${r}assets/hero.js" defer></script>
-<script>(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.src='${r}assets/dir.js';document.body.appendChild(s)}var el=document.getElementById('all');if(el&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load()}},{rootMargin:'700px'});io.observe(el)}else load()})();</script>
-<script src="${r}assets/${sc}.js" defer></script>`;
+<script src="${r}${assetUrl('site.js')}" defer></script>
+<script src="${r}${assetUrl('hero.js')}" defer></script>
+<script>(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.src='${r}${assetUrl('dir.js')}';document.body.appendChild(s)}var el=document.getElementById('all');if(el&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load()}},{rootMargin:'700px'});io.observe(el)}else load()})();</script>
+<script src="${r}${assetUrl(sc+'.js')}" defer></script>`;
 }
 
 const written=[];
@@ -170,7 +171,7 @@ function staticPage(def,loc='en'){
   const r=loc==='en'?'../':'../../',url=urlOf('/'+def.slug+'/',loc);
   const T=loc==='en'?EN:require('./i18n/'+loc);
   const o={locale:loc,T,path:'/'+def.slug+'/',r,base:r,kind:'static',alt:staticLocales.length>1,avail:staticLocales,title:def.title,desc:def.desc,pageType:def.type,about:def.about,hue:258,homeHref:loc==='en'?'../':'../',
-    crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name:def.crumb||def.h1,url}],scripts:`<script src="${r}assets/site.js" defer></script>`};
+    crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name:def.crumb||def.h1,url}],scripts:`<script src="${r}${assetUrl('site.js')}" defer></script>`};
   o.def=def;o.crumbBase=loc==='en'?r:'../';
   page(loc==='en'?`${def.slug}/index.html`:`${loc}/${def.slug}/index.html`,o);
 }
@@ -220,7 +221,7 @@ function guidePage(key,loc){
     homeHref:loc==='en'?'../../':'/'+loc+'/',uploadBtn:T.nav.upload,
     crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name:g.crumb,url}],
     faq:g.faq.map(([q,a])=>({q,a})),faqName:g.crumb+' FAQ',
-    scripts:`<script src="${r}assets/site.js" defer></script>`};
+    scripts:`<script src="${r}${assetUrl('site.js')}" defer></script>`};
   o.def={h1:g.h1,lead:g.lead,crumb:g.crumb,body:guideBody(g,loc)};
   o.crumbBase='../../';
   page(loc==='en'?GUIDE_PATHS[key]+'/index.html':loc+'/'+GUIDE_PATHS[key]+'/index.html',o);
@@ -229,7 +230,7 @@ function guidePage(key,loc){
 function notFoundPage(){
   const def=SP.notFound,r='';
   const o={locale:'en',T:EN,path:'/404.html',r,base:r,kind:'404',base404:true,noindex:true,title:def.title,desc:def.desc,hue:258,homeHref:'/',
-    crumbs:[],main:`<section class="hero hero3 static"><div class="wrap"><header class="hero-head"><h1>${esc(def.h1)}</h1><p class="hero-lead">${esc(def.lead)}</p></header></div></section>\n<div class="prose-wrap"><div class="card prose">${def.body}</div></div>`,scripts:`<script src="/assets/site.js" defer></script>`};
+    crumbs:[],main:`<section class="hero hero3 static"><div class="wrap"><header class="hero-head"><h1>${esc(def.h1)}</h1><p class="hero-lead">${esc(def.lead)}</p></header></div></section>\n<div class="prose-wrap"><div class="card prose">${def.body}</div></div>`,scripts:`<script src="/${assetUrl('site.js')}" defer></script>`};
   o.def=def;
   page('404.html',o);
 }

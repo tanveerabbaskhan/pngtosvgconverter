@@ -110,7 +110,7 @@ function render(){
   if(layers.length){
     const reg=$('#cutReg')&&$('#cutReg').checked;
     stage.innerHTML=C.layeredSvg(layers,state.srcW,state.srcH,{widthMm:widthMm(),regMarks:reg});
-    const svg=stage.querySelector('svg');if(svg){svg.removeAttribute('width');svg.removeAttribute('height');svg.style.width='min(100%,560px)';svg.style.height='auto';svg.style.maxHeight='460px';svg.style.display='block'}
+    const svg=stage.querySelector('svg');if(svg){svg.removeAttribute('width');svg.removeAttribute('height');svg.style.width='min(100%,560px)';svg.style.height='auto';svg.style.maxHeight='460px';svg.style.maxWidth='100%';svg.style.display='block'}
   }else stage.innerHTML='';
   // metrics + preflight
   const mmPerUnit=state.srcW?widthMm()/state.srcW:1;
