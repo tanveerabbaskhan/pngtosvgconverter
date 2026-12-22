@@ -628,9 +628,150 @@ function bulkFiles(items,opts){
   return files;
 }
 
+
+/* ---------------- stencil + text helpers ---------------- */
+function labelComps(mask,w,h,val){
+  const lab=new Int32Array(w*h).fill(-1),comps=[];
+  for(let s=0;s<w*h;s++){if(mask[s]!==val||lab[s]>=0)continue;
+    const id=comps.length,stack=[s];lab[s]=id;let cnt=0,touch=false;
+    while(stack.length){const i=stack.pop();cnt++;const x=i%w,y=(i/w)|0;
+      if(x===0||y===0||x===w-1||y===h-1)touch=true;
+      const nb=[x>0?i-1:-1,x<w-1?i+1:-1,y>0?i-w:-1,y<h-1?i+w:-1];
+      for(const j of nb)if(j>=0&&mask[j]===val&&lab[j]<0){lab[j]=id;stack.push(j)}}
+    comps.push({id,cnt,touch});}
+  return {lab,comps};
+}
+function stencilMask(data,w,h,opts){
+  const o=Object.assign({thresh:150,contrast:0,invert:false,despeckle:0},opts||{});
+  const mask=new Uint8Array(w*h),f=1+o.contrast/100;
+  for(let i=0;i<w*h;i++){
+    const a=data[i*4+3]/255;
+    let lum=(data[i*4]*.299+data[i*4+1]*.587+data[i*4+2]*.114)*a+255*(1-a);
+    lum=clamp((lum-128)*f+128,0,255);
+    mask[i]=(lum<o.thresh)?1:0;
+    if(o.invert)mask[i]^=1;
+  }
+  if(o.despeckle>0){
+    const {lab,comps}=labelComps(mask,w,h,1);
+    for(let i=0;i<w*h;i++)if(mask[i]&&comps[lab[i]].cnt<o.despeckle)mask[i]=0;
+  }
+  return mask;
+}
+function countIslands(mask,w,h){
+  return labelComps(mask,w,h,0).comps.filter(c=>!c.touch).length;
+}
+/* Carve bridges: for each enclosed sheet island, find shortest path through
+   cut pixels to outer sheet/border and clear a strip bridgePx wide, so the
+   island stays attached to the sheet. Returns counts before/after. */
+function bridgeIslands(maskIn,w,h,bridgePx){
+  const mask=new Uint8Array(maskIn);
+  const before=countIslands(mask,w,h);let bridges=0;
+  const r=Math.max(0,Math.floor((bridgePx||3)/2));
+  for(let guard=0;guard<before+2;guard++){
+    const {lab,comps}=labelComps(mask,w,h,0);
+    const island=comps.find(c=>!c.touch);
+    if(!island)break;
+    const outer=new Set(comps.filter(c=>c.touch).map(c=>c.id));
+    const prev=new Int32Array(w*h).fill(-2),q=[];
+    for(let i=0;i<w*h;i++)if(mask[i]===1){
+      const x=i%w,y=(i/w)|0;
+      const nb=[x>0?i-1:-1,x<w-1?i+1:-1,y>0?i-w:-1,y<h-1?i+w:-1];
+      if(nb.some(j=>j>=0&&mask[j]===0&&lab[j]===island.id)){prev[i]=-1;q.push(i)}}
+    let target=-1;
+    for(let qi=0;qi<q.length&&target<0;qi++){
+      const i=q[qi],x=i%w,y=(i/w)|0;
+      if(x===0||y===0||x===w-1||y===h-1){target=i;break}
+      const nb=[x>0?i-1:-1,x<w-1?i+1:-1,y>0?i-w:-1,y<h-1?i+w:-1];
+      for(const j of nb){if(j<0)continue;
+        if(mask[j]===0&&outer.has(lab[j])){target=i;break}
+        if(mask[j]===1&&prev[j]===-2){prev[j]=i;q.push(j)}}}
+    if(target<0)break;
+    let cur=target;
+    while(cur>=0){const x=cur%w,y=(cur/w)|0;
+      for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+        const nx=x+dx,ny=y+dy;
+        if(nx>=0&&ny>=0&&nx<w&&ny<h)mask[ny*w+nx]=0;}
+      cur=prev[cur];}
+    bridges++;
+  }
+  return {mask,islandsBefore:before,islandsAfter:countIslands(mask,w,h),bridges};
+}
+function countCounters(layers){
+  // A counter (hole, e.g. inside O) is a loop contained inside another loop.
+  const loops=[];for(const l of layers)for(const lp of l.loops)loops.push(lp);
+  const inside=(pt,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+    if((yi>pt[1])!==(yj>pt[1])&&pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)c=!c}return c};
+  let n=0;
+  for(const lp of loops){if(!lp.pts.length)continue;
+    let depth=0;for(const o of loops)if(o!==lp&&inside(lp.pts[0],o.pts))depth++;
+    if(depth%2===1)n++;}
+  return n;
+}
+const PAPERS={a4:[210,297],letter:[215.9,279.4]};
+function tilePlan(widthMm,heightMm,paper,overlapMm){
+  const [pw,ph]=PAPERS[paper]||PAPERS.a4,margin=10,ov=overlapMm==null?10:overlapMm;
+  const printW=pw-margin*2,printH=ph-margin*2;
+  const stepX=Math.max(10,printW-ov),stepY=Math.max(10,printH-ov);
+  const cols=widthMm<=printW?1:1+Math.ceil((widthMm-printW)/stepX);
+  const rows=heightMm<=printH?1:1+Math.ceil((heightMm-printH)/stepY);
+  const tiles=[];
+  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++)
+    tiles.push({col,row,xMm:col*stepX,yMm:row*stepY,
+      wMm:Math.min(printW,widthMm-col*stepX),hMm:Math.min(printH,heightMm-row*stepY)});
+  return {paper:pw,pageW:pw,pageH:ph,margin,overlap:ov,printW,printH,cols,rows,tiles};
+}
+/* Tiled print PDF: JPEG of the stencil placed at exact mm size across pages,
+   with overlap, registration crosses, page labels and a 50 mm check bar. */
+function pdfTiled(jpeg,imgW,imgH,widthMm,heightMm,paper){
+  const plan=tilePlan(widthMm,heightMm,paper,10);
+  const pt=mm=>mm*72/25.4;
+  const enc=new TextEncoder();const objs=[];let next=1;
+  const addObj=body=>{const id=next++;objs.push({id,...body});return id};
+  const imgId=addObj({stream:jpeg,dict:'/Type /XObject /Subtype /Image /Width '+imgW+' /Height '+imgH+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode'});
+  const fontId=addObj({text:'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'});
+  const pageIds=[];
+  for(const t of plan.tiles){
+    const pw=pt(plan.pageW),ph=pt(plan.pageH),m=pt(plan.margin);
+    const iw=pt(widthMm),ih=pt(heightMm);
+    const ox=m-pt(t.xMm),oyTop=ph-m+pt(t.yMm);
+    let c='q '+m.toFixed(2)+' '+m.toFixed(2)+' '+pt(plan.printW).toFixed(2)+' '+pt(plan.printH).toFixed(2)+' re W n\n';
+    c+='q '+iw.toFixed(2)+' 0 0 '+ih.toFixed(2)+' '+ox.toFixed(2)+' '+(oyTop-ih).toFixed(2)+' cm /Im0 Do Q\nQ\n';
+    const cross=(x,y)=>{const s=pt(4);return (x-s).toFixed(2)+' '+y.toFixed(2)+' m '+(x+s).toFixed(2)+' '+y.toFixed(2)+' l '+x.toFixed(2)+' '+(y-s).toFixed(2)+' m '+x.toFixed(2)+' '+(y+s).toFixed(2)+' l S\n'};
+    c+='0.6 w 0 0 0 RG\n'+cross(m,ph-m)+cross(m+pt(plan.printW),ph-m)+cross(m,m)+cross(m+pt(plan.printW),m);
+    c+='BT /F0 9 Tf '+m.toFixed(2)+' '+(ph-m+pt(4)).toFixed(2)+' Td (Stencil tile '+(t.col+1)+','+(t.row+1)+' of '+plan.cols+'x'+plan.rows+' - print at 100% / actual size) Tj ET\n';
+    if(t.col===0&&t.row===0){
+      const bx=m,by=m-pt(6);
+      c+='2 w '+bx.toFixed(2)+' '+by.toFixed(2)+' m '+(bx+pt(50)).toFixed(2)+' '+by.toFixed(2)+' l S\n';
+      c+='BT /F0 8 Tf '+bx.toFixed(2)+' '+(by-pt(4)).toFixed(2)+' Td (50 mm check bar) Tj ET\n';
+    }
+    const cid=addObj({stream:enc.encode(c),dict:''});
+    pageIds.push(addObj({text:'<< /Type /Page /Parent PAGES /MediaBox [0 0 '+pw.toFixed(2)+' '+ph.toFixed(2)+'] /Contents '+cid+' 0 R /Resources << /XObject << /Im0 '+imgId+' 0 R >> /Font << /F0 '+fontId+' 0 R >> >> >>'}));
+  }
+  const pagesId=addObj({text:'<< /Type /Pages /Kids ['+pageIds.map(i=>i+' 0 R').join(' ')+'] /Count '+pageIds.length+' >>'});
+  const catId=addObj({text:'<< /Type /Catalog /Pages '+pagesId+' 0 R >>'});
+  const chunks=[enc.encode('%PDF-1.4\n')];let len=chunks[0].length;const offsets={};
+  for(const o of objs){
+    offsets[o.id]=len;
+    let head=o.id+' 0 obj\n';
+    if(o.stream){head+='<< '+o.dict+' /Length '+o.stream.length+' >>\nstream\n';
+      const hb=enc.encode(head),tail=enc.encode('\nendstream\nendobj\n');
+      chunks.push(hb,o.stream,tail);len+=hb.length+o.stream.length+tail.length;}
+    else{const b=enc.encode(head+o.text.replace('PAGES',pagesId+' 0 R')+'\nendobj\n');
+      chunks.push(b);len+=b.length;}
+  }
+  let xref='xref\n0 '+(next)+'\n0000000000 65535 f \n';
+  for(let i=1;i<next;i++)xref+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+  xref+='trailer\n<< /Size '+next+' /Root '+catId+' 0 R >>\nstartxref\n'+len+'\n%%EOF\n';
+  chunks.push(enc.encode(xref));
+  const total=chunks.reduce((a,c)=>a+c.length,0),out=new Uint8Array(total);let p=0;
+  for(const c of chunks){out.set(c,p);p+=c.length}
+  return {pdf:out,plan};
+}
+
 const api={traceImage,layeredSvg,loopsToPath,registrationMarks,parseSvg,shapesToLayers,preflight,
   dxfWrite,scaleLayers,zipStore,crc32,parseColor,toHex,hexToRgb,lengthToMm,flattenPath,loopArea,
-  weedStats,uniqueBaseNames,bulkFiles};
+  weedStats,uniqueBaseNames,bulkFiles,stencilMask,bridgeIslands,countIslands,countCounters,tilePlan,pdfTiled,labelComps};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.CutCore=api;
 })(typeof window!=='undefined'?window:globalThis);

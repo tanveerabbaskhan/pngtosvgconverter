@@ -859,3 +859,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .bulk-table .bulk-warn{color:var(--warn,#b45309);min-width:180px}
 .bulk-hint{color:var(--muted);font-size:12.5px;margin:10px 0 0}
 @media (max-width:720px){.bulk-panel{overflow-x:auto}.bulk-table{min-width:640px}}
+.cut-textin textarea{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:700 22px/1.35 system-ui,sans-serif;resize:vertical}
+.cut-textin .row{margin-top:10px}
+[data-cut-tool] input[type=color]{width:64px;height:38px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);padding:3px}
+[data-cut-tool] .seg3{--n:3}
+[data-cut-tool] select{max-width:100%}
+[data-cut-tool] #cutAlign,[data-cut-tool] #cutStencilMode{--n:3}
+.cut-textin .row.inline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.cut-textin .row.inline label{flex:1 1 260px}
+.cut-textin .row.inline label small{display:block;font-weight:400;color:var(--muted)}
+.cut-textin input[type=file]{max-width:100%}

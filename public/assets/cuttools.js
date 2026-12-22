@@ -4,10 +4,12 @@
 const C=window.CutCore,UI=window.CUTUI||{},PG=window.PAGE||{};
 const tool=PG.tool;
 const isBulk=tool==='bulk-png-to-svg';
+const isText=tool==='text-to-svg-converter';
+const isStencil=tool==='image-to-stencil-generator';
 const $=s=>document.querySelector(s);
 const fill=(s,o)=>String(s||'').replace(/\{(\w+)\}/g,(m,k)=>o&&o[k]!==undefined?o[k]:m);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-let state={kind:null,name:'sample',srcW:0,srcH:0,layers:[],warnings:null,batch:[],img:null,svgText:null,bulkItems:[],bulkSel:-1};
+let state={kind:null,name:'sample',srcW:0,srcH:0,layers:[],warnings:null,batch:[],img:null,svgText:null,bulkItems:[],bulkSel:-1,extraWarns:[],extraRows:[],maskCanvas:null,stencilStats:null,customFont:null};
 const unitMm={mm:1,cm:10,in:25.4};
 function widthMm(){const v=parseFloat($('#cutWidth').value)||0;return v*(unitMm[$('#cutUnit').value]||1)}
 function setWidthMm(mm){const u=$('#cutUnit').value;$('#cutWidth').value=Math.round(mm/(unitMm[u]||1)*100)/100}
@@ -42,6 +44,8 @@ const SAMPLE_SVG='<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="
 
 /* ---------- tracing / parsing ---------- */
 function traceCurrent(){
+  if(isText)return renderTextTool();
+  if(isStencil)return renderStencilTool();
   if(state.kind==='image'&&state.img){
     const img=state.img,maxDim=720;
     const scale=Math.min(1,maxDim/Math.max(img.width,img.height));
@@ -116,10 +120,12 @@ function render(){
   // metrics + preflight
   const mmPerUnit=state.srcW?widthMm()/state.srcW:1;
   const pf=C.preflight(layers,mmPerUnit);
-  $('#cutMLayers').textContent=layers.filter(l=>l.visible!==false).length||'–';
+  $('#cutMLayers').textContent=isText?(layers.length?C.countCounters(layers):'–')
+    :isStencil&&state.stencilStats?(state.stencilStats.islandsBefore+' → '+state.stencilStats.islandsAfter)
+    :(layers.filter(l=>l.visible!==false).length||'–');
   $('#cutMPaths').textContent=pf.paths||'–';
-  $('#cutMNodes').textContent=pf.nodes?pf.nodes.toLocaleString():'–';
-  const warns=[];
+  $('#cutMNodes').textContent=isStencil&&state.stencilStats?state.stencilStats.bridges:(pf.nodes?pf.nodes.toLocaleString():'–');
+  const warns=[...(state.extraWarns||[])];
   if(state.warnings){
     if(state.warnings.text)warns.push(fill(UI.textWarn,{n:state.warnings.text}));
     if(state.warnings.clip)warns.push(UI.clipWarn);
@@ -148,7 +154,7 @@ function render(){
     if(maxMm&&widthMm()>maxMm)warns.push(fill(UI.matWarn,{max:(maxMm/25.4).toFixed(2)+' in / '+maxMm+' mm'}));
     if(!warns.length&&layers.length)warns.push('✓ '+UI.weedOk);
   }else if(pf.tiny)warns.push(fill(UI.tinyWarn,{n:pf.tiny}));
-  const rows=[
+  const rows=[...(state.extraRows||[]),
     [UI.paths,pf.paths],[UI.nodes,pf.nodes.toLocaleString()],[UI.openPaths,pf.open],
     [UI.duplicates,pf.duplicates],[UI.tinyShapes,pf.tiny],
     [UI.smallest,pf.smallestMm!=null?(Math.round(pf.smallestMm*100)/100)+' mm':'–'],
@@ -190,6 +196,162 @@ function render(){
   if(batchBtn&&!isBulk)batchBtn.hidden=state.batch.length<2;
 }
 
+
+/* ---------- text to SVG ---------- */
+const FONT_STACKS={
+ sans:'800 {s}px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif',
+ serif:'700 {s}px Georgia,"Times New Roman",serif',
+ script:'700 {s}px "Segoe Script","Brush Script MT","Apple Chancery",cursive',
+ mono:'700 {s}px ui-monospace,Menlo,Consolas,monospace',
+ rounded:'800 {s}px "Arial Rounded MT Bold","Helvetica Rounded",system-ui,sans-serif'};
+function renderTextTool(){
+  const ta=$('#cutText');if(!ta)return;
+  const text=ta.value.replace(/\s+$/,'');
+  state.name='text';state.extraWarns=[];state.extraRows=[];
+  if(!text.trim()){state.layers=[];state.srcW=0;state.srcH=0;render();return}
+  const size=170*(parseFloat($('#cutTextSize').value)||100)/100;
+  const ls=(parseFloat($('#cutLetterSp').value)||0)/100*size
+    -($('#cutWeld').checked?size*0.09:0);
+  const lh=size*(parseFloat($('#cutLineH').value)||115)/100;
+  const curve=parseFloat($('#cutCurve').value)||0;
+  const align=($('#cutAlign .on')||{}).dataset?.a||'center';
+  const fontKey=$('#cutFont').value;
+  const font=(fontKey==='custom'&&state.customFont)
+    ?'700 {s}px "'+state.customFont+'"':FONT_STACKS[fontKey]||FONT_STACKS.sans;
+  const lines=text.split('\n');
+  const meas=document.createElement('canvas').getContext('2d');
+  meas.font=font.replace('{s}',size);
+  try{meas.letterSpacing=ls+'px'}catch(e){}
+  const widths=lines.map(l=>Math.max(1,meas.measureText(l||' ').width));
+  const W=Math.ceil(Math.max(...widths)+size*0.8);
+  const arch=Math.abs(curve)/100*size*1.6;
+  const H=Math.ceil(lh*lines.length+size*0.9+arch);
+  const c=document.createElement('canvas');c.width=Math.min(2200,W);c.height=H;
+  const x=c.getContext('2d',{willReadFrequently:true});
+  x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);
+  x.font=font.replace('{s}',size);x.textBaseline='middle';
+  try{x.letterSpacing=ls+'px'}catch(e){}
+  const fill=$('#cutFill').value||'#111111';
+  const joined=/[\u0590-\u08FF\u0900-\u097F]/.test(text);
+  if(curve&&joined)state.extraWarns.push(UI.curveJoinedWarn);
+  lines.forEach((line,li)=>{
+    const y0=size*0.75+li*lh+arch/2;
+    const draw=(txt,px,py,rot)=>{
+      x.save();x.translate(px,py);if(rot)x.rotate(rot);
+      if($('#cutOutline').checked){x.strokeStyle='#111111';x.lineWidth=Math.max(2,size*0.045);x.strokeText(txt,0,0)}
+      else{x.fillStyle='#111111';x.fillText(txt,0,0)}
+      x.restore();};
+    if(curve&&!joined){
+      const chars=[...line];const total=widths[li];
+      const R=Math.max(total*1.2,total/(Math.abs(curve)/100*1.4+0.01));
+      let cx=(c.width-total)/2;
+      x.textAlign='center';
+      for(const ch of chars){
+        const cw=meas.measureText(ch).width+ls;
+        const mid=cx+cw/2,ang=(mid-c.width/2)/R*(curve>0?1:-1);
+        const yy=y0+(curve>0?-1:1)*(R-Math.cos(ang)*R)*0.9+arch/2*(curve>0?-0.4:0.4);
+        draw(ch,mid,yy,ang*(curve>0?1:-1)*0+ang);
+        cx+=cw;}
+    }else{
+      x.textAlign=align;
+      const px=align==='left'?size*0.4:align==='right'?c.width-size*0.4:c.width/2;
+      draw(line,px,y0,0);
+    }
+  });
+  // crop to ink bbox
+  const data=x.getImageData(0,0,c.width,c.height).data;
+  let minX=c.width,minY=c.height,maxX=0,maxY=0;
+  for(let yy=0;yy<c.height;yy++)for(let xx=0;xx<c.width;xx++){
+    if(data[(yy*c.width+xx)*4]<200){if(xx<minX)minX=xx;if(xx>maxX)maxX=xx;if(yy<minY)minY=yy;if(yy>maxY)maxY=yy}}
+  if(maxX<=minX){state.layers=[];render();return}
+  const pad=12,cw=maxX-minX+1+pad*2,ch=maxY-minY+1+pad*2;
+  const c2=document.createElement('canvas');c2.width=cw;c2.height=ch;
+  const x2=c2.getContext('2d',{willReadFrequently:true});
+  x2.fillStyle='#ffffff';x2.fillRect(0,0,cw,ch);
+  x2.drawImage(c,minX-pad,minY-pad,cw,ch,0,0,cw,ch);
+  const r=C.traceImage(x2.getImageData(0,0,cw,ch).data,cw,ch,
+    {mode:'mono',thresh:170,ink:fill,speckle:3,eps:0.8,smooth:.45,rmbg:false});
+  state.srcW=cw;state.srcH=ch;state.layers=r.layers;state.warnings=null;
+  state.layers.forEach(l=>{l.name='text';l.role='cut';l.hex=fill;
+    const rgb=C.hexToRgb(fill);if(rgb)l.rgb=rgb;});
+  state.maskCanvas=c2;
+  const mmPerUnit=widthMm()/cw,weed=C.weedStats(state.layers,mmPerUnit);
+  if(weed.tiny)state.extraWarns.push(fill2(UI.weedTiny,{n:weed.tiny}));
+  if(weed.thin)state.extraWarns.push(fill2(UI.weedThin,{n:weed.thin}));
+  state.extraRows=[[UI.counters,C.countCounters(state.layers)]];
+  render();
+}
+const fill2=(s,o)=>String(s||'').replace(/\{(\w+)\}/g,(m,k)=>o&&o[k]!==undefined?o[k]:m);
+
+/* ---------- image to stencil ---------- */
+function sampleStencil(){
+  const c=document.createElement('canvas');c.width=800;c.height=600;
+  const x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,800,600);
+  x.fillStyle='#111111';x.font='900 300px system-ui,Arial,sans-serif';
+  x.textAlign='center';x.textBaseline='middle';x.fillText('OAR',400,270);
+  x.beginPath();x.arc(400,500,55,0,7);x.fill();
+  x.fillStyle='#ffffff';x.beginPath();x.arc(400,500,24,0,7);x.fill();
+  return c;
+}
+function renderStencilTool(){
+  if(!state.img){state.img=sampleStencil();state.name='sample-stencil.png';state.kind='image'}
+  const img=state.img,maxDim=720;
+  const scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+  const w=Math.max(8,Math.round(img.width*scale)),h=Math.max(8,Math.round(img.height*scale));
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d',{willReadFrequently:true});
+  x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+  const data=x.getImageData(0,0,w,h).data;
+  let mask=C.stencilMask(data,w,h,{
+    thresh:parseInt($('#cutThresh').value,10)||150,
+    contrast:parseFloat($('#cutContrast').value)||0,
+    invert:$('#cutInvert').checked,
+    despeckle:(parseFloat($('#cutSpeck').value)||0)*scale*scale});
+  const bridgeMm=parseFloat($('#cutBridgeW').value)||2.5;
+  const bridgePx=Math.max(1,bridgeMm/Math.max(widthMm(),1)*w);
+  let stats={islandsBefore:C.countIslands(mask,w,h),islandsAfter:C.countIslands(mask,w,h),bridges:0};
+  if($('#cutBridges').checked){
+    const b=C.bridgeIslands(mask,w,h,bridgePx);mask=b.mask;stats=b;
+  }
+  state.stencilStats=stats;state.extraWarns=[];state.extraRows=[
+    [UI.islands,stats.islandsBefore+' → '+stats.islandsAfter],
+    [UI.bridgesAdded,stats.bridges]];
+  if(bridgeMm<2)state.extraWarns.push(fill2(UI.thinBridgeWarn,{n:bridgeMm}));
+  const mc=document.createElement('canvas');mc.width=w;mc.height=h;
+  const mx=mc.getContext('2d',{willReadFrequently:true});
+  const idata=mx.createImageData(w,h);
+  for(let i=0;i<w*h;i++){const v=mask[i]?17:255;
+    idata.data[i*4]=idata.data[i*4+1]=idata.data[i*4+2]=v;idata.data[i*4+3]=255}
+  mx.putImageData(idata,0,0);
+  state.maskCanvas=mc;
+  const smooth=(parseFloat($('#cutSmooth').value)||0)/100;
+  const r=C.traceImage(idata.data,w,h,{mode:'mono',thresh:150,ink:'#111111',
+    speckle:2,eps:0.35+smooth*1.8,smooth,rmbg:false});
+  state.srcW=w;state.srcH=h;state.layers=r.layers;state.warnings=null;
+  state.layers.forEach(l=>{l.name='stencil';l.role='cut'});
+  render();
+}
+function downloadPngFromSvg(){
+  if(!state.layers.length)return;
+  const svg=C.layeredSvg(state.layers,state.srcW,state.srcH,{widthMm:widthMm()});
+  const img=new Image();
+  img.onload=()=>{
+    const scale=3,c=document.createElement('canvas');
+    c.width=Math.round(widthMm()/25.4*200);c.height=Math.round(c.width*state.srcH/state.srcW);
+    const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
+    c.toBlob(b=>download(baseName()+'.png',b,'image/png'),'image/png');};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+async function downloadStencilPdf(){
+  if(!state.maskCanvas)return;
+  const mc=state.maskCanvas;
+  const blob=await new Promise(r=>mc.toBlob(r,'image/jpeg',0.92));
+  const bytes=new Uint8Array(await blob.arrayBuffer());
+  const hMm=widthMm()*state.srcH/state.srcW;
+  const {pdf}=C.pdfTiled(bytes,mc.width,mc.height,widthMm(),hMm,$('#cutPaper').value);
+  download(baseName()+'-stencil-print.pdf',new Blob([pdf],{type:'application/pdf'}),'application/pdf');
+}
+
 /* ---------- file loading ---------- */
 function loadImageFile(file){
   return new Promise((res,rej)=>{
@@ -200,6 +362,7 @@ function loadImageFile(file){
 async function handleFiles(files){
   if(!files.length)return;
   if(isBulk)return handleBulkFiles(files);
+  if(isStencil){state.batch=[];state.name=files[0].name;loadImageFile(files[0]).then(img=>{state.img=img;state.kind='image';renderStencilTool()});return}
   state.batch=files;state.widthTouched=state.widthTouched||false;
   const f=files[0];state.name=f.name;
   if(/\.svg$/i.test(f.name)||f.type==='image/svg+xml'){
@@ -279,7 +442,7 @@ function bulkSettings(){
     stacked:!$('#cutStack')||$('#cutStack .on').dataset.s==='stacked'};
 }
 function bulkWarnings(it){
-  const warns=[];const pf=it.pf,weed=it.weed;
+  const warns=[...(state.extraWarns||[])];const pf=it.pf,weed=it.weed;
   if(weed.tiny)warns.push(fill(UI.weedTiny,{n:weed.tiny}));
   if(weed.thin)warns.push(fill(UI.weedThin,{n:weed.thin}));
   if(pf.paths>5000)warns.push(fill(UI.pathWarn,{n:pf.paths.toLocaleString()}));
@@ -389,39 +552,41 @@ function handleBulkFiles(files){
 
 /* ---------- wiring ---------- */
 function init(){
-  const drop=$('#cutDrop');if(!drop)return;
+  const drop=$('#cutDrop');if(!drop&&!isText)return;
   const input=document.createElement('input');input.type='file';input.hidden=true;
   input.accept=tool==='svg-to-dxf-converter'?'.svg,image/svg+xml'
     :tool==='layered-svg-maker'?'image/*,.svg,image/svg+xml':'image/*';
-  if(tool!=='png-to-svg-for-cricut')input.multiple=true;
+  if(tool!=='png-to-svg-for-cricut'&&!isStencil)input.multiple=true;
   document.body.appendChild(input);
   const open=()=>input.click();
-  drop.addEventListener('click',open);
+  if(drop){drop.addEventListener('click',open);
   drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
-  $('#cutChoose').addEventListener('click',e=>{e.stopPropagation();open()});
+  $('#cutChoose').addEventListener('click',e=>{e.stopPropagation();open()});}
   input.addEventListener('change',()=>handleFiles([...input.files]));
-  ['dragover','dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{
+  if(drop)['dragover','dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{
     e.preventDefault();drop.classList.toggle('drag',ev==='dragover');
     if(ev==='drop')handleFiles([...e.dataTransfer.files]);}));
   addEventListener('paste',e=>{
     const items=[...(e.clipboardData||{}).items||[]];
     const f=items.find(i=>i.type.startsWith('image/'));
-    if(f)handleFiles([f.getAsFile()]);});
-  $('#cutSample').addEventListener('click',e=>{
+    if(f&&!isText)handleFiles([f.getAsFile()]);});
+  const sampleBtn=$('#cutSample');
+  if(sampleBtn)sampleBtn.addEventListener('click',e=>{
     e.stopPropagation();state.batch=[];state.widthTouched=false;
     if(isBulk)return handleBulkFiles(sampleBatch());
-    if(tool==='svg-to-dxf-converter'){state.kind='svg';state.svgText=SAMPLE_SVG;state.name='sample-plate.svg'}
+    if(isStencil){state.kind='image';state.img=sampleStencil();state.name='sample-stencil.png'}
+    else if(tool==='svg-to-dxf-converter'){state.kind='svg';state.svgText=SAMPLE_SVG;state.name='sample-plate.svg'}
     else{state.kind='image';state.img=sampleImage();state.name='sample-balloon.png'}
     traceCurrent();});
   const loadCode=$('#cutLoadCode');
   if(loadCode)loadCode.addEventListener('click',()=>{
     const t=$('#cutPaste').value.trim();if(!t)return;
     state.batch=[];state.kind='svg';state.svgText=t;state.name='pasted.svg';state.widthTouched=false;traceCurrent();});
-  const syncOut=()=>{const map=[['#cutColors','#cutColorsOut'],['#cutSmooth','#cutSmoothOut'],['#cutSpeck','#cutSpeckOut'],['#cutThresh','#cutThreshOut']];
+  const syncOut=()=>{const map=[['#cutColors','#cutColorsOut'],['#cutSmooth','#cutSmoothOut'],['#cutSpeck','#cutSpeckOut'],['#cutThresh','#cutThreshOut'],['#cutContrast','#cutContrastOut'],['#cutBridgeW','#cutBridgeWOut'],['#cutTextSize','#cutTextSizeOut'],['#cutLetterSp','#cutLetterSpOut'],['#cutLineH','#cutLineHOut'],['#cutCurve','#cutCurveOut']];
     for(const [a,b] of map){const el=$(a),o=$(b);if(el&&o)o.textContent=el.value}};
   let timer=null;const schedule=()=>{syncOut();clearTimeout(timer);timer=setTimeout(isBulk?processBulk:traceCurrent,60)};
-  ['#cutColors','#cutSmooth','#cutSpeck','#cutThresh'].forEach(s=>{const el=$(s);if(el)el.addEventListener('input',schedule)});
-  ['#cutRmbg','#cutReg','#cutMachine','#cutDpi'].forEach(s=>{const el=$(s);if(el)el.addEventListener('change',isBulk?processBulk:traceCurrent)});
+  ['#cutColors','#cutSmooth','#cutSpeck','#cutThresh','#cutContrast','#cutBridgeW','#cutTextSize','#cutLetterSp','#cutLineH','#cutCurve'].forEach(s=>{const el=$(s);if(el)el.addEventListener('input',schedule)});
+  ['#cutRmbg','#cutReg','#cutMachine','#cutDpi','#cutBridges','#cutInvert','#cutPaper','#cutFont','#cutWeld','#cutOutline','#cutFill'].forEach(s=>{const el=$(s);if(el)el.addEventListener('change',isBulk?processBulk:traceCurrent)});
   document.querySelectorAll('#cutStack button').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('#cutStack button').forEach(x=>x.classList.toggle('on',x===b));(isBulk?processBulk:traceCurrent)();}));
   document.querySelectorAll('#cutMode button').forEach(b=>b.addEventListener('click',()=>{
@@ -430,22 +595,48 @@ function init(){
     if($('#cutColorsRow'))$('#cutColorsRow').classList.toggle('off',mono);
     if($('#cutThreshRow'))$('#cutThreshRow').classList.toggle('off',!mono);
     traceCurrent();}));
+  document.querySelectorAll('#cutAlign button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#cutAlign button').forEach(x=>x.classList.toggle('on',x===b));traceCurrent();}));
+  document.querySelectorAll('#cutStencilMode button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#cutStencilMode button').forEach(x=>x.classList.toggle('on',x===b));
+    const presets={tattoo:{thresh:170,contrast:20,speck:6,bridge:1.5,smooth:35},
+      spray:{thresh:150,contrast:0,speck:14,bridge:2.5,smooth:50},
+      craft:{thresh:140,contrast:-10,speck:20,bridge:3,smooth:60}};
+    const pr=presets[b.dataset.m];if(pr){
+      $('#cutThresh').value=pr.thresh;$('#cutContrast').value=pr.contrast;
+      $('#cutSpeck').value=pr.speck;$('#cutBridgeW').value=pr.bridge;$('#cutSmooth').value=pr.smooth;}
+    syncOut();traceCurrent();}));
+  const ta=$('#cutText');if(ta)ta.addEventListener('input',schedule);
+  const ff=$('#cutFontFile');
+  if(ff)ff.addEventListener('change',async()=>{
+    const f=ff.files[0];if(!f)return;
+    try{const buf=await f.arrayBuffer();
+      const name='CustomFont'+Date.now();
+      const face=new FontFace(name,buf);await face.load();document.fonts.add(face);
+      state.customFont=name;
+      const opt=$('#cutFontCustomOpt');opt.hidden=false;opt.textContent=f.name;
+      $('#cutFont').value='custom';traceCurrent();
+    }catch(e){state.extraWarns=[String(e&&e.message||e)];render()}});
   const onSize=()=>{state.widthTouched=true;
     if(isBulk){state.bulkItems.forEach(it=>{if(it.status==='ready')bulkMeasure(it)});renderBulk()}
+    else if(isStencil)renderStencilTool();
+    else if(isText)renderTextTool();
     else render()};
   $('#cutWidth').addEventListener('input',onSize);
   $('#cutUnit').addEventListener('change',onSize);
   const dlSvg=$('#cutDlSvg');
   if(dlSvg)dlSvg.addEventListener('click',()=>{
     if(!state.layers.length)return;
-    download(baseName()+'-layered.svg',
+    download(baseName()+((isText||isStencil)?'.svg':'-layered.svg'),
       C.layeredSvg(state.layers,state.srcW,state.srcH,{widthMm:widthMm(),regMarks:$('#cutReg')&&$('#cutReg').checked}),
       'image/svg+xml');});
   $('#cutDlDxf').addEventListener('click',()=>{
     if(!state.layers.length)return;
     download(baseName()+'.dxf',
       C.dxfWrite(scaledLayers($('#cutReg')&&$('#cutReg').checked),{unit:'mm'}),'application/dxf');});
-  $('#cutDlZip').addEventListener('click',()=>{
+  const dlPng=$('#cutDlPng');if(dlPng)dlPng.addEventListener('click',downloadPngFromSvg);
+  const dlPdf=$('#cutDlPdf');if(dlPdf)dlPdf.addEventListener('click',downloadStencilPdf);
+  const dlZip=$('#cutDlZip');if(dlZip)dlZip.addEventListener('click',()=>{
     if(!state.layers.length)return;
     const files=[];const reg=$('#cutReg')&&$('#cutReg').checked;
     if(tool==='layered-svg-maker'||tool==='png-to-svg-for-cricut'){
@@ -464,7 +655,7 @@ function init(){
   if(batchBtn)batchBtn.addEventListener('click',isBulk?bulkZip:batchZip);
   syncOut();
   // load sample so the tool is alive on arrival (idle, like other tools)
-  const load=()=>$('#cutSample').click();
+  const load=()=>{if(isText)renderTextTool();else if(sampleBtn)sampleBtn.click()};
   if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:1200});else setTimeout(load,300);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

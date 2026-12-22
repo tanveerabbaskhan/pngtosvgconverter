@@ -87,5 +87,30 @@ ok('bulk report rename map + reasons', report.includes('logo.jpg -> folder "logo
   report.includes('warning: tiny pieces'));
 const bzip = C.zipStore(bf);
 ok('bulk ZIP signatures', bzip[0] === 0x50 && bzip[1] === 0x4B && bzip.length > 1000);
+
+// stencil: ring (letter O) mask -> 1 island, bridge removes it
+const sw=120,sh=120,sd=new Uint8ClampedArray(sw*sh*4);
+for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const i=(y*sw+x)*4;const r=Math.hypot(x-60,y-60);
+  const c=(r<45&&r>25)?0:255;sd[i]=sd[i+1]=sd[i+2]=c;sd[i+3]=255;}
+const smask=C.stencilMask(sd,sw,sh,{thresh:150});
+ok('stencil mask ring islands=1',C.countIslands(smask,sw,sh)===1);
+const bridged=C.bridgeIslands(smask,sw,sh,5);
+ok('bridge connects island',bridged.islandsBefore===1&&bridged.islandsAfter===0&&bridged.bridges===1);
+const inv=C.stencilMask(sd,sw,sh,{thresh:150,invert:true});
+ok('stencil invert flips',inv[0]===1&&smask[0]===0);
+// counters: O traced mono has 1 counter
+const oTrace=C.traceImage(sd,sw,sh,{mode:'mono',thresh:150,ink:'#111111',speckle:4,eps:1,smooth:.5});
+ok('countCounters O=1',C.countCounters(oTrace.layers)===1,'layers '+oTrace.layers.length);
+// tiling: 400x300mm on A4 overlaps into multiple tiles, exact plan
+const plan=C.tilePlan(400,300,'a4',10);
+ok('tilePlan A4 multi',plan.cols===3&&plan.rows===2&&plan.tiles.length===6,plan.cols+'x'+plan.rows);
+const plan1=C.tilePlan(150,100,'letter',10);
+ok('tilePlan letter single',plan1.tiles.length===1);
+// pdf: header, pages, check bar text
+const fakeJpeg=new Uint8Array([0xFF,0xD8,0xFF,0xD9]);
+const {pdf}=C.pdfTiled(fakeJpeg,10,10,400,300,'a4');
+const pdfText=new TextDecoder('latin1').decode(pdf);
+ok('pdfTiled header+pages+bar',pdfText.startsWith('%PDF-1.4')&&pdfText.includes('/Count 6')&&pdfText.includes('50 mm check bar')&&pdfText.includes('%%EOF'));
+
 console.log(fail ? `\n${fail} FAILURES` : '\nALL PASS');
 process.exit(fail ? 1 : 0);

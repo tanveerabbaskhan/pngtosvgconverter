@@ -6,6 +6,8 @@ module.exports={
  'png-to-svg-for-cricut':['Cut-Ready Layers for Design Space','Convert a PNG into layered SVG sized for your Cricut, with a weedability check at the finished size before you waste vinyl.'],
  'png-to-dxf-converter':['Trace Images into Exact-Size DXF','Turn a PNG into closed DXF outlines at exact millimetre size for Silhouette Studio Basic, laser and CNC — with cut, engrave and score layers.'],
  'svg-to-dxf-converter':['Exact Size, Layers and Units Kept','Convert SVG to DXF with the physical size declared, layers preserved and a preflight check for open and duplicate paths.'],
+ 'text-to-svg-converter':['Type It, Weld It, Cut It','Turn names and words into SVG paths for Cricut, Silhouette and laser — custom font upload, arch curve, welded letters with counters kept, exact finished width, SVG, DXF and PNG.'],
+ 'image-to-stencil-generator':['A Stencil That Holds Together','Turn a photo or logo into a cuttable stencil: islands found and bridged, tattoo/spray/craft modes, exact size, SVG, DXF, PNG and a tiled print PDF.'],
  'jpg-to-svg-converter':['Turn Any JPG into Clean, Scalable Vectors','Re-draw a JPG as vector shapes. Compression noise is smoothed first, and everything runs privately in your browser.'],
  'webp-to-svg-converter':['Vectorize WebP and Keep Transparency','Trace a WebP image into scalable SVG paths. Transparent areas stay transparent, and nothing leaves your device.'],
  'gif-to-svg-converter':['Turn a GIF Frame into Flat Vector Art','Convert the first frame of a GIF into flat-color vector layers, with dithering cleaned up for you.'],

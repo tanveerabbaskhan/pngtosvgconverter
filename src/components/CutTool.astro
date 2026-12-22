@@ -6,13 +6,24 @@ const { id, ui, h2, unit } = tool;
 const isSvgIn = id === 'svg-to-dxf-converter';
 const isImage = !isSvgIn;
 const isBulk = id === 'bulk-png-to-svg';
-const dropText = isBulk ? ui.dropBulk : id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dropSvg : ui.dropImage;
+const isText = id === 'text-to-svg-converter';
+const isStencil = id === 'image-to-stencil-generator';
+const dropText = isBulk ? ui.dropBulk : isStencil ? ui.dropStencil : id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dropSvg : ui.dropImage;
 ---
 <section class="tool" id="converter" aria-labelledby="h-tool"><h2 class="sr-only" id="h-tool">{h2}</h2>
   <div class="wrap conv-wrap">
     <div class="card conv" data-cut-tool={id}>
-      <h3 class="lbl"><b>1</b>{isBulk ? ui.step1Bulk : ui.step1}</h3>
-      <div class="drop" id="cutDrop" role="button" tabindex="0" aria-label={dropText}>
+      <h3 class="lbl"><b>1</b>{isBulk ? ui.step1Bulk : isText ? ui.step1Text : ui.step1}</h3>
+      {isText && (
+        <div class="cut-textin">
+          <label class="sr-only" for="cutText">{ui.yourText}</label>
+          <textarea id="cutText" rows="3" placeholder={ui.textPlaceholder}>Hello
+World</textarea>
+          <div class="row inline"><label style="margin:0" for="cutFontFile">{ui.customFont}<small>{ui.customFontNote}</small></label>
+          <input type="file" id="cutFontFile" accept=".ttf,.otf,.woff,.woff2,font/*"></div>
+        </div>
+      )}
+      {!isText && (<div class="drop" id="cutDrop" role="button" tabindex="0" aria-label={dropText}>
         <div class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 20h16"/></svg></div>
         <div class="dtxt">
           <b>{dropText}</b>
@@ -20,10 +31,10 @@ const dropText = isBulk ? ui.dropBulk : id === 'layered-svg-maker' ? ui.dropImag
           <div class="samples" onclick="event.stopPropagation()">{ui.sample}
             <button type="button" id="cutSample">{isBulk ? ui.trySampleBatch : ui.trySample}</button>
           </div>
-          {id !== 'png-to-svg-for-cricut' && <span class="cut-batchnote">{isBulk ? ui.bulkNote : ui.batchNote}</span>}
+          {id !== 'png-to-svg-for-cricut' && !isStencil && <span class="cut-batchnote">{isBulk ? ui.bulkNote : ui.batchNote}</span>}
         </div>
         <button class="btn primary" id="cutChoose" type="button">{ui.choose}</button>
-      </div>
+      </div>)}
       {isSvgIn && (
         <details class="adv cut-paste">
           <summary>{ui.pasteCode}</summary>
@@ -36,7 +47,7 @@ const dropText = isBulk ? ui.dropBulk : id === 'layered-svg-maker' ? ui.dropImag
       <div class="opts">
         <h3 class="lbl"><b>2</b>{ui.step2}</h3>
         <div class="opts-grid">
-          {isImage && (
+          {isImage && !isText && (
             <div class="og controls">
               {id === 'png-to-dxf-converter' && (
                 <div class="seg" id="cutMode" role="group" aria-label={ui.layerMode}>
@@ -44,19 +55,74 @@ const dropText = isBulk ? ui.dropBulk : id === 'layered-svg-maker' ? ui.dropImag
                   <button type="button" data-m="mono">{ui.monoMode}</button>
                 </div>
               )}
-              <div class="row" id="cutColorsRow"><label for="cutColors">{ui.colors} <output id="cutColorsOut"></output></label>
-                <input type="range" id="cutColors" min="2" max={(id === 'layered-svg-maker' || isBulk) ? 12 : 8} step="1" value={id === 'png-to-svg-for-cricut' ? 5 : 6}></div>
-              {id === 'png-to-dxf-converter' && (
-                <div class="row off" id="cutThreshRow"><label for="cutThresh">{ui.threshold} <output id="cutThreshOut"></output></label>
+              {!isStencil && (<div class="row" id="cutColorsRow"><label for="cutColors">{ui.colors} <output id="cutColorsOut"></output></label>
+                <input type="range" id="cutColors" min="2" max={(id === 'layered-svg-maker' || isBulk) ? 12 : 8} step="1" value={id === 'png-to-svg-for-cricut' ? 5 : 6}></div>)}
+              {(id === 'png-to-dxf-converter' || isStencil) && (
+                <div class={isStencil ? 'row' : 'row off'} id="cutThreshRow"><label for="cutThresh">{ui.threshold} <output id="cutThreshOut"></output></label>
                   <input type="range" id="cutThresh" min="40" max="230" step="1" value="150"></div>
               )}
               <div class="row"><label for="cutSmooth">{ui.smoothing} <output id="cutSmoothOut"></output></label>
                 <input type="range" id="cutSmooth" min="0" max="100" step="1" value="50"></div>
               <div class="row"><label for="cutSpeck">{ui.despeckle} <output id="cutSpeckOut"></output></label>
                 <input type="range" id="cutSpeck" min="0" max="120" step="1" value="14"></div>
+              {isStencil && (<>
+                <div class="row"><label for="cutContrast">{ui.contrast} <output id="cutContrastOut"></output></label>
+                  <input type="range" id="cutContrast" min="-80" max="120" step="1" value="0"></div>
+                <div class="row"><label for="cutBridgeW">{ui.bridgeWidth} <output id="cutBridgeWOut"></output></label>
+                  <input type="range" id="cutBridgeW" min="0.8" max="6" step="0.1" value="2.5"></div>
+              </>)}
+            </div>
+          )}
+          {isText && (
+            <div class="og controls">
+              <div class="row"><label for="cutFont">{ui.fontStyle}</label>
+                <select id="cutFont">
+                  <option value="sans" selected>{ui.fontSans}</option>
+                  <option value="serif">{ui.fontSerif}</option>
+                  <option value="script">{ui.fontScript}</option>
+                  <option value="mono">{ui.fontMono}</option>
+                  <option value="rounded">{ui.fontRounded}</option>
+                  <option value="custom" id="cutFontCustomOpt" hidden>{ui.customFont}</option>
+                </select></div>
+              <div class="row"><label for="cutTextSize">{ui.textSize} <output id="cutTextSizeOut"></output></label>
+                <input type="range" id="cutTextSize" min="50" max="200" step="1" value="100"></div>
+              <div class="row"><label for="cutLetterSp">{ui.letterSpacing} <output id="cutLetterSpOut"></output></label>
+                <input type="range" id="cutLetterSp" min="-20" max="60" step="1" value="0"></div>
+              <div class="row"><label for="cutLineH">{ui.lineHeight} <output id="cutLineHOut"></output></label>
+                <input type="range" id="cutLineH" min="80" max="200" step="1" value="115"></div>
+              <div class="row"><label for="cutCurve">{ui.curve} <output id="cutCurveOut"></output></label>
+                <input type="range" id="cutCurve" min="-100" max="100" step="1" value="0"></div>
             </div>
           )}
           <div class="og">
+            {isText && (<>
+              <h4>{ui.alignment}</h4>
+              <div class="seg" id="cutAlign" role="group" aria-label={ui.alignment}>
+                <button type="button" data-a="left">{ui.alignLeft}</button>
+                <button type="button" data-a="center" class="on">{ui.alignCenter}</button>
+                <button type="button" data-a="right">{ui.alignRight}</button>
+              </div>
+              <div class="row inline"><label style="margin:0" for="cutWeld">{ui.weld}<small>{ui.weldSub}</small></label>
+                <span class="switch"><input type="checkbox" id="cutWeld"><i></i></span></div>
+              <div class="row inline"><label style="margin:0" for="cutOutline">{ui.outline}<small>{ui.outlineSub}</small></label>
+                <span class="switch"><input type="checkbox" id="cutOutline"><i></i></span></div>
+              <div class="row"><label for="cutFill">{ui.fillColour}</label>
+                <input type="color" id="cutFill" value="#264653"></div>
+            </>)}
+            {isStencil && (<>
+              <h4>{ui.stencilMode}</h4>
+              <div class="seg seg3" id="cutStencilMode" role="group" aria-label={ui.stencilMode}>
+                <button type="button" data-m="tattoo">{ui.modeTattoo}</button>
+                <button type="button" data-m="spray" class="on">{ui.modeSpray}</button>
+                <button type="button" data-m="craft">{ui.modeCraft}</button>
+              </div>
+              <div class="row inline"><label style="margin:0" for="cutBridges">{ui.bridges}<small>{ui.bridgesSub}</small></label>
+                <span class="switch"><input type="checkbox" id="cutBridges" checked><i></i></span></div>
+              <div class="row inline"><label style="margin:0" for="cutInvert">{ui.invert}</label>
+                <span class="switch"><input type="checkbox" id="cutInvert"><i></i></span></div>
+              <div class="row"><label for="cutPaper">{ui.paper}</label>
+                <select id="cutPaper"><option value="a4" selected>A4</option><option value="letter">US Letter</option></select></div>
+            </>)}
             {(id === 'layered-svg-maker' || id === 'png-to-svg-for-cricut' || isBulk) && (
               <>
                 <h4>{ui.layerMode}</h4>
@@ -66,7 +132,7 @@ const dropText = isBulk ? ui.dropBulk : id === 'layered-svg-maker' ? ui.dropImag
                 </div>
               </>
             )}
-            {isImage && (
+            {isImage && !isText && !isStencil && (
               <div class="row inline">
                 <label style="margin:0" for="cutRmbg">{ui.removeBg}<small>{ui.removeBgSub}</small></label>
                 <span class="switch"><input type="checkbox" id="cutRmbg" checked><i></i></span>
@@ -118,9 +184,16 @@ const dropText = isBulk ? ui.dropBulk : id === 'layered-svg-maker' ? ui.dropImag
               <button class="btn primary" id="cutDlBatch" type="button">{ui.downloadBatch}</button>}
             {(id === 'layered-svg-maker' || id === 'png-to-svg-for-cricut' || isBulk) &&
               <button class="btn" id="cutDlSvg" type="button">{ui.downloadSvg}</button>}
+            {(isText || isStencil) &&
+              <button class="btn primary" id="cutDlSvg" type="button">{ui.downloadSvgPlain}</button>}
             <button class="btn" id="cutDlDxf" type="button">{ui.downloadDxf}</button>
-            <button class="btn" id="cutDlZip" type="button">{ui.downloadZip}</button>
-            {id !== 'png-to-svg-for-cricut' && !isBulk &&
+            {(isText || isStencil) &&
+              <button class="btn" id="cutDlPng" type="button">{ui.downloadPng}</button>}
+            {isStencil &&
+              <button class="btn" id="cutDlPdf" type="button">{ui.downloadPdf}</button>}
+            {!isText && !isStencil &&
+              <button class="btn" id="cutDlZip" type="button">{ui.downloadZip}</button>}
+            {id !== 'png-to-svg-for-cricut' && !isBulk && !isText && !isStencil &&
               <button class="btn" id="cutDlBatch" type="button" hidden>{ui.downloadBatch}</button>}
           </div>
         </div>
@@ -128,9 +201,9 @@ const dropText = isBulk ? ui.dropBulk : id === 'layered-svg-maker' ? ui.dropImag
           <div class="cut-pane" style="width:100%"><div class="cut-stage" id="cutStage" role="img" aria-label={ui.preview} style="display:flex;align-items:center;justify-content:center;padding:18px;width:100%;box-sizing:border-box"></div></div>
         </div>
         <div class="metrics m3">
-          <div class="tile"><div class="k">{isBulk ? ui.bulkFilesTile : ui.layers}</div><div class="v" id="cutMLayers">–</div></div>
+          <div class="tile"><div class="k">{isBulk ? ui.bulkFilesTile : isText ? ui.counters : isStencil ? ui.islands : ui.layers}</div><div class="v" id="cutMLayers">–</div></div>
           <div class="tile"><div class="k">{isBulk ? ui.bulkPathsTile : ui.paths}</div><div class="v" id="cutMPaths">–</div></div>
-          <div class="tile"><div class="k">{isBulk ? ui.bulkWarnTile : ui.nodes}</div><div class="v" id="cutMNodes">–</div></div>
+          <div class="tile"><div class="k">{isBulk ? ui.bulkWarnTile : isStencil ? ui.bridgesAdded : ui.nodes}</div><div class="v" id="cutMNodes">–</div></div>
         </div>
         <div class="ws-lower">
           <div class="card panel">

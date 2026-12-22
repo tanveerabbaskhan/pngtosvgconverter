@@ -37,6 +37,8 @@ const BLURB={
  'png-to-svg-for-cricut':'Layered cut files sized for Cricut, with a weedability check.',
  'png-to-dxf-converter':'Closed DXF outlines at exact size for Silhouette, laser and CNC.',
  'svg-to-dxf-converter':'SVG to DXF with exact size, layers and units declared.',
+ 'text-to-svg-converter':'Type words, weld letters, download SVG paths, DXF and PNG at exact size.',
+ 'image-to-stencil-generator':'Photo to bridged stencil with SVG, DXF and tiled print PDF.',
  'svg-to-png-converter':'Render SVG to a lossless PNG at any scale.',
  'svg-to-jpg-converter':'Export SVG as a compact JPG with adjustable quality.',
  'svg-to-webp-converter':'Compact WebP export with optional transparency.',

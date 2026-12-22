@@ -1,5 +1,5 @@
 module.exports={
- meta:{title:'Darmowy konwerter PNG na SVG online – bez rejestracji, natychmiast',desc:'Konwertuj PNG na SVG za darmo online. Wektoryzuj dowolny obraz w czyste, skalowalne wektory. 48 darmowe narzędzia SVG, podgląd na żywo, bez przesyłania plików i rejestracji.',alt:'Darmowy konwerter PNG na SVG online z podglądem na żywo'},
+ meta:{title:'Darmowy konwerter PNG na SVG online – bez rejestracji, natychmiast',desc:'Konwertuj PNG na SVG za darmo online. Wektoryzuj dowolny obraz w czyste, skalowalne wektory. 50 darmowe narzędzia SVG, podgląd na żywo, bez przesyłania plików i rejestracji.',alt:'Darmowy konwerter PNG na SVG online z podglądem na żywo'},
  h1:{kw:'Konwerter PNG na SVG',tail:'zamień dowolny PNG na skalowalny SVG'},
  lead:'Konwertuj PNG na SVG online w kilka sekund. Ten darmowy konwerter zamienia obraz na czyste ścieżki wektorowe w przeglądarce — bez przesyłania plików, rejestracji i znaków wodnych.',
  skip:'Przejdź do głównej treści',

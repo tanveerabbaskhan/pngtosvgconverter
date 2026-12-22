@@ -48,5 +48,6 @@ tinyWarn:'이 크기에서 1 mm 미만 도형 {n}개 — 위딩이나 각인에�
  "reasonDecode": "이미지로 열 수 없습니다.",
  "reasonEmpty": "도형이 없습니다 — 비었거나 완전 투명일 수 있습니다.",
  "processingFile": "파일 {n} / {total} 변환 중…",
- "bulkHint": "완료 행을 클릭하면 미리보기. 설정은 전체에 적용됩니다."
+ "bulkHint": "완료 행을 클릭하면 미리보기. 설정은 전체에 적용됩니다.",
+ "step1Text":"텍스트 입력","yourText":"텍스트","textPlaceholder":"이름이나 단어를 입력…","fontStyle":"글꼴 스타일","fontSans":"굵은 산세리프","fontSerif":"세리프","fontScript":"스크립트","fontMono":"고정폭","fontRounded":"둥근체","customFont":"내 글꼴 파일 사용","customFontNote":"TTF, OTF, WOFF, WOFF2 — 기기에서 읽고 업로드하지 않음","textSize":"텍스트 크기","letterSpacing":"자간","lineHeight":"줄 높이","alignment":"정렬","alignLeft":"왼쪽","alignCenter":"가운데","alignRight":"오른쪽","curve":"아치 곡선","weld":"글자 용접","weldSub":"겹친 글자를 하나의 컷 모양으로, 카운터 유지","outline":"윤곽선만","outlineSub":"채움 대신 속 빈 글자","fillColour":"채움 색상","downloadPng":"PNG 다운로드","downloadPdf":"인쇄 PDF 다운로드","downloadSvgPlain":"SVG 다운로드","counters":"카운터(구멍)","curveJoinedWarn":"아치는 글자별로 휘어 연결 문자(아랍/우르두)가 깨질 수 있습니다. 미리보기 확인 또는 곡선 0.","stencilMode":"스텐실 모드","modeTattoo":"타투","modeSpray":"스프레이","modeCraft":"공예","contrast":"대비","invert":"반전","bridges":"자동 브리지","bridgesSub":"섬을 연결해 떨어지지 않게","bridgeWidth":"브리지 너비(mm)","paper":"인쇄 용지","islands":"섬","bridgesAdded":"추가된 브리지","thinBridgeWarn":"브리지 {n} mm는 스프레이/공예에 얇습니다 — 2–3 mm 권장(가이드).","dropStencil":"스텐실 이미지를 놓거나 클릭"
 };

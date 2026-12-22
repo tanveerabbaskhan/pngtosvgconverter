@@ -3,7 +3,7 @@ const subUi=require('./i18n/sub-ui');
 const raster=Object.assign({},require('./content-raster'),require('./content-raster2'));
 const svgc=require('./content-svg');
 const CONTENT=Object.assign({},raster,svgc);
-for(const [slug,file] of [['layered-svg-maker','content-cut-layered'],['png-to-svg-for-cricut','content-cut-cricut'],['svg-to-dxf-converter','content-cut-svgdxf'],['png-to-dxf-converter','content-cut-pngdxf'],['bulk-png-to-svg','content-cut-bulk']]){
+for(const [slug,file] of [['layered-svg-maker','content-cut-layered'],['png-to-svg-for-cricut','content-cut-cricut'],['svg-to-dxf-converter','content-cut-svgdxf'],['png-to-dxf-converter','content-cut-pngdxf'],['bulk-png-to-svg','content-cut-bulk'],['text-to-svg-converter','content-cut-text'],['image-to-stencil-generator','content-cut-stencil']]){
   try{CONTENT[slug]=require('./'+file)}catch(e){console.warn('MISSING CUT CONTENT',slug)}
 }
 
@@ -48,7 +48,7 @@ function art(spec,p){
 /* ------------------------------------------------------------ process mock visuals (labelled per page) */
 const CTL={
  'layered-svg-maker':['Colours','Stacked / knockout','Registration marks'],'png-to-svg-for-cricut':['Colours','Cut width','Weed check'],
- 'svg-to-dxf-converter':['Exact width','DPI','Preflight'],'png-to-dxf-converter':['Layers','Exact width','Role tags'],'bulk-png-to-svg':['Colours','Finished width','Batch report'],
+ 'svg-to-dxf-converter':['Exact width','DPI','Preflight'],'png-to-dxf-converter':['Layers','Exact width','Role tags'],'bulk-png-to-svg':['Colours','Finished width','Batch report'],'text-to-svg-converter':['Font','Weld','Finished width'],'image-to-stencil-generator':['Threshold','Bridges','Print size'],
  'svg-compressor':['Precision','Whitespace','Metadata'],'svg-optimizer':['Precision','Comments','Colors'],'svg-minifier':['Whitespace','Comments','Precision'],
  'svg-resizer':['Width','Height','Scale'],'svg-cropper':['X / Y','Width','Aspect'],'svg-color-changer':['Hue shift','Invert','Grayscale'],
  'svg-background-remover':['Candidates','Root style','Backdrop'],'svg-viewer':['Zoom','Background','Pan'],'svg-to-base64-converter':['Encoding','Wrapper','Minify'],

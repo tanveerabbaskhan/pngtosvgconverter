@@ -61,7 +61,7 @@ const utils=['svg-compressor','svg-optimizer','svg-resizer','svg-cropper','svg-c
 const fill=(p,x)=>p.replace('{x}',x);
 // Cut/DXF tools: hand-written names per locale (adapted, not pattern-generated).
 const CUT={
- en:{'bulk-png-to-svg':'Bulk PNG to SVG','layered-svg-maker':'Layered SVG Maker','png-to-svg-for-cricut':'PNG to SVG for Cricut','png-to-dxf-converter':'PNG to DXF Converter','svg-to-dxf-converter':'SVG to DXF Converter'},
+ en:{'bulk-png-to-svg':'Bulk PNG to SVG','layered-svg-maker':'Layered SVG Maker','png-to-svg-for-cricut':'PNG to SVG for Cricut','png-to-dxf-converter':'PNG to DXF Converter','svg-to-dxf-converter':'SVG to DXF Converter','text-to-svg-converter':'Text to SVG Converter','image-to-stencil-generator':'Image to Stencil Generator'},
 };
 try{const fs=require('fs'),path=require('path');
 for(const f of fs.readdirSync(__dirname).filter(f=>/^cut-names-.*\.js$/.test(f)))Object.assign(CUT,require(path.join(__dirname,f)));
@@ -79,5 +79,5 @@ function names(loc){
   Object.assign(o,CUT[loc]||CUT.en);
   return o;
 }
-module.exports={names,locales:Object.keys(L),slugs:['',...slugs,'photo-to-vector-converter','raster-to-vector-converter','bulk-png-to-svg','layered-svg-maker','png-to-svg-for-cricut','png-to-dxf-converter','svg-to-dxf-converter',...exps,...utils]};
+module.exports={names,locales:Object.keys(L),slugs:['',...slugs,'photo-to-vector-converter','raster-to-vector-converter','bulk-png-to-svg','layered-svg-maker','png-to-svg-for-cricut','png-to-dxf-converter','svg-to-dxf-converter','text-to-svg-converter','image-to-stencil-generator',...exps,...utils]};
 module.exports.img={en:'image',es:'imagen',pl:'obraz',fr:'image',de:'Bild',it:'immagine',pt:'imagem',ru:'изображение',tr:'görsel',sv:'bild',id:'gambar',ms:'imej',bg:'изображение',hi:'इमेज',ja:'画像',ko:'이미지',ar:'صورة'};

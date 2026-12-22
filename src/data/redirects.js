@@ -18,6 +18,8 @@ const RULES = {
   '/blog/vinyl-decal-from-photo-tutorial/': '/',
   '/blog/why-is-my-svg-blurry/': '/',
   '/bulk-png-to-svg/': '/bulk-png-to-svg/',                      // real bulk tool page since 2026-12-22 (identity = no redirect; nl -> English page)
+  '/text-to-svg-converter/': '/text-to-svg-converter/',          // real text tool since 2026-12-22 (identity; nl -> English)
+  '/image-to-stencil-generator/': '/image-to-stencil-generator/', // real stencil tool since 2026-12-22
   '/compare/': '/sitemap/',
   '/compare/png-vs-svg/': '/compare/png-vs-svg/',                // restored as a real page 2026-12-21 (identity = no redirect; nl -> English page)
   '/compare/raster-vs-vector/': '/raster-to-vector-converter/',

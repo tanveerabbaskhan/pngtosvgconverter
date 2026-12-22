@@ -48,5 +48,6 @@ tinyWarn:'このサイズで1 mm未満の図形{n}個 — カス取りや彫刻�
  "reasonDecode": "画像として開けませんでした。",
  "reasonEmpty": "図形がありません — 空か完全透過の可能性があります。",
  "processingFile": "ファイル {n} / {total} を変換中…",
- "bulkHint": "完了行をクリックでプレビュー。設定は一括全体に適用されます。"
+ "bulkHint": "完了行をクリックでプレビュー。設定は一括全体に適用されます。",
+ "step1Text":"テキストを入力","yourText":"テキスト","textPlaceholder":"名前や言葉を入力…","fontStyle":"フォントスタイル","fontSans":"太字サンセリフ","fontSerif":"セリフ","fontScript":"スクリプト","fontMono":"等幅","fontRounded":"丸ゴシック","customFont":"自分のフォントを使う","customFontNote":"TTF/OTF/WOFF/WOFF2 — 端末内で読み込み、アップロードなし","textSize":"文字サイズ","letterSpacing":"文字間隔","lineHeight":"行の高さ","alignment":"配置","alignLeft":"左","alignCenter":"中央","alignRight":"右","curve":"アーチカーブ","weld":"文字を溶接","weldSub":"重なる文字を1つのカット形状に、カウンターは保持","outline":"アウトラインのみ","outlineSub":"塗りではなく中抜き文字","fillColour":"塗り色","downloadPng":"PNGをダウンロード","downloadPdf":"印刷PDFをダウンロード","downloadSvgPlain":"SVGをダウンロード","counters":"カウンター（穴）","curveJoinedWarn":"アーチは1文字ずつ曲げるため、つながる文字（アラビア/ウルドゥー）が崩れる場合があります。プレビュー確認かカーブ0に。","stencilMode":"ステンシルモード","modeTattoo":"タトゥー","modeSpray":"スプレー","modeCraft":"クラフト","contrast":"コントラスト","invert":"反転","bridges":"自動ブリッジ","bridgesSub":"島をつないで落ちないように","bridgeWidth":"ブリッジ幅 (mm)","paper":"印刷用紙","islands":"島","bridgesAdded":"追加したブリッジ","thinBridgeWarn":"ブリッジ {n} mm はスプレー/クラフトには細め — 2–3 mm が目安。","dropStencil":"ステンシル用画像をドロップまたはクリック"
 };

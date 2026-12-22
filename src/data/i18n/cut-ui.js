@@ -50,7 +50,8 @@ const en={
   reasonDecode:"Could not be opened as an image.",
   reasonEmpty:"No shapes found — the image may be blank or fully transparent.",
   processingFile:"Converting file {n} of {total}…",
-  bulkHint:"Click a ready row to preview that design. Settings above apply to the whole batch."
+  bulkHint:"Click a ready row to preview that design. Settings above apply to the whole batch.",
+  step1Text:"Type your text",yourText:"Your text",textPlaceholder:"Type a name or words…",fontStyle:"Font style",fontSans:"Bold sans",fontSerif:"Serif",fontScript:"Script",fontMono:"Monospace",fontRounded:"Rounded",customFont:"Use my own font file",customFontNote:"TTF, OTF, WOFF or WOFF2 — parsed on your device, never uploaded",textSize:"Text size",letterSpacing:"Letter spacing",lineHeight:"Line height",alignment:"Alignment",alignLeft:"Left",alignCenter:"Centre",alignRight:"Right",curve:"Arch curve",weld:"Weld letters",weldSub:"Join overlapping letters into one cut shape, counters kept",outline:"Outline only",outlineSub:"Hollow letters instead of solid fill",fillColour:"Fill colour",downloadPng:"Download PNG",downloadPdf:"Download print PDF",downloadSvgPlain:"Download SVG",counters:"Counters (holes)",curveJoinedWarn:"Arch curve bends letter by letter and can break joined scripts (Arabic/Urdu) — check the preview, or set curve to 0.",stencilMode:"Stencil mode",modeTattoo:"Tattoo",modeSpray:"Spray",modeCraft:"Craft",contrast:"Contrast",invert:"Invert",bridges:"Auto bridges",bridgesSub:"Connect islands so nothing falls out",bridgeWidth:"Bridge width (mm)",paper:"Print paper",islands:"Islands",bridgesAdded:"Bridges added",thinBridgeWarn:"Bridge width {n} mm is thin for spray/craft sheets — 2–3 mm holds better (guidance).",dropStencil:"Drop an image for your stencil, or click to browse"
 };
 const out={en};
 try{const fs=require('fs'),path=require('path');

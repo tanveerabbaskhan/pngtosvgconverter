@@ -1,5 +1,5 @@
 module.exports={
- meta:{title:'Ücretsiz PNG SVG Dönüştürücü Çevrimiçi – Üyelik Yok, Anında',desc:'PNG’yi SVG’ye ücretsiz çevrimiçi dönüştürün. Görüntüleri temiz, ölçeklenebilir vektörlere çevirin. 48 ücretsiz SVG aracı, canlı önizleme, yükleme ve üyelik olmadan.',alt:'Canlı önizlemeli ücretsiz çevrimiçi PNG SVG dönüştürücü'},
+ meta:{title:'Ücretsiz PNG SVG Dönüştürücü Çevrimiçi – Üyelik Yok, Anında',desc:'PNG’yi SVG’ye ücretsiz çevrimiçi dönüştürün. Görüntüleri temiz, ölçeklenebilir vektörlere çevirin. 50 ücretsiz SVG aracı, canlı önizleme, yükleme ve üyelik olmadan.',alt:'Canlı önizlemeli ücretsiz çevrimiçi PNG SVG dönüştürücü'},
  h1:{kw:'PNG SVG Dönüştürücü',tail:'her PNG’yi ölçeklenebilir SVG’ye çevirin'},
  lead:'PNG’yi saniyeler içinde çevrimiçi SVG’ye dönüştürün. Bu ücretsiz dönüştürücü görselinizi tarayıcınızda temiz vektör yollarına çevirir; dosya yükleme, üyelik ve filigran yoktur.',
  skip:'Ana içeriğe geç',

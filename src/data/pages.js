@@ -102,6 +102,12 @@ const raster=[
  R('Bulk PNG to SVG',{slug:'bulk-png-to-svg',hue:276,subj:'clipart',custom:true,inL:'PNG',sampleL:'a sample batch',sampleName:'sample-balloon.png',
   tips:[['Whole folder, one report','Every file is checked before download: paths, nodes, smallest feature and warnings in one table.'],['Folder per design','The ZIP keeps original filenames, one folder per design with flat SVG, layered SVG and DXF.']],
   faq:['How many files can I convert at once?','The tool sets no artificial cap; your browser memory is the practical limit. Very large batches convert more reliably in groups.']}),
+ R('Text to SVG Converter',{slug:'text-to-svg-converter',hue:24,subj:'clipart',custom:true,inL:'text',sampleL:'sample text',sampleName:'text.svg',
+  tips:[['Words become paths','No <text> in the file, so Cricut, Silhouette and laser software see shapes, not a missing font.'],['Welded, counters kept','Overlapping script letters union into one cut shape while O/A/B counters stay open.']],
+  faq:['Is the exported text still editable?','No. Letters are outlines, so the file looks identical everywhere. Change the wording here and download again.']}),
+ R('Image to Stencil Generator',{slug:'image-to-stencil-generator',hue:96,subj:'outlineShape',custom:true,inL:'image',sampleL:'a stencil sample',sampleName:'stencil.png',
+  tips:[['Islands get bridges','Centres that would fall out are found and bridged to the sheet, with before/after counts.'],['Print big, tile exact','Tiled A4/Letter PDF at 100% with overlap, registration marks and a 50 mm check bar.']],
+  faq:['What is a stencil island?','A sheet piece fully surrounded by cut area, like the centre of an O. Without a bridge it falls out when you cut.']}),
  R('Raster to Vector Converter',{hue:88,subj:'rasterBlobs',post:['lowres'],preset:'illus',params:{colors:10,smooth:60,blur:1.5},inL:'raster image',sampleL:'a blurry raster',sampleName:'raster.png',
   tips:[['Rebuild from pixels','Blurry or low-res raster art is re-drawn as sharp, resolution-independent shapes.'],['Smoothing recovers edges','High smoothness rounds pixel stair-steps into clean curves.']],
   faq:['What is the difference between raster and vector?','Raster images are grids of pixels; vectors are shapes defined by math. Vectors scale infinitely without losing quality.']})
