@@ -1,6 +1,6 @@
 // pl UI strings for cut/DXF tools.
 module.exports={
- "step1": "Dodaj plik",
+ "step1": "Dodaj plik", "step1Bulk": "Dodaj pliki",
  "step2": "Ustaw warstwy",
  "step3": "Sprawdź i pobierz",
  "dropImage": "Upuść obraz tutaj albo kliknij, by przeglądać",
@@ -43,7 +43,7 @@ module.exports={
  "downloadBatch": "Pobierz ZIP partii",
  "layers": "Warstwy",
  "layer": "Warstwa",
- "paths": "Ścieżki",
+ "paths": "Ścieżki", "pathOne": "Ścieżka",
  "nodes": "Węzły",
  "preflight": "Kontrola gotowości do cięcia",
  "openPaths": "Otwarte ścieżki",

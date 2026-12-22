@@ -1,5 +1,5 @@
 module.exports={
-step1:'Adicione seu arquivo',step2:'Configure as camadas',step3:'Confira e baixe',
+step1:'Adicione seu arquivo',step1Bulk:'Adicione seus arquivos',step2:'Configure as camadas',step3:'Confira e baixe',
 dropImage:'Solte uma imagem aqui ou clique para procurar',dropImageSvg:'Solte uma imagem ou SVG aqui ou clique para procurar',
 dropSvg:'Solte arquivos SVG aqui ou clique para procurar',paste:'ou cole com Ctrl+V — nada é enviado',
 choose:'Escolher arquivo',sample:'Sem arquivo?',trySample:'Testar o exemplo',
@@ -12,7 +12,7 @@ machine:'Máquina',machineJoy:'Cricut Joy',machineExplore:'Cricut Explore',machi
 dpi:'DPI de origem',dpiNote:'Só é usado quando o SVG não tem unidade',
 pasteCode:'Ou cole código SVG',pastePlaceholder:'<svg …>…</svg>',loadCode:'Carregar SVG colado',
 downloadSvg:'Baixar SVG em camadas',downloadDxf:'Baixar DXF',downloadZip:'Baixar ZIP (todas as camadas)',
-downloadBatch:'Baixar ZIP em lote',layers:'Camadas',layer:'Camada',paths:'Caminhos',nodes:'Nós',
+downloadBatch:'Baixar ZIP em lote',layers:'Camadas',layer:'Camada',paths:'Caminhos',pathOne:'Caminho',nodes:'Nós',
 preflight:'Revisão de corte',openPaths:'Caminhos abertos',duplicates:'Caminhos duplicados',tinyShapes:'Formas minúsculas (<1 mm)',
 smallest:'Menor detalhe',ready:'Pronto para cortar',checkWarn:'Confira os avisos abaixo',
 role:'Papel',cut:'Cortar',engrave:'Gravar',score:'Marcar',

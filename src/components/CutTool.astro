@@ -11,7 +11,7 @@ const dropText = isBulk ? ui.dropBulk : id === 'layered-svg-maker' ? ui.dropImag
 <section class="tool" id="converter" aria-labelledby="h-tool"><h2 class="sr-only" id="h-tool">{h2}</h2>
   <div class="wrap conv-wrap">
     <div class="card conv" data-cut-tool={id}>
-      <h3 class="lbl"><b>1</b>{ui.step1}</h3>
+      <h3 class="lbl"><b>1</b>{isBulk ? ui.step1Bulk : ui.step1}</h3>
       <div class="drop" id="cutDrop" role="button" tabindex="0" aria-label={dropText}>
         <div class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 20h16"/></svg></div>
         <div class="dtxt">

@@ -1,6 +1,6 @@
 // sv UI strings for cut/DXF tools.
 module.exports={
- "step1": "Lägg till fil",
+ "step1": "Lägg till fil", "step1Bulk": "Lägg till filer",
  "step2": "Ställ in lagren",
  "step3": "Kontrollera och ladda ner",
  "dropImage": "Släpp en bild här eller klicka för att bläddra",
@@ -43,7 +43,7 @@ module.exports={
  "downloadBatch": "Ladda ner batch-ZIP",
  "layers": "Lager",
  "layer": "Lager",
- "paths": "Banor",
+ "paths": "Banor", "pathOne": "Bana",
  "nodes": "Noder",
  "preflight": "Skärberedskapskontroll",
  "openPaths": "Öppna banor",

@@ -1,5 +1,5 @@
 module.exports={
-step1:'ファイルを追加',step2:'レイヤーを設定',step3:'確認して保存',
+step1:'ファイルを追加',step1Bulk:'ファイルを追加',step2:'レイヤーを設定',step3:'確認して保存',
 dropImage:'ここに画像を置くか、クリックして選ぶ',dropImageSvg:'ここに画像かSVGを置くか、クリックして選ぶ',
 dropSvg:'ここにSVGファイルを置くか、クリックして選ぶ',paste:'Ctrl+Vで貼り付けも可 — アップロードされません',
 choose:'ファイルを選ぶ',sample:'ファイルがない？',trySample:'サンプルを試す',
@@ -12,7 +12,7 @@ machine:'機械',machineJoy:'Cricut Joy',machineExplore:'Cricut Explore',machine
 dpi:'元のDPI',dpiNote:'SVGサイズに単位がない場合だけ使います',
 pasteCode:'またはSVGコードを貼る',pastePlaceholder:'<svg …>…</svg>',loadCode:'貼ったSVGを読み込む',
 downloadSvg:'レイヤーSVGを保存',downloadDxf:'DXFを保存',downloadZip:'ZIPを保存（全レイヤー）',
-downloadBatch:'バッチZIPを保存',layers:'レイヤー',layer:'レイヤー',paths:'パス',nodes:'ノード',
+downloadBatch:'バッチZIPを保存',layers:'レイヤー',layer:'レイヤー',paths:'パス',pathOne:'パス',nodes:'ノード',
 preflight:'カット準備確認',openPaths:'開いたパス',duplicates:'重複パス',tinyShapes:'小さい図形（<1 mm）',
 smallest:'最小部',ready:'カット可能',checkWarn:'下の警告を確認',
 role:'役割',cut:'Cut',engrave:'Engrave',score:'Score',

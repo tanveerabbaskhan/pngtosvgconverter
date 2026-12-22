@@ -1,5 +1,5 @@
 module.exports={
-  step1:'Dosyanızı ekleyin',step2:'Katmanları ayarlayın',step3:'Kontrol edin ve indirin',
+  step1:'Dosyanızı ekleyin',step1Bulk:'Dosyalarınızı ekleyin',step2:'Katmanları ayarlayın',step3:'Kontrol edin ve indirin',
   dropImage:'Bir görseli buraya bırakın ya da göz atmak için tıklayın',dropImageSvg:'Bir görsel veya SVG bırakın ya da göz atmak için tıklayın',
   dropSvg:'SVG dosyalarını buraya bırakın ya da göz atmak için tıklayın',paste:'ya da Ctrl+V ile yapıştırın — hiçbir şey yüklenmez',
   choose:'Dosya seç',sample:'Dosya yok mu?',trySample:'Örneği deneyin',
@@ -12,7 +12,7 @@ module.exports={
   dpi:'Kaynak DPI',dpiNote:'Yalnızca SVG ölçüsünün birimi yokken kullanılır',
   pasteCode:'Ya da SVG kodu yapıştırın',pastePlaceholder:'<svg …>…</svg>',loadCode:'Yapıştırılan SVG’yi yükle',
   downloadSvg:'Katmanlı SVG indir',downloadDxf:'DXF indir',downloadZip:'ZIP indir (tüm katmanlar)',
-  downloadBatch:'Toplu ZIP indir',layers:'Katmanlar',layer:'Katman',paths:'Yollar',nodes:'Düğümler',
+  downloadBatch:'Toplu ZIP indir',layers:'Katmanlar',layer:'Katman',paths:'Yollar',pathOne:'Yol',nodes:'Düğümler',
   preflight:'Kesime hazırlık kontrolü',openPaths:'Açık yollar',duplicates:'Kopya yollar',tinyShapes:'Minik şekiller (<1 mm)',
   smallest:'En küçük ayrıntı',ready:'Kesime hazır',checkWarn:'Aşağıdaki uyarıları kontrol edin',
   role:'Rol',cut:'Kesim',engrave:'Gravür',score:'Çizgi',

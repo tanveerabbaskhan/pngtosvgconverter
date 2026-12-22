@@ -1,6 +1,6 @@
 // de UI strings for cut/DXF tools.
 module.exports={
- "step1": "Datei hinzufügen",
+ "step1": "Datei hinzufügen", "step1Bulk": "Dateien hinzufügen",
  "step2": "Schichten einrichten",
  "step3": "Prüfen und herunterladen",
  "dropImage": "Bild hier ablegen oder zum Durchsuchen klicken",
@@ -43,7 +43,7 @@ module.exports={
  "downloadBatch": "Stapel-ZIP herunterladen",
  "layers": "Schichten",
  "layer": "Schicht",
- "paths": "Pfade",
+ "paths": "Pfade", "pathOne": "Pfad",
  "nodes": "Knoten",
  "preflight": "Plottbereitschafts-Prüfung",
  "openPaths": "Offene Pfade",

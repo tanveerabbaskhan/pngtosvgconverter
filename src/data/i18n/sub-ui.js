@@ -1,6 +1,11 @@
 // UI wording for the long-form tool-page sections (headings, labels, chart/mock text). Exact-match: only whole text nodes
 // and attribute values equal to the English string are replaced, so translated body copy is never touched.
-const base=(L,kw)=>[
+const CUTUI=require('./cut-ui');
+const cutCtl=loc=>{const c=CUTUI[loc];if(!c)return[];const short=x=>String(x||'').split(/[\/—]/)[0].trim();
+ return [['Colours',short(c.colors)],['Stacked / knockout',c.stacked+' / '+c.knockout],['Registration marks',c.regMarks],
+ ['Cut width',c.width],['Weed check',c.preflight],['Exact width',c.width],['DPI','DPI'],['Preflight',c.preflight],
+ ['Layers',c.layers],['Role tags',c.role],['Finished width',c.width],['Batch report',short(c.bulkReport)]]};
+const base=(L,kw,loc)=>[
  ['On this page',L.onPage],['How it works',L.how],['Process',L.process],['Settings and chart',L.settings],['FAQ',L.faq],['All converters',L.all],
  ['Under the hood',L.under],['How '+kw+' works',L.hHow(kw)],['The four stages of the '+kw+', from your input to the finished file.',L.stages(kw)],
  ['Step by step',L.step],[kw+' process',L.hProc(kw)],['Tip:',L.tip],['Use the '+kw,L.use(kw)],
@@ -10,7 +15,7 @@ const base=(L,kw)=>[
  ['Upload box',L.upload],['Controls',L.controls],['Palette extracted from the artwork',L.palette],['pixel grid',L.grid],['Relative amounts',L.rel],
  ['Original',L.orig],['Before',L.before],['After',L.after],['SVG','SVG'],
  ...['SVG','PNG','JPG','WebP','PDF','ICO','Base64'].map(f=>['Download '+f,L.dl(f)]),
- ...Object.entries(L.ctl||{})
+ ...Object.entries(L.ctl||{}),...cutCtl(loc)
 ];
 const LOC={
  es:{onPage:'En esta página',how:'Cómo funciona',process:'Proceso',settings:'Ajustes y gráfico',faq:'Preguntas frecuentes',all:'Todos los convertidores',under:'Bajo el capó',
@@ -49,7 +54,7 @@ const LOC={
   drop:f=>`Upuść ${f}`,dropSvg:'Upuść SVG',attr:[[' compared with ',' w porównaniu z '],['pixels','piksele']],
   ctl:{'Colors being replaced':'Zastępowane kolory','Colors':'Kolory','Detail':'Szczegóły','Smoothness':'Gładkość'}}
 };
-function dict(loc,kw){const L=LOC[loc];if(!L)return null;const m=new Map(base(L,kw).map(([a,b])=>[a,b]));return {m,L}}
+function dict(loc,kw){const L=LOC[loc];if(!L)return null;const m=new Map(base(L,kw,loc).map(([a,b])=>[a,b]));return {m,L}}
 function apply(html,loc,kw){
   const d=dict(loc,kw);if(!d)return html;
   const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');

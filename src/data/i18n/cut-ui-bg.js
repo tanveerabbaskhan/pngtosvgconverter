@@ -1,6 +1,6 @@
 // bg UI strings for cut/DXF tools.
 module.exports={
- "step1": "Добавете файл",
+ "step1": "Добавете файл", "step1Bulk": "Добавете файлове",
  "step2": "Настройте слоевете",
  "step3": "Проверете и изтеглете",
  "dropImage": "Пуснете картинка тук или кликнете за разглеждане",
@@ -43,7 +43,7 @@ module.exports={
  "downloadBatch": "Изтеглете ZIP за партида",
  "layers": "Слоеве",
  "layer": "Слой",
- "paths": "Пътеки",
+ "paths": "Пътеки", "pathOne": "Пътека",
  "nodes": "Възли",
  "preflight": "Проверка за готовност за рязане",
  "openPaths": "Отворени пътеки",

@@ -1,5 +1,5 @@
 module.exports={
-  step1:'Добавьте файл',step2:'Настройте слои',step3:'Проверьте и скачайте',
+  step1:'Добавьте файл',step1Bulk:'Добавьте файлы',step2:'Настройте слои',step3:'Проверьте и скачайте',
   dropImage:'Перетащите картинку сюда или нажмите для выбора',dropImageSvg:'Перетащите картинку или SVG сюда или нажмите для выбора',
   dropSvg:'Перетащите файлы SVG сюда или нажмите для выбора',paste:'или вставьте через Ctrl+V — ничего не загружается',
   choose:'Выбрать файл',sample:'Нет файла?',trySample:'Попробовать пример',
@@ -12,7 +12,7 @@ module.exports={
   dpi:'DPI исходника',dpiNote:'Используется, только когда размер SVG без единицы',
   pasteCode:'Или вставьте код SVG',pastePlaceholder:'<svg …>…</svg>',loadCode:'Загрузить вставленный SVG',
   downloadSvg:'Скачать слоёный SVG',downloadDxf:'Скачать DXF',downloadZip:'Скачать ZIP (все слои)',
-  downloadBatch:'Скачать пакетный ZIP',layers:'Слои',layer:'Слой',paths:'Контуры',nodes:'Узлы',
+  downloadBatch:'Скачать пакетный ZIP',layers:'Слои',layer:'Слой',paths:'Контуры',pathOne:'Контур',nodes:'Узлы',
   preflight:'Проверка готовности к резке',openPaths:'Открытые контуры',duplicates:'Дублирующиеся контуры',tinyShapes:'Мелкие фигуры (<1 мм)',
   smallest:'Наименьшая деталь',ready:'Готово к резке',checkWarn:'Проверьте предупреждения ниже',
   role:'Роль',cut:'Резка',engrave:'Гравировка',score:'Биговка',

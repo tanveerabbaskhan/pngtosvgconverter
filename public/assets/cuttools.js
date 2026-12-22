@@ -167,7 +167,7 @@ function render(){
     return '<div class="cut-layer'+(l.visible===false?' off':'')+'">'
       +'<button type="button" class="cut-eye" data-eye="'+i+'" aria-label="'+esc(UI.showLayer)+'"><span class="sw" style="background:'+esc(l.hex||'#888')+'"></span></button>'
       +'<span class="cut-lname">'+esc(l.name||(UI.layer+' '+(i+1)))+'</span>'
-      +'<span class="cut-lmeta">'+l.loops.length+' '+esc(UI.paths.toLowerCase())+'</span>'
+      +'<span class="cut-lmeta">'+l.loops.length+' '+esc((l.loops.length===1?(UI.pathOne||UI.paths):UI.paths).toLowerCase())+'</span>'
       +roleSel+dlBtns
       +'<button type="button" class="btn sm" data-dl-dxf="'+i+'">'+esc(UI.perLayerDxf)+'</button></div>';
   }).join('');

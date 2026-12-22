@@ -1,7 +1,7 @@
 // UI strings for the four cut/DXF tools. en is the source; other locales are
 // adapted per language (units and machine vocabulary differ, e.g. DE Plotter).
 const en={
-  step1:'Add your file',step2:'Set up the layers',step3:'Check and download',
+  step1:'Add your file',step1Bulk:'Add your files',step2:'Set up the layers',step3:'Check and download',
   dropImage:'Drop an image here, or click to browse',dropImageSvg:'Drop an image or SVG here, or click to browse',
   dropSvg:'Drop SVG files here, or click to browse',paste:'or paste with Ctrl+V — nothing is uploaded',
   choose:'Choose file',sample:'No file?',trySample:'Try the sample',
@@ -14,7 +14,7 @@ const en={
   dpi:'Source DPI',dpiNote:'Only used when the SVG size has no unit',
   pasteCode:'Or paste SVG code',pastePlaceholder:'<svg …>…</svg>',loadCode:'Load pasted SVG',
   downloadSvg:'Download layered SVG',downloadDxf:'Download DXF',downloadZip:'Download ZIP (all layers)',
-  downloadBatch:'Download batch ZIP',layers:'Layers',layer:'Layer',paths:'Paths',nodes:'Nodes',
+  downloadBatch:'Download batch ZIP',layers:'Layers',layer:'Layer',paths:'Paths',pathOne:'Path',nodes:'Nodes',
   preflight:'Cut-readiness check',openPaths:'Open paths',duplicates:'Duplicate paths',tinyShapes:'Tiny shapes (<1 mm)',
   smallest:'Smallest feature',ready:'Ready to cut',checkWarn:'Check the warnings below',
   role:'Role',cut:'Cut',engrave:'Engrave',score:'Score',

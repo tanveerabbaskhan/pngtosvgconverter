@@ -1,5 +1,5 @@
 module.exports={
-step1:'Ajoutez votre fichier',step2:'Réglez les couches',step3:'Vérifiez et téléchargez',
+step1:'Ajoutez votre fichier',step1Bulk:'Ajoutez vos fichiers',step2:'Réglez les couches',step3:'Vérifiez et téléchargez',
 dropImage:'Déposez une image ici, ou cliquez pour parcourir',dropImageSvg:'Déposez une image ou un SVG ici, ou cliquez pour parcourir',
 dropSvg:'Déposez des fichiers SVG ici, ou cliquez pour parcourir',paste:'ou collez avec Ctrl+V — rien n’est envoyé',
 choose:'Choisir un fichier',sample:'Pas de fichier ?',trySample:'Essayer l’exemple',
@@ -12,7 +12,7 @@ machine:'Machine',machineJoy:'Cricut Joy',machineExplore:'Cricut Explore',machin
 dpi:'DPI source',dpiNote:'Utilisé seulement si le SVG n’a pas d’unité',
 pasteCode:'Ou collez du code SVG',pastePlaceholder:'<svg …>…</svg>',loadCode:'Charger le SVG collé',
 downloadSvg:'Télécharger le SVG en couches',downloadDxf:'Télécharger le DXF',downloadZip:'Télécharger le ZIP (toutes les couches)',
-downloadBatch:'Télécharger le ZIP en lot',layers:'Couches',layer:'Couche',paths:'Tracés',nodes:'Nœuds',
+downloadBatch:'Télécharger le ZIP en lot',layers:'Couches',layer:'Couche',paths:'Tracés',pathOne:'Tracé',nodes:'Nœuds',
 preflight:'Contrôle de découpe',openPaths:'Tracés ouverts',duplicates:'Tracés en double',tinyShapes:'Formes minuscules (<1 mm)',
 smallest:'Plus petit détail',ready:'Prêt à découper',checkWarn:'Vérifiez les alertes ci-dessous',
 role:'Rôle',cut:'Découper',engrave:'Graver',score:'Marquer',

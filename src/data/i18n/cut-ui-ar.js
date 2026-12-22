@@ -1,5 +1,5 @@
 module.exports={
-step1:'أضف ملفك',step2:'جهّز الطبقات',step3:'افحص ونزّل',
+step1:'أضف ملفك',step1Bulk:'أضف ملفاتك',step2:'جهّز الطبقات',step3:'افحص ونزّل',
 dropImage:'ضع صورة هنا، أو انقر للتصفح',dropImageSvg:'ضع صورة أو SVG هنا، أو انقر للتصفح',
 dropSvg:'ضع ملفات SVG هنا، أو انقر للتصفح',paste:'أو الصق بـCtrl+V — لا يُرفع شيء',
 choose:'اختر ملفًا',sample:'لا ملف؟',trySample:'جرّب التجريبي',
@@ -12,7 +12,7 @@ machine:'الجهاز',machineJoy:'Cricut Joy',machineExplore:'Cricut Explore',m
 dpi:'DPI المصدر',dpiNote:'يُستخدم فقط حين لا وحدة لمقاس SVG',
 pasteCode:'أو الصق كود SVG',pastePlaceholder:'<svg …>…</svg>',loadCode:'حمّل SVG الملصق',
 downloadSvg:'نزّل layered SVG',downloadDxf:'نزّل DXF',downloadZip:'نزّل ZIP (كل الطبقات)',
-downloadBatch:'نزّل ZIP الدفعة',layers:'الطبقات',layer:'طبقة',paths:'المسارات',nodes:'العقد',
+downloadBatch:'نزّل ZIP الدفعة',layers:'الطبقات',layer:'طبقة',paths:'المسارات',pathOne:'مسار',nodes:'العقد',
 preflight:'فحص جاهزية القصّ',openPaths:'مسارات مفتوحة',duplicates:'مسارات مكررة',tinyShapes:'أشكال صغيرة (<1 مم)',
 smallest:'أصغر تفصيل',ready:'جاهز للقصّ',checkWarn:'افحص التحذيرات أدناه',
 role:'الدور',cut:'Cut',engrave:'Engrave',score:'Score',

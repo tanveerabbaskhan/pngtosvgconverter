@@ -1,5 +1,5 @@
 module.exports={
-  step1:'Tambahkan berkas Anda',step2:'Atur lapisan',step3:'Periksa dan unduh',
+  step1:'Tambahkan berkas Anda',step1Bulk:'Tambahkan berkas-berkas Anda',step2:'Atur lapisan',step3:'Periksa dan unduh',
   dropImage:'Letakkan gambar di sini, atau klik untuk menelusuri',dropImageSvg:'Letakkan gambar atau SVG di sini, atau klik untuk menelusuri',
   dropSvg:'Letakkan berkas SVG di sini, atau klik untuk menelusuri',paste:'atau tempel dengan Ctrl+V — tidak ada yang diunggah',
   choose:'Pilih berkas',sample:'Tidak ada berkas?',trySample:'Coba contoh',
@@ -12,7 +12,7 @@ module.exports={
   dpi:'DPI sumber',dpiNote:'Hanya dipakai bila ukuran SVG tanpa satuan',
   pasteCode:'Atau tempel kode SVG',pastePlaceholder:'<svg …>…</svg>',loadCode:'Muat SVG tempelan',
   downloadSvg:'Unduh SVG berlapis',downloadDxf:'Unduh DXF',downloadZip:'Unduh ZIP (semua lapisan)',
-  downloadBatch:'Unduh ZIP massal',layers:'Lapisan',layer:'Lapisan',paths:'Jalur',nodes:'Simpul',
+  downloadBatch:'Unduh ZIP massal',layers:'Lapisan',layer:'Lapisan',paths:'Jalur',pathOne:'Jalur',nodes:'Simpul',
   preflight:'Pemeriksaan kesiapan potong',openPaths:'Jalur terbuka',duplicates:'Jalur duplikat',tinyShapes:'Bentuk mungil (<1 mm)',
   smallest:'Fitur terkecil',ready:'Siap dipotong',checkWarn:'Periksa peringatan di bawah',
   role:'Peran',cut:'Potong',engrave:'Ukir',score:'Skor',

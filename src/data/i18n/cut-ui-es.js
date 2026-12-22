@@ -1,5 +1,5 @@
 module.exports={
-step1:'Añade tu archivo',step2:'Configura las capas',step3:'Revisa y descarga',
+step1:'Añade tu archivo',step1Bulk:'Añade tus archivos',step2:'Configura las capas',step3:'Revisa y descarga',
 dropImage:'Suelta una imagen aquí o haz clic para buscar',dropImageSvg:'Suelta una imagen o un SVG aquí o haz clic para buscar',
 dropSvg:'Suelta archivos SVG aquí o haz clic para buscar',paste:'o pega con Ctrl+V: no se sube nada',
 choose:'Elegir archivo',sample:'¿Sin archivo?',trySample:'Probar el ejemplo',
@@ -12,7 +12,7 @@ machine:'Máquina',machineJoy:'Cricut Joy',machineExplore:'Cricut Explore',machi
 dpi:'DPI de origen',dpiNote:'Solo se usa cuando el SVG no trae unidad',
 pasteCode:'O pega código SVG',pastePlaceholder:'<svg …>…</svg>',loadCode:'Cargar SVG pegado',
 downloadSvg:'Descargar SVG por capas',downloadDxf:'Descargar DXF',downloadZip:'Descargar ZIP (todas las capas)',
-downloadBatch:'Descargar ZIP en lote',layers:'Capas',layer:'Capa',paths:'Trazados',nodes:'Nodos',
+downloadBatch:'Descargar ZIP en lote',layers:'Capas',layer:'Capa',paths:'Trazados',pathOne:'Trazado',nodes:'Nodos',
 preflight:'Revisión de corte',openPaths:'Trazados abiertos',duplicates:'Trazados duplicados',tinyShapes:'Formas diminutas (<1 mm)',
 smallest:'Detalle más pequeño',ready:'Listo para cortar',checkWarn:'Revisa los avisos de abajo',
 role:'Papel',cut:'Cortar',engrave:'Grabar',score:'Marcar',

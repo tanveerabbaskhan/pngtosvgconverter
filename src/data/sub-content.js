@@ -77,7 +77,7 @@ function parts(p,translated,locale='en'){
   const dropLabel=loc?(p.group==='raster'?subUi.drop(locale,badge):subUi.dropSvg(locale)):(p.group==='raster'?'Drop '+kw.replace(/ to .*/,''):'Drop SVG');
   const outFmt=p.group==='raster'?'SVG':(p.fmt||'SVG');
   const L10=x=>loc?subUi.apply(x,locale,kw):x;
-  const procArts=[mDrop(dropLabel),mTune(ctl),art(p.group==='raster'?'compare:Original|SVG':'compare:Before|After',p),mFile(outFmt,p.slug.replace(/-converter$/,'')+'.'+(outFmt.toLowerCase()))].map(L10);
+  const procArts=[mDrop(dropLabel),mTune(ctl),art(p.group==='raster'?'compare:Original|SVG':'compare:Before|After',p),mFile(outFmt,loc?'':p.slug.replace(/-converter$/,'')+'.'+(outFmt.toLowerCase()))].map(L10);
   const best=[...c.bars.rows].sort((a,b)=>b[1]-a[1]),isRating=(c.bars.unit===undefined);
   return {kw,c,L:loc?subUi.map(locale,kw):{},stages:c.how.map(([h,d,tech,a])=>({h,d,tech,art:L10(art(a,p))})),procArts,bars:L10(barsFig(p,c.bars)),isRating,bestFirst:best[0][0],bestLast:best[best.length-1][0],faq:c.faq.map(([q,a])=>[q,rich(a)]),
     sections:(c.sections||[]).map(sec=>({h:sec.h,

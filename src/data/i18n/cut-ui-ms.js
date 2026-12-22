@@ -1,5 +1,5 @@
 module.exports={
-  step1:'Tambah fail anda',step2:'Sediakan lapisan',step3:'Semak dan muat turun',
+  step1:'Tambah fail anda',step1Bulk:'Tambah fail-fail anda',step2:'Sediakan lapisan',step3:'Semak dan muat turun',
   dropImage:'Letakkan imej di sini, atau klik untuk semak imbas',dropImageSvg:'Letakkan imej atau SVG di sini, atau klik untuk semak imbas',
   dropSvg:'Letakkan fail SVG di sini, atau klik untuk semak imbas',paste:'atau tampal dengan Ctrl+V — tiada apa dimuat naik',
   choose:'Pilih fail',sample:'Tiada fail?',trySample:'Cuba contoh',
@@ -12,7 +12,7 @@ module.exports={
   dpi:'DPI sumber',dpiNote:'Hanya digunakan apabila saiz SVG tiada unit',
   pasteCode:'Atau tampal kod SVG',pastePlaceholder:'<svg …>…</svg>',loadCode:'Muatkan SVG ditampal',
   downloadSvg:'Muat turun SVG berlapis',downloadDxf:'Muat turun DXF',downloadZip:'Muat turun ZIP (semua lapisan)',
-  downloadBatch:'Muat turun ZIP berkelompok',layers:'Lapisan',layer:'Lapisan',paths:'Laluan',nodes:'Nod',
+  downloadBatch:'Muat turun ZIP berkelompok',layers:'Lapisan',layer:'Lapisan',paths:'Laluan',pathOne:'Laluan',nodes:'Nod',
   preflight:'Semakan kesediaan potong',openPaths:'Laluan terbuka',duplicates:'Laluan pendua',tinyShapes:'Bentuk kecil (<1 mm)',
   smallest:'Ciri terkecil',ready:'Sedia dipotong',checkWarn:'Semak amaran di bawah',
   role:'Peranan',cut:'Potong',engrave:'Ukir',score:'Skor',

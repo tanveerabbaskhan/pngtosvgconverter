@@ -1,5 +1,5 @@
 module.exports={
-step1:'Aggiungi il tuo file',step2:'Imposta i livelli',step3:'Controlla e scarica',
+step1:'Aggiungi il tuo file',step1Bulk:'Aggiungi i tuoi file',step2:'Imposta i livelli',step3:'Controlla e scarica',
 dropImage:'Lascia un’immagine qui, o clicca per cercare',dropImageSvg:'Lascia un’immagine o un SVG qui, o clicca per cercare',
 dropSvg:'Lascia file SVG qui, o clicca per cercare',paste:'o incolla con Ctrl+V — niente viene caricato',
 choose:'Scegli file',sample:'Niente file?',trySample:'Prova l’esempio',
@@ -12,7 +12,7 @@ machine:'Macchina',machineJoy:'Cricut Joy',machineExplore:'Cricut Explore',machi
 dpi:'DPI sorgente',dpiNote:'Usato solo quando l’SVG non ha unità',
 pasteCode:'O incolla codice SVG',pastePlaceholder:'<svg …>…</svg>',loadCode:'Carica SVG incollato',
 downloadSvg:'Scarica SVG a livelli',downloadDxf:'Scarica DXF',downloadZip:'Scarica ZIP (tutti i livelli)',
-downloadBatch:'Scarica ZIP in serie',layers:'Livelli',layer:'Livello',paths:'Tracciati',nodes:'Nodi',
+downloadBatch:'Scarica ZIP in serie',layers:'Livelli',layer:'Livello',paths:'Tracciati',pathOne:'Tracciato',nodes:'Nodi',
 preflight:'Controllo taglio',openPaths:'Tracciati aperti',duplicates:'Tracciati doppioni',tinyShapes:'Forme minuscole (<1 mm)',
 smallest:'Dettaglio più piccolo',ready:'Pronto da tagliare',checkWarn:'Controlla gli avvisi sotto',
 role:'Ruolo',cut:'Taglia',engrave:'Incidi',score:'Marca',

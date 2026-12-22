@@ -1,5 +1,5 @@
 module.exports={
-step1:'파일 추가',step2:'레이어 설정',step3:'확인하고 다운로드',
+step1:'파일 추가',step1Bulk:'파일 추가',step2:'레이어 설정',step3:'확인하고 다운로드',
 dropImage:'여기에 이미지를 놓거나 클릭해 고르기',dropImageSvg:'여기에 이미지나 SVG를 놓거나 클릭해 고르기',
 dropSvg:'여기에 SVG 파일을 놓거나 클릭해 고르기',paste:'또는 Ctrl+V로 붙여넣기 — 업로드되지 않습니다',
 choose:'파일 고르기',sample:'파일이 없나요?',trySample:'샘플 시도',
@@ -12,7 +12,7 @@ machine:'기계',machineJoy:'Cricut Joy',machineExplore:'Cricut Explore',machine
 dpi:'원본 DPI',dpiNote:'SVG 크기에 단위가 없을 때만 씁니다',
 pasteCode:'또는 SVG 코드 붙여넣기',pastePlaceholder:'<svg …>…</svg>',loadCode:'붙여 넣은 SVG 불러오기',
 downloadSvg:'레이어 SVG 다운로드',downloadDxf:'DXF 다운로드',downloadZip:'ZIP 다운로드 (모든 레이어)',
-downloadBatch:'일괄 ZIP 다운로드',layers:'레이어',layer:'레이어',paths:'패스',nodes:'노드',
+downloadBatch:'일괄 ZIP 다운로드',layers:'레이어',layer:'레이어',paths:'패스',pathOne:'패스',nodes:'노드',
 preflight:'커팅 준비 확인',openPaths:'열린 패스',duplicates:'중복 패스',tinyShapes:'작은 도형 (<1 mm)',
 smallest:'최소 부위',ready:'자를 준비 완료',checkWarn:'아래 경고를 확인하세요',
 role:'역할',cut:'Cut',engrave:'Engrave',score:'Score',

@@ -729,6 +729,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
 .menu-btn{display:none}
 .nav nav{display:flex;gap:6px;margin-inline-start:12px}
+.nav nav a{white-space:nowrap}
+@media (min-width:901px) and (max-width:1320px){.nav .wrap{gap:14px}.nav nav{gap:2px;margin-inline-start:4px}.nav nav a{padding:8px 8px}}
 @media (max-width:900px){
   .menu-btn{display:grid;order:9}
   .nav .wrap{position:relative}
