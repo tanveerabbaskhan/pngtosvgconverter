@@ -5,7 +5,8 @@ const { tool } = Astro.props;
 const { id, ui, h2, unit } = tool;
 const isSvgIn = id === 'svg-to-dxf-converter';
 const isImage = !isSvgIn;
-const dropText = id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dropSvg : ui.dropImage;
+const isBulk = id === 'bulk-png-to-svg';
+const dropText = isBulk ? ui.dropBulk : id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dropSvg : ui.dropImage;
 ---
 <section class="tool" id="converter" aria-labelledby="h-tool"><h2 class="sr-only" id="h-tool">{h2}</h2>
   <div class="wrap conv-wrap">
@@ -17,9 +18,9 @@ const dropText = id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dro
           <b>{dropText}</b>
           <span>{ui.paste}</span>
           <div class="samples" onclick="event.stopPropagation()">{ui.sample}
-            <button type="button" id="cutSample">{ui.trySample}</button>
+            <button type="button" id="cutSample">{isBulk ? ui.trySampleBatch : ui.trySample}</button>
           </div>
-          {id !== 'png-to-svg-for-cricut' && <span class="cut-batchnote">{ui.batchNote}</span>}
+          {id !== 'png-to-svg-for-cricut' && <span class="cut-batchnote">{isBulk ? ui.bulkNote : ui.batchNote}</span>}
         </div>
         <button class="btn primary" id="cutChoose" type="button">{ui.choose}</button>
       </div>
@@ -44,7 +45,7 @@ const dropText = id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dro
                 </div>
               )}
               <div class="row" id="cutColorsRow"><label for="cutColors">{ui.colors} <output id="cutColorsOut"></output></label>
-                <input type="range" id="cutColors" min="2" max={id === 'layered-svg-maker' ? 12 : 8} step="1" value={id === 'png-to-svg-for-cricut' ? 5 : 6}></div>
+                <input type="range" id="cutColors" min="2" max={(id === 'layered-svg-maker' || isBulk) ? 12 : 8} step="1" value={id === 'png-to-svg-for-cricut' ? 5 : 6}></div>
               {id === 'png-to-dxf-converter' && (
                 <div class="row off" id="cutThreshRow"><label for="cutThresh">{ui.threshold} <output id="cutThreshOut"></output></label>
                   <input type="range" id="cutThresh" min="40" max="230" step="1" value="150"></div>
@@ -56,7 +57,7 @@ const dropText = id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dro
             </div>
           )}
           <div class="og">
-            {(id === 'layered-svg-maker' || id === 'png-to-svg-for-cricut') && (
+            {(id === 'layered-svg-maker' || id === 'png-to-svg-for-cricut' || isBulk) && (
               <>
                 <h4>{ui.layerMode}</h4>
                 <div class="seg" id="cutStack" role="group" aria-label={ui.layerMode}>
@@ -71,7 +72,7 @@ const dropText = id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dro
                 <span class="switch"><input type="checkbox" id="cutRmbg" checked><i></i></span>
               </div>
             )}
-            {(id === 'layered-svg-maker' || id === 'png-to-svg-for-cricut') && (
+            {(id === 'layered-svg-maker' || id === 'png-to-svg-for-cricut' || isBulk) && (
               <div class="row inline">
                 <label style="margin:0" for="cutReg">{ui.regMarks}<small>{ui.regMarksSub}</small></label>
                 <span class="switch"><input type="checkbox" id="cutReg"><i></i></span>
@@ -113,11 +114,13 @@ const dropText = id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dro
             <div><b id="cutFname">{ui.noFile}</b><small id="cutFmeta"></small></div>
           </div>
           <div class="out-actions">
-            {(id === 'layered-svg-maker' || id === 'png-to-svg-for-cricut') &&
-              <button class="btn primary" id="cutDlSvg" type="button">{ui.downloadSvg}</button>}
+            {isBulk &&
+              <button class="btn primary" id="cutDlBatch" type="button">{ui.downloadBatch}</button>}
+            {(id === 'layered-svg-maker' || id === 'png-to-svg-for-cricut' || isBulk) &&
+              <button class="btn" id="cutDlSvg" type="button">{ui.downloadSvg}</button>}
             <button class="btn" id="cutDlDxf" type="button">{ui.downloadDxf}</button>
             <button class="btn" id="cutDlZip" type="button">{ui.downloadZip}</button>
-            {id !== 'png-to-svg-for-cricut' &&
+            {id !== 'png-to-svg-for-cricut' && !isBulk &&
               <button class="btn" id="cutDlBatch" type="button" hidden>{ui.downloadBatch}</button>}
           </div>
         </div>
@@ -125,9 +128,9 @@ const dropText = id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dro
           <div class="cut-pane" style="width:100%"><div class="cut-stage" id="cutStage" role="img" aria-label={ui.preview} style="display:flex;align-items:center;justify-content:center;padding:18px;width:100%;box-sizing:border-box"></div></div>
         </div>
         <div class="metrics m3">
-          <div class="tile"><div class="k">{ui.layers}</div><div class="v" id="cutMLayers">–</div></div>
-          <div class="tile"><div class="k">{ui.paths}</div><div class="v" id="cutMPaths">–</div></div>
-          <div class="tile"><div class="k">{ui.nodes}</div><div class="v" id="cutMNodes">–</div></div>
+          <div class="tile"><div class="k">{isBulk ? ui.bulkFilesTile : ui.layers}</div><div class="v" id="cutMLayers">–</div></div>
+          <div class="tile"><div class="k">{isBulk ? ui.bulkPathsTile : ui.paths}</div><div class="v" id="cutMPaths">–</div></div>
+          <div class="tile"><div class="k">{isBulk ? ui.bulkWarnTile : ui.nodes}</div><div class="v" id="cutMNodes">–</div></div>
         </div>
         <div class="ws-lower">
           <div class="card panel">
@@ -139,6 +142,12 @@ const dropText = id === 'layered-svg-maker' ? ui.dropImageSvg : isSvgIn ? ui.dro
             <div id="cutCheck" class="cut-check" aria-live="polite"></div>
           </div>
         </div>
+        {isBulk && (
+          <div class="card panel bulk-panel">
+            <div class="panel-h"><h4>{ui.bulkReport}</h4></div>
+            <div id="bulkReport" aria-live="polite"></div>
+          </div>
+        )}
       </div>
     </div>
   </div>

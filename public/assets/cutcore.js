@@ -567,8 +567,70 @@ function zipStore(files){
   return out;
 }
 
+/* ---------------- bulk batch helpers ---------------- */
+/* Weedability stats at finished size: tiny pieces (<1.6mm) and thin lines
+   (<0.8mm estimated thickness) across visible layers. */
+function weedStats(layers,mmPerUnit){
+  let tiny=0,thin=0;
+  for(const l of layers){if(l.visible===false)continue;
+    for(const lp of l.loops){
+      let minX=1e18,minY=1e18,maxX=-1e18,maxY=-1e18,per=0;
+      lp.pts.forEach((p,i)=>{minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0]);
+        minY=Math.min(minY,p[1]);maxY=Math.max(maxY,p[1]);
+        const q=lp.pts[(i+1)%lp.pts.length];per+=Math.hypot(q[0]-p[0],q[1]-p[1])});
+      const feat=Math.min(maxX-minX,maxY-minY)*mmPerUnit;
+      if(feat>0&&feat<1.6)tiny++;
+      const thick=per>0?2*Math.abs(lp.area||0)/per*mmPerUnit:0;
+      if(thick>0&&thick<0.8&&feat>=1.6)thin++;
+    }}
+  return {tiny,thin};
+}
+/* Unique folder base names for a batch: first keeps the name, later
+   collisions get -2, -3... (case-insensitive, like common filesystems). */
+function uniqueBaseNames(names){
+  const seen=new Map();
+  return names.map(n=>{
+    const base=String(n||'design').replace(/[\\/:*?"<>|]+/g,'-').trim()||'design';
+    const key=base.toLowerCase();
+    const count=(seen.get(key)||0)+1;seen.set(key,count);
+    return count===1?base:base+'-'+count;
+  });
+}
+/* Assemble batch ZIP entries: one folder per ready design with flat SVG,
+   layered SVG, DXF and per-layer SVG/DXF, plus a _report.txt rename map +
+   per-file preflight summary. items: [{name,base,layers,srcW,srcH,status,
+   reason,pf,warnings}] where base is already collision-unique. */
+function bulkFiles(items,opts){
+  const o=Object.assign({widthMm:200,regMarks:false},opts||{});
+  const files=[];const lines=['Bulk PNG to SVG — batch report',''];
+  for(const it of items){
+    if(it.status!=='ready'||!it.layers||!it.layers.length){
+      lines.push(it.name+' — '+(it.status||'skipped')+(it.reason?': '+it.reason:''));
+      continue;
+    }
+    const b=it.base;
+    if(b!==it.name.replace(/\.[^.]+$/,''))lines.push(it.name+' -> folder "'+b+'" (renamed, name was already used)');
+    else lines.push(it.name+' -> folder "'+b+'"');
+    if(it.pf)lines.push('  layers '+it.layers.length+', paths '+it.pf.paths+', nodes '+it.pf.nodes+
+      (it.pf.smallestMm!=null?', smallest feature '+(Math.round(it.pf.smallestMm*100)/100)+' mm':''));
+    for(const w of it.warnings||[])lines.push('  warning: '+w);
+    files.push({name:b+'/'+b+'.svg',data:layeredSvg(it.layers,it.srcW,it.srcH,{widthMm:o.widthMm})});
+    files.push({name:b+'/'+b+'-layered.svg',data:layeredSvg(it.layers,it.srcW,it.srcH,{widthMm:o.widthMm,regMarks:o.regMarks})});
+    files.push({name:b+'/'+b+'.dxf',data:dxfWrite(scaleLayers(it.layers,it.srcW,it.srcH,o.widthMm,o.regMarks),{unit:'mm'})});
+    it.layers.forEach((l,i)=>{if(l.visible===false)return;
+      files.push({name:b+'/'+b+'-layer-'+(i+1)+'.svg',
+        data:layeredSvg(it.layers,it.srcW,it.srcH,{widthMm:o.widthMm,only:i,regMarks:o.regMarks})});
+      files.push({name:b+'/'+b+'-layer-'+(i+1)+'.dxf',
+        data:dxfWrite(scaleLayers([l],it.srcW,it.srcH,o.widthMm,o.regMarks),{unit:'mm'})});
+    });
+  }
+  files.push({name:'_report.txt',data:lines.join('\n')+'\n'});
+  return files;
+}
+
 const api={traceImage,layeredSvg,loopsToPath,registrationMarks,parseSvg,shapesToLayers,preflight,
-  dxfWrite,scaleLayers,zipStore,crc32,parseColor,toHex,hexToRgb,lengthToMm,flattenPath,loopArea};
+  dxfWrite,scaleLayers,zipStore,crc32,parseColor,toHex,hexToRgb,lengthToMm,flattenPath,loopArea,
+  weedStats,uniqueBaseNames,bulkFiles};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.CutCore=api;
 })(typeof window!=='undefined'?window:globalThis);

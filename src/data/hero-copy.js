@@ -1,6 +1,7 @@
 // Optimised H1 tail + one short lead paragraph per page. The H1 always starts with the exact keyword.
 module.exports={
  '':['Turn Any PNG into a Scalable SVG','Convert PNG to SVG online in seconds. This free PNG to SVG converter traces your image into clean vector paths in your browser, with no upload, signup or watermark.'],
+ 'bulk-png-to-svg':['Convert a Whole Folder at Once','Drop many PNG, JPG or WebP files and convert them all to SVG with one shared setup — a per-file report checks every design before you download one ZIP, folder per design.'],
  'layered-svg-maker':['Split Any Design into Colour Layers','Turn an image into stacked or knockout colour layers, or split an existing SVG by colour — per-layer SVG and DXF, registration marks and batch ZIP, free in your browser.'],
  'png-to-svg-for-cricut':['Cut-Ready Layers for Design Space','Convert a PNG into layered SVG sized for your Cricut, with a weedability check at the finished size before you waste vinyl.'],
  'png-to-dxf-converter':['Trace Images into Exact-Size DXF','Turn a PNG into closed DXF outlines at exact millimetre size for Silhouette Studio Basic, laser and CNC — with cut, engrave and score layers.'],

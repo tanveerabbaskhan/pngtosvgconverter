@@ -1,5 +1,5 @@
 module.exports={
- meta:{title:'Konverter PNG ke SVG Gratis Online – Tanpa Daftar, Instan',desc:'Ubah PNG ke SVG gratis online. Vektorkan gambar menjadi vektor bersih dan dapat diskalakan. 47 alat SVG gratis, pratinjau langsung, tanpa unggah dan tanpa daftar.',alt:'Konverter PNG ke SVG gratis online dengan pratinjau langsung'},
+ meta:{title:'Konverter PNG ke SVG Gratis Online – Tanpa Daftar, Instan',desc:'Ubah PNG ke SVG gratis online. Vektorkan gambar menjadi vektor bersih dan dapat diskalakan. 48 alat SVG gratis, pratinjau langsung, tanpa unggah dan tanpa daftar.',alt:'Konverter PNG ke SVG gratis online dengan pratinjau langsung'},
  h1:{kw:'Konverter PNG ke SVG',tail:'ubah PNG apa pun menjadi SVG yang bisa diskalakan'},
  lead:'Konversi PNG ke SVG online dalam hitungan detik. Konverter gratis ini menelusuri gambar Anda menjadi jalur vektor yang bersih langsung di browser, tanpa unggah file, tanpa daftar, dan tanpa watermark.',
  skip:'Lompat ke konten utama',

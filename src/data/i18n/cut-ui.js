@@ -32,6 +32,25 @@ const en={
   openWarn:'{n} open path(s) — cutters may not close these shapes.',
   dupWarn:'{n} duplicate path(s) — the machine would cut the same line twice.',
   tinyWarn:'{n} shape(s) under 1 mm at this size — they may be lost in weeding or engraving.',
+  dropBulk:"Drop many images here, or click to browse",
+  trySampleBatch:"Try the sample batch",
+  bulkNote:"PNG, JPG, WebP, GIF, BMP or AVIF — one shared setup for the whole batch.",
+  bulkReport:"Batch report — every file checked before download",
+  bulkFilesTile:"Files ready",
+  bulkPathsTile:"Total paths",
+  bulkWarnTile:"Files to check",
+  colFile:"File",
+  colStatus:"Status",
+  colWarnings:"Warnings",
+  statusReady:"Ready",
+  statusSkipped:"Skipped",
+  statusFailed:"Failed",
+  reasonSvg:"SVG input is not traced here — split it in the Layered SVG Maker or convert it with SVG to DXF.",
+  reasonType:"Not an image file.",
+  reasonDecode:"Could not be opened as an image.",
+  reasonEmpty:"No shapes found — the image may be blank or fully transparent.",
+  processingFile:"Converting file {n} of {total}…",
+  bulkHint:"Click a ready row to preview that design. Settings above apply to the whole batch."
 };
 const out={en};
 try{const fs=require('fs'),path=require('path');

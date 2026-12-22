@@ -99,6 +99,9 @@ const raster=[
  R('PNG to DXF Converter',{hue:205,subj:'outlineShape',custom:true,inL:'PNG',sampleL:'a stencil design',sampleName:'balloon.png',
   tips:[['Made for Silhouette Basic','DXF opens in Silhouette Studio Basic, which cannot open SVG without Designer Edition.'],['Cut, engrave, score','Tag each colour layer with a role; the DXF layer names carry it.']],
   faq:['Why DXF instead of SVG?','Silhouette Studio Basic and many laser/CNC programs open DXF but not SVG. DXF also carries exact millimetre size.']}),
+ R('Bulk PNG to SVG',{slug:'bulk-png-to-svg',hue:276,subj:'clipart',custom:true,inL:'PNG',sampleL:'a sample batch',sampleName:'sample-balloon.png',
+  tips:[['Whole folder, one report','Every file is checked before download: paths, nodes, smallest feature and warnings in one table.'],['Folder per design','The ZIP keeps original filenames, one folder per design with flat SVG, layered SVG and DXF.']],
+  faq:['How many files can I convert at once?','The tool sets no artificial cap; your browser memory is the practical limit. Very large batches convert more reliably in groups.']}),
  R('Raster to Vector Converter',{hue:88,subj:'rasterBlobs',post:['lowres'],preset:'illus',params:{colors:10,smooth:60,blur:1.5},inL:'raster image',sampleL:'a blurry raster',sampleName:'raster.png',
   tips:[['Rebuild from pixels','Blurry or low-res raster art is re-drawn as sharp, resolution-independent shapes.'],['Smoothing recovers edges','High smoothness rounds pixel stair-steps into clean curves.']],
   faq:['What is the difference between raster and vector?','Raster images are grids of pixels; vectors are shapes defined by math. Vectors scale infinitely without losing quality.']})
@@ -174,7 +177,7 @@ const util=[
 const main={kw:'PNG to SVG Converter',group:'raster',main:true,hue:258,subj:'butterfly',post:[],preset:'logo',params:{},inL:'PNG',sampleL:'a sample',sampleName:'sample.png'};
 const all=[...raster,...exportPages,...util];
 all.forEach(p=>{
-  p.slug=p.kw.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  p.slug=p.slug||p.kw.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   if(p.group==='raster'){p.subject=S[p.subj]}else p.subject=p.subj;
 });
 main.subject=S.butterfly;main.slug='';

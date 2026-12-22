@@ -1,5 +1,5 @@
 module.exports={
- meta:{title:'Gratis PNG till SVG-konverterare online – ingen registrering, direkt',desc:'Konvertera PNG till SVG gratis online. Vektorisera bilder till rena, skalbara vektorer. 47 gratis SVG-verktyg, liveförhandsgranskning, utan uppladdning eller registrering.',alt:'Gratis PNG till SVG-konverterare online med liveförhandsgranskning'},
+ meta:{title:'Gratis PNG till SVG-konverterare online – ingen registrering, direkt',desc:'Konvertera PNG till SVG gratis online. Vektorisera bilder till rena, skalbara vektorer. 48 gratis SVG-verktyg, liveförhandsgranskning, utan uppladdning eller registrering.',alt:'Gratis PNG till SVG-konverterare online med liveförhandsgranskning'},
  h1:{kw:'PNG till SVG-konverterare',tail:'förvandla vilken PNG som helst till skalbar SVG'},
  lead:'Konvertera PNG till SVG online på några sekunder. Den här gratis konverteraren spårar din bild till rena vektorbanor direkt i webbläsaren – utan uppladdning, registrering eller vattenstämpel.',
  skip:'Hoppa till huvudinnehållet',

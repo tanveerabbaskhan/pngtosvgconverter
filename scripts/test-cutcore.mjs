@@ -63,5 +63,29 @@ ok('CRC32 known value', C.crc32(new TextEncoder().encode('123456789')) === 0xCBF
 const roleLayers = knock.layers.map((l, i) => ({ ...l, name: 'layer-' + (i + 1), role: ['cut', 'engrave', 'score'][i] }));
 const rdxf = C.dxfWrite(C.scaleLayers(roleLayers, w, h, 200), { unit: 'mm' });
 ok('DXF role layer names', rdxf.includes('layer-1-cut') && rdxf.includes('layer-2-engrave') && rdxf.includes('layer-3-score'));
+// bulk helpers: collision names, weed stats, batch ZIP assembly + report
+ok('uniqueBaseNames collisions', JSON.stringify(C.uniqueBaseNames(['logo','Logo','logo','a/b',''])) ===
+  JSON.stringify(['logo','Logo-2','logo-3','a-b','design']));
+const weed = C.weedStats(knock.layers, 50 / w);
+ok('weedStats counts tiny dot', weed.tiny >= 1, JSON.stringify(weed));
+const pfB = C.preflight(knock.layers, 100 / w);
+const bulkItems = [
+  { name: 'logo.png', base: 'logo', layers: knock.layers, srcW: w, srcH: h, status: 'ready', pf: pfB, warnings: ['tiny pieces'] },
+  { name: 'logo.jpg', base: 'logo-2', layers: knock.layers, srcW: w, srcH: h, status: 'ready', pf: pfB, warnings: [] },
+  { name: 'old.svg', base: 'old', status: 'skipped', reason: 'SVG input skipped' },
+  { name: 'broken.png', base: 'broken', status: 'failed', reason: 'decode failed' },
+];
+const bf = C.bulkFiles(bulkItems, { widthMm: 100, regMarks: true });
+const names = bf.map(f => f.name);
+ok('bulk folder per design', names.includes('logo/logo.svg') && names.includes('logo/logo-layered.svg') &&
+  names.includes('logo/logo.dxf') && names.includes('logo-2/logo-2-layer-1.svg') &&
+  names.includes('logo-2/logo-2-layer-1.dxf'));
+ok('bulk skips failed/skipped folders', !names.some(n => n.startsWith('old/') || n.startsWith('broken/')));
+const report = bf.find(f => f.name === '_report.txt').data;
+ok('bulk report rename map + reasons', report.includes('logo.jpg -> folder "logo-2" (renamed') &&
+  report.includes('old.svg — skipped: SVG input skipped') && report.includes('broken.png — failed: decode failed') &&
+  report.includes('warning: tiny pieces'));
+const bzip = C.zipStore(bf);
+ok('bulk ZIP signatures', bzip[0] === 0x50 && bzip[1] === 0x4B && bzip.length > 1000);
 console.log(fail ? `\n${fail} FAILURES` : '\nALL PASS');
 process.exit(fail ? 1 : 0);

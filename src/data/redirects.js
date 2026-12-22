@@ -17,7 +17,7 @@ const RULES = {
   '/blog/svg-vs-png-for-icons/': '/',
   '/blog/vinyl-decal-from-photo-tutorial/': '/',
   '/blog/why-is-my-svg-blurry/': '/',
-  '/bulk-png-to-svg/': '/',                                     // PNG to SVG tool lives on the home page
+  '/bulk-png-to-svg/': '/bulk-png-to-svg/',                      // real bulk tool page since 2026-12-22 (identity = no redirect; nl -> English page)
   '/compare/': '/sitemap/',
   '/compare/png-vs-svg/': '/compare/png-vs-svg/',                // restored as a real page 2026-12-21 (identity = no redirect; nl -> English page)
   '/compare/raster-vs-vector/': '/raster-to-vector-converter/',

@@ -32,6 +32,7 @@ const BLURB={
  'hand-drawing-to-svg-converter':'Smooth pen wobble into clean, flowing curves.',
  'photo-to-vector-converter':'Stylised, posterized vector art from photographs.',
  'raster-to-vector-converter':'Rebuild blurry pixels as sharp, scalable shapes.',
+ 'bulk-png-to-svg':'Many images to SVG in one batch, with a per-file report and ZIP folders.',
  'layered-svg-maker':'Colour layers for vinyl and paper, stacked or knockout, with batch ZIP.',
  'png-to-svg-for-cricut':'Layered cut files sized for Cricut, with a weedability check.',
  'png-to-dxf-converter':'Closed DXF outlines at exact size for Silhouette, laser and CNC.',

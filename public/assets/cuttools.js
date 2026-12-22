@@ -3,10 +3,11 @@
 'use strict';
 const C=window.CutCore,UI=window.CUTUI||{},PG=window.PAGE||{};
 const tool=PG.tool;
+const isBulk=tool==='bulk-png-to-svg';
 const $=s=>document.querySelector(s);
 const fill=(s,o)=>String(s||'').replace(/\{(\w+)\}/g,(m,k)=>o&&o[k]!==undefined?o[k]:m);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-let state={kind:null,name:'sample',srcW:0,srcH:0,layers:[],warnings:null,batch:[],img:null,svgText:null};
+let state={kind:null,name:'sample',srcW:0,srcH:0,layers:[],warnings:null,batch:[],img:null,svgText:null,bulkItems:[],bulkSel:-1};
 const unitMm={mm:1,cm:10,in:25.4};
 function widthMm(){const v=parseFloat($('#cutWidth').value)||0;return v*(unitMm[$('#cutUnit').value]||1)}
 function setWidthMm(mm){const u=$('#cutUnit').value;$('#cutWidth').value=Math.round(mm/(unitMm[u]||1)*100)/100}
@@ -186,7 +187,7 @@ function render(){
       C.dxfWrite(C.scaleLayers(one,state.srcW,state.srcH,widthMm(),$('#cutReg')&&$('#cutReg').checked),{unit:'mm'}),
       'application/dxf');}));
   const batchBtn=$('#cutDlBatch');
-  if(batchBtn)batchBtn.hidden=state.batch.length<2;
+  if(batchBtn&&!isBulk)batchBtn.hidden=state.batch.length<2;
 }
 
 /* ---------- file loading ---------- */
@@ -198,6 +199,7 @@ function loadImageFile(file){
 }
 async function handleFiles(files){
   if(!files.length)return;
+  if(isBulk)return handleBulkFiles(files);
   state.batch=files;state.widthTouched=state.widthTouched||false;
   const f=files[0];state.name=f.name;
   if(/\.svg$/i.test(f.name)||f.type==='image/svg+xml'){
@@ -250,6 +252,141 @@ async function batchZip(){
   download('batch-'+tool+'.zip',new Blob([C.zipStore(out)],{type:'application/zip'}));
 }
 
+/* ---------- bulk batch (bulk-png-to-svg) ---------- */
+function sampleBatch(){
+  const badge=document.createElement('canvas');badge.width=640;badge.height=640;
+  const b=badge.getContext('2d');b.fillStyle='#ffffff';b.fillRect(0,0,640,640);
+  b.fillStyle='#264653';b.beginPath();b.arc(320,320,250,0,7);b.fill();
+  b.fillStyle='#ffd166';b.beginPath();
+  for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?85:200;
+    b[i?'lineTo':'moveTo'](320+r*Math.cos(a),320+r*Math.sin(a))}
+  b.closePath();b.fill();
+  const leaf=document.createElement('canvas');leaf.width=640;leaf.height=800;
+  const l=leaf.getContext('2d');l.fillStyle='#ffffff';l.fillRect(0,0,640,800);
+  l.fillStyle='#2a9d8f';l.beginPath();l.ellipse(320,360,190,300,.5,0,7);l.fill();
+  l.strokeStyle='#14532d';l.lineWidth=16;l.beginPath();l.moveTo(170,640);l.quadraticCurveTo(320,400,480,110);l.stroke();
+  l.fillStyle='#e63946';l.beginPath();l.arc(430,560,58,0,7);l.fill();
+  return [{name:'sample-balloon.png',canvas:sampleImage()},
+    {name:'sample-star-badge.png',canvas:badge},
+    {name:'sample-leaf.png',canvas:leaf}];
+}
+function bulkSettings(){
+  const smooth=(parseFloat($('#cutSmooth').value)||0)/100;
+  return {colors:parseInt($('#cutColors').value,10)||6,mode:'color',
+    rmbg:$('#cutRmbg')?$('#cutRmbg').checked:true,
+    speckleBase:parseFloat($('#cutSpeck').value)||0,
+    eps:0.35+smooth*1.8,smooth,
+    stacked:!$('#cutStack')||$('#cutStack .on').dataset.s==='stacked'};
+}
+function bulkWarnings(it){
+  const warns=[];const pf=it.pf,weed=it.weed;
+  if(weed.tiny)warns.push(fill(UI.weedTiny,{n:weed.tiny}));
+  if(weed.thin)warns.push(fill(UI.weedThin,{n:weed.thin}));
+  if(pf.paths>5000)warns.push(fill(UI.pathWarn,{n:pf.paths.toLocaleString()}));
+  if(pf.open)warns.push(fill(UI.openWarn,{n:pf.open}));
+  if(pf.duplicates)warns.push(fill(UI.dupWarn,{n:pf.duplicates}));
+  return warns;
+}
+function bulkMeasure(it){
+  const mmPerUnit=it.srcW?widthMm()/it.srcW:1;
+  it.pf=C.preflight(it.layers,mmPerUnit);
+  it.weed=C.weedStats(it.layers,mmPerUnit);
+  it.warnings=bulkWarnings(it);
+}
+async function processBulk(){
+  const items=state.bulkItems;if(!items.length)return;
+  const bases=C.uniqueBaseNames(items.map(it=>it.name.replace(/\.[^.]+$/,'')));
+  items.forEach((it,i)=>{it.base=bases[i]});
+  const st=bulkSettings();
+  for(let i=0;i<items.length;i++){
+    const it=items[i];
+    const meta=$('#cutFmeta');if(meta)meta.textContent=fill(UI.processingFile,{n:i+1,total:items.length});
+    await new Promise(r=>setTimeout(r,0));
+    if(it.status==='skipped')continue;
+    try{
+      if(!it.img){
+        if(it.canvas)it.img=it.canvas;
+        else it.img=await loadImageFile(it.file);
+      }
+      const img=it.img,maxDim=720;
+      const scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+      const w=Math.max(8,Math.round(img.width*scale)),h=Math.max(8,Math.round(img.height*scale));
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,w,h);
+      const r=C.traceImage(x.getImageData(0,0,w,h).data,w,h,
+        {...st,speckle:st.speckleBase*scale*scale*.6+2});
+      it.srcW=w;it.srcH=h;it.layers=r.layers;
+      it.layers.forEach((l,j)=>{l.name='layer-'+(j+1);l.role='cut'});
+      if(!it.layers.length){it.status='failed';it.reason=UI.reasonEmpty;continue}
+      it.status='ready';it.reason='';bulkMeasure(it);
+    }catch(e){it.status='failed';it.reason=UI.reasonDecode}
+  }
+  if(state.bulkSel<0||!items[state.bulkSel]||items[state.bulkSel].status!=='ready')
+    state.bulkSel=items.findIndex(it=>it.status==='ready');
+  renderBulk();
+}
+function selectBulk(i){
+  const it=state.bulkItems[i];if(!it||it.status!=='ready')return;
+  state.bulkSel=i;state.kind='image';state.name=it.name;
+  state.srcW=it.srcW;state.srcH=it.srcH;state.layers=it.layers;state.warnings=null;
+  render();bulkTiles();renderBulkTable();
+}
+function renderBulkTable(){
+  const host=$('#bulkReport');if(!host)return;
+  const items=state.bulkItems;
+  const statusLabel=s=>s==='ready'?UI.statusReady:s==='skipped'?UI.statusSkipped:UI.statusFailed;
+  host.innerHTML='<table class="bulk-table"><thead><tr><th>'+esc(UI.colFile)+'</th><th>'+esc(UI.colStatus)
+    +'</th><th>'+esc(UI.layers)+'</th><th>'+esc(UI.paths)+'</th><th>'+esc(UI.nodes)+'</th><th>'
+    +esc(UI.smallest)+'</th><th>'+esc(UI.colWarnings)+'</th></tr></thead><tbody>'
+    +items.map((it,i)=>{
+      const warn=it.status==='ready'?(it.warnings.length?it.warnings.join(' '):'✓ '+UI.ready):(it.reason||'');
+      return '<tr data-bulk-row="'+i+'" class="'+(i===state.bulkSel?'sel':'')+(it.status!=='ready'?' bad':'')+'">'
+        +'<td>'+esc(it.name)+(it.base&&it.base!==it.name.replace(/\.[^.]+$/,'')?' → '+esc(it.base):'')+'</td>'
+        +'<td>'+esc(statusLabel(it.status))+'</td>'
+        +'<td>'+(it.layers?it.layers.length:'–')+'</td>'
+        +'<td>'+(it.pf?it.pf.paths:'–')+'</td>'
+        +'<td>'+(it.pf?it.pf.nodes.toLocaleString():'–')+'</td>'
+        +'<td>'+(it.pf&&it.pf.smallestMm!=null?(Math.round(it.pf.smallestMm*100)/100)+' mm':'–')+'</td>'
+        +'<td class="bulk-warn">'+esc(warn)+'</td></tr>'}).join('')
+    +'</tbody></table><p class="bulk-hint">'+esc(UI.bulkHint)+'</p>';
+  host.querySelectorAll('[data-bulk-row]').forEach(row=>
+    row.addEventListener('click',()=>selectBulk(+row.dataset.bulkRow)));
+}
+function bulkTiles(){
+  const items=state.bulkItems;
+  const ready=items.filter(it=>it.status==='ready');
+  $('#cutMLayers').textContent=ready.length+' / '+items.length;
+  $('#cutMPaths').textContent=ready.reduce((a,it)=>a+(it.pf?it.pf.paths:0),0).toLocaleString();
+  $('#cutMNodes').textContent=items.filter(it=>it.status!=='ready'||it.warnings.length).length;
+}
+function renderBulk(){
+  const items=state.bulkItems;
+  const ready=items.filter(it=>it.status==='ready');
+  const btn=$('#cutDlBatch');if(btn){btn.hidden=false;btn.disabled=!ready.length}
+  if(state.bulkSel>=0)selectBulk(state.bulkSel);else renderBulkTable();
+  const meta=$('#cutFmeta');
+  if(meta)meta.textContent=fill(UI.filesReady,{n:ready.length});
+}
+function bulkZip(){
+  const ready=state.bulkItems.filter(it=>it.status==='ready');
+  if(!ready.length)return;
+  const files=C.bulkFiles(state.bulkItems,
+    {widthMm:widthMm(),regMarks:$('#cutReg')&&$('#cutReg').checked});
+  download('bulk-png-to-svg.zip',new Blob([C.zipStore(files)],{type:'application/zip'}));
+}
+function handleBulkFiles(files){
+  state.bulkItems=files.map(f=>{
+    if(f.canvas)return {name:f.name,canvas:f.canvas,status:'pending'};
+    if(/\.svg$/i.test(f.name)||f.type==='image/svg+xml')
+      return {name:f.name,file:f,status:'skipped',reason:UI.reasonSvg};
+    if(f.type&&!f.type.startsWith('image/'))
+      return {name:f.name,file:f,status:'skipped',reason:UI.reasonType};
+    return {name:f.name,file:f,status:'pending'};
+  });
+  state.bulkSel=-1;state.batch=files;
+  processBulk();
+}
+
 /* ---------- wiring ---------- */
 function init(){
   const drop=$('#cutDrop');if(!drop)return;
@@ -272,6 +409,7 @@ function init(){
     if(f)handleFiles([f.getAsFile()]);});
   $('#cutSample').addEventListener('click',e=>{
     e.stopPropagation();state.batch=[];state.widthTouched=false;
+    if(isBulk)return handleBulkFiles(sampleBatch());
     if(tool==='svg-to-dxf-converter'){state.kind='svg';state.svgText=SAMPLE_SVG;state.name='sample-plate.svg'}
     else{state.kind='image';state.img=sampleImage();state.name='sample-balloon.png'}
     traceCurrent();});
@@ -281,19 +419,22 @@ function init(){
     state.batch=[];state.kind='svg';state.svgText=t;state.name='pasted.svg';state.widthTouched=false;traceCurrent();});
   const syncOut=()=>{const map=[['#cutColors','#cutColorsOut'],['#cutSmooth','#cutSmoothOut'],['#cutSpeck','#cutSpeckOut'],['#cutThresh','#cutThreshOut']];
     for(const [a,b] of map){const el=$(a),o=$(b);if(el&&o)o.textContent=el.value}};
-  let timer=null;const schedule=()=>{syncOut();clearTimeout(timer);timer=setTimeout(traceCurrent,60)};
+  let timer=null;const schedule=()=>{syncOut();clearTimeout(timer);timer=setTimeout(isBulk?processBulk:traceCurrent,60)};
   ['#cutColors','#cutSmooth','#cutSpeck','#cutThresh'].forEach(s=>{const el=$(s);if(el)el.addEventListener('input',schedule)});
-  ['#cutRmbg','#cutReg','#cutMachine','#cutDpi'].forEach(s=>{const el=$(s);if(el)el.addEventListener('change',traceCurrent)});
+  ['#cutRmbg','#cutReg','#cutMachine','#cutDpi'].forEach(s=>{const el=$(s);if(el)el.addEventListener('change',isBulk?processBulk:traceCurrent)});
   document.querySelectorAll('#cutStack button').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('#cutStack button').forEach(x=>x.classList.toggle('on',x===b));traceCurrent();}));
+    document.querySelectorAll('#cutStack button').forEach(x=>x.classList.toggle('on',x===b));(isBulk?processBulk:traceCurrent)();}));
   document.querySelectorAll('#cutMode button').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('#cutMode button').forEach(x=>x.classList.toggle('on',x===b));
     const mono=b.dataset.m==='mono';
     if($('#cutColorsRow'))$('#cutColorsRow').classList.toggle('off',mono);
     if($('#cutThreshRow'))$('#cutThreshRow').classList.toggle('off',!mono);
     traceCurrent();}));
-  $('#cutWidth').addEventListener('input',()=>{state.widthTouched=true;render()});
-  $('#cutUnit').addEventListener('change',render);
+  const onSize=()=>{state.widthTouched=true;
+    if(isBulk){state.bulkItems.forEach(it=>{if(it.status==='ready')bulkMeasure(it)});renderBulk()}
+    else render()};
+  $('#cutWidth').addEventListener('input',onSize);
+  $('#cutUnit').addEventListener('change',onSize);
   const dlSvg=$('#cutDlSvg');
   if(dlSvg)dlSvg.addEventListener('click',()=>{
     if(!state.layers.length)return;
@@ -320,7 +461,7 @@ function init(){
     }
     download(baseName()+'-layers.zip',new Blob([C.zipStore(files)],{type:'application/zip'}));});
   const batchBtn=$('#cutDlBatch');
-  if(batchBtn)batchBtn.addEventListener('click',batchZip);
+  if(batchBtn)batchBtn.addEventListener('click',isBulk?bulkZip:batchZip);
   syncOut();
   // load sample so the tool is alive on arrival (idle, like other tools)
   const load=()=>$('#cutSample').click();
