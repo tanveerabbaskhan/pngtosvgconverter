@@ -81,6 +81,7 @@ const terms={slug:'terms',type:'WebPage',
 <p>I den utsträckning lagen tillåter ansvarar ${N} och dess förvaltare inte för indirekta, tillfälliga, särskilda följd- eller straffskador eller för förlust av data, vinst eller verksamhet som uppstår genom din användning av eller oförmåga att använda Tjänsten.</p>
 <h2>8. Länkar och tjänster från tredje part</h2>
 <p>Tjänsten kan länka till tredje parts webbplatser. Vi kontrollerar dem inte och ansvarar inte för deras innehåll eller metoder.</p>
+<p>Tredjepartsproduktnamn som nämns på den här webbplatsen (som Cricut, Silhouette, Figma, Adobe Illustrator, Canva och Inkscape) är varumärken som tillhör respektive ägare. De nämns endast för att beskriva kompatibilitet; pngtosvgconverter.com är inte anslutet till eller godkänt av dessa företag.</p>
 <h2>9. Ändringar av Villkoren</h2>
 <p>Vi kan uppdatera Villkoren då och då. Datumet ”Senast uppdaterad” visar den senaste versionen. Om du fortsätter använda Tjänsten efter en ändring godkänner du de uppdaterade Villkoren.</p>
 <h2>10. Tillämplig lag</h2>
@@ -108,7 +109,7 @@ const privacy={slug:'privacy',type:'WebPage',
 <p>Vi använder Google Analytics 4 för att förstå hur webbplatsen används. Google sätter cookies (till exempel _ga) och samlar in information som vilka sidor du besöker, din enhets- och webbläsartyp, din ungefärliga plats och din IP-adress, som Google behandlar. Vi tittar på informationen sammantaget för att se vilka verktyg som används och förbättra dem.</p>
 <p>Webbplatsen kan visa annonser via Google AdSense. Tredjepartsleverantörer, däribland Google, använder cookies, webbfyrar, IP-adresser och andra identifierare för att visa annonser baserat på dina tidigare besök på den här och andra webbplatser. Annonserna kan vara personligt anpassade, och Google och dess partner kan placera och läsa cookies i din webbläsare till följd av annonsvisningen på den här webbplatsen.</p>
 <p>Du kan styra personligt anpassad annonsering i <a href="https://adssettings.google.com/">Googles annonsinställningar</a> och genom valen på <a href="https://www.aboutads.info/choices/">aboutads.info</a>. Du kan också blockera eller radera cookies i webbläsarens inställningar; verktygen fungerar fortfarande, även om ditt temaval kanske inte sparas.</p>
-<p>Om du befinner dig i Europeiska ekonomiska samarbetsområdet eller Storbritannien ber vi, när lagen kräver det, om ditt samtycke till analys- och annonscookies genom ett samtyckesmeddelande innan de sätts, och du kan när som helst återkalla eller ändra samtycket i samma meddelande.</p>
+<p>Om du befinner dig i Europeiska ekonomiska samarbetsområdet, Storbritannien eller Schweiz ber vi, när lagen kräver det, om ditt samtycke till analys- och annonscookies genom ett samtyckesmeddelande innan de sätts, och du kan när som helst återkalla eller ändra samtycket i samma meddelande.</p>
 <h2>4. Tredje part</h2>
 <p>Webbplatsen levereras av en värd- och innehållsleveransleverantör som behandlar tekniska förfrågningsdata för vår räkning. Google är en tredje part för analys (Google Analytics) och annonsering (Google AdSense), som beskrivs ovan. Om kontaktformuläret är konfigurerat med en extern formulärtjänst behandlar den tjänsten meddelandet du skickar för att leverera det till oss. Vi säljer inte dina personuppgifter.</p>
 <h2>5. Hur vi använder informationen</h2>

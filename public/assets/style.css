@@ -873,3 +873,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .cut-textin .row.inline label{flex:1 1 260px}
 .cut-textin .row.inline label small{display:block;font-weight:400;color:var(--muted)}
 .cut-textin input[type=file]{max-width:100%}
+.home-guides h3{font-size:15px;margin-bottom:6px;letter-spacing:-.01em}
+.home-guides h3 a{color:inherit;text-decoration:none}
+.home-guides h3 a:hover{color:var(--accent)}

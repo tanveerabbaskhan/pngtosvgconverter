@@ -86,6 +86,7 @@ const terms={
 <p>To the fullest extent permitted by law, pngtosvgconverter.com and its maintainers are not liable for any indirect, incidental, special, consequential or punitive damages, or for any loss of data, profits or business, arising from your use of or inability to use the Service. Where liability cannot be excluded, it is limited to the greatest extent the law allows.</p>
 <h2>8. Third-party links and services</h2>
 <p>The Service may link to third-party websites. We do not control them and are not responsible for their content or practices.</p>
+<p>Third-party product names mentioned on this site (such as Cricut, Silhouette, Figma, Adobe Illustrator, Canva and Inkscape) are trademarks of their respective owners. They are mentioned only to describe compatibility; pngtosvgconverter.com is not affiliated with or endorsed by those companies.</p>
 <h2>9. Changes to these Terms</h2>
 <p>We may update these Terms from time to time. The “Last updated” date above shows the latest version. Continued use of the Service after a change means you accept the updated Terms.</p>
 <h2>10. Governing terms</h2>
@@ -115,7 +116,7 @@ const privacy={
 <p>We use Google Analytics 4 to understand how the site is used. Google sets cookies (such as _ga) and collects information including the pages you visit, your device and browser type, your approximate location, and your IP address, which Google processes. We look at this information in aggregate to see which tools are used and to improve them.</p>
 <p>The site may show advertising through Google AdSense. Third-party vendors, including Google, use cookies, web beacons, IP addresses and other identifiers to serve ads based on your prior visits to this and other websites. Ads may be personalized, and Google and its partners may place and read cookies in your browser as a result of ad serving on this site.</p>
 <p>You can control personalized advertising in <a href="https://adssettings.google.com/">Google Ads Settings</a> and through the choices at <a href="https://www.aboutads.info/choices/">aboutads.info</a>. You can also block or delete cookies in your browser settings; the tools will still work, although your theme choice may not be remembered.</p>
-<p>If you are in the European Economic Area or the United Kingdom, where the law requires it we ask for your consent to analytics and advertising cookies through a consent message before they are set, and you can withdraw or change that consent at any time through the same message.</p>
+<p>If you are in the European Economic Area, the United Kingdom or Switzerland, where the law requires it we ask for your consent to analytics and advertising cookies through a consent message before they are set, and you can withdraw or change that consent at any time through the same message.</p>
 <h2>4. Third parties</h2>
 <p>The website is delivered by a hosting and content-delivery provider, which processes technical request data on our behalf. Google is a third party for analytics (Google Analytics) and advertising (Google AdSense), as described above. If the contact form is configured to use an external form-handling service, that service processes the message you submit so it can be delivered to us. We do not sell your personal information.</p>
 <h2>5. How we use information</h2>

@@ -81,6 +81,7 @@ const terms={slug:'terms',type:'WebPage',
 <p>Yasaların izin verdiği azami ölçüde, ${N} ve sürdürücüleri; Hizmetin kullanımından veya kullanılamamasından doğan dolaylı, arızi, özel, sonuçsal veya cezai zararlardan ya da veri, kâr veya iş kaybından sorumlu değildir.</p>
 <h2>8. Üçüncü taraf bağlantıları ve hizmetleri</h2>
 <p>Hizmet üçüncü taraf sitelere bağlantılar içerebilir. Bunları kontrol etmeyiz; içeriklerinden veya uygulamalarından sorumlu değiliz.</p>
+<p>Bu sitede adı geçen üçüncü taraf ürün adları (Cricut, Silhouette, Figma, Adobe Illustrator, Canva ve Inkscape gibi) ilgili sahiplerinin ticari markalarıdır. Yalnızca uyumluluğu açıklamak için anılırlar; pngtosvgconverter.com bu şirketlerle bağlantılı değildir ve onlar tarafından onaylanmamıştır.</p>
 <h2>9. Koşullardaki değişiklikler</h2>
 <p>Bu Koşulları zaman zaman güncelleyebiliriz. Yukarıdaki “Son güncelleme” tarihi en yeni sürümü gösterir. Bir değişiklikten sonra Hizmeti kullanmaya devam etmeniz güncellenmiş Koşulları kabul ettiğiniz anlamına gelir.</p>
 <h2>10. Uygulanacak hukuk</h2>
@@ -108,7 +109,7 @@ const privacy={slug:'privacy',type:'WebPage',
 <p>Sitenin nasıl kullanıldığını anlamak için Google Analytics 4 kullanırız. Google çerezler (örneğin _ga) yerleştirir ve ziyaret ettiğiniz sayfalar, cihaz ve tarayıcı türünüz, yaklaşık konumunuz ve Google'ın işlediği IP adresiniz gibi bilgileri toplar. Bu bilgileri, hangi araçların kullanıldığını görmek ve onları iyileştirmek için toplu olarak inceleriz.</p>
 <p>Site, Google AdSense aracılığıyla reklam gösterebilir. Google dahil üçüncü taraf satıcılar, bu siteye ve diğer web sitelerine önceki ziyaretlerinize dayanarak reklam sunmak için çerezler, web işaretçileri, IP adresleri ve diğer tanımlayıcıları kullanır. Reklamlar kişiselleştirilebilir ve bu sitede reklam sunulması sonucunda Google ve iş ortakları tarayıcınıza çerez yerleştirebilir ve bunları okuyabilir.</p>
 <p>Kişiselleştirilmiş reklamcılığı <a href="https://adssettings.google.com/">Google Reklam Ayarları</a> üzerinden ve <a href="https://www.aboutads.info/choices/">aboutads.info</a> adresindeki seçeneklerle kontrol edebilirsiniz. Çerezleri tarayıcı ayarlarınızdan da engelleyebilir veya silebilirsiniz; araçlar çalışmaya devam eder, ancak tema seçiminiz hatırlanmayabilir.</p>
-<p>Avrupa Ekonomik Alanı'nda veya Birleşik Krallık'taysanız, yasanın gerektirdiği durumlarda analiz ve reklam çerezleri yerleştirilmeden önce bir onay mesajı aracılığıyla onayınızı isteriz; bu onayı aynı mesaj üzerinden istediğiniz zaman geri çekebilir veya değiştirebilirsiniz.</p>
+<p>Avrupa Ekonomik Alanı'nda, Birleşik Krallık'ta veya İsviçre'deyseniz, yasanın gerektirdiği durumlarda analiz ve reklam çerezleri yerleştirilmeden önce bir onay mesajı aracılığıyla onayınızı isteriz; bu onayı aynı mesaj üzerinden istediğiniz zaman geri çekebilir veya değiştirebilirsiniz.</p>
 <h2>4. Üçüncü taraflar</h2>
 <p>Site, adımıza teknik istek verilerini işleyen bir barındırma ve içerik dağıtım sağlayıcısı tarafından sunulur. Google, yukarıda açıklandığı gibi analiz (Google Analytics) ve reklamcılık (Google AdSense) için bir üçüncü taraftır. İletişim formu harici bir form hizmetiyle yapılandırılmışsa, bu hizmet gönderdiğiniz mesajı bize ulaştırmak için işler. Kişisel bilgilerinizi satmayız.</p>
 <h2>5. Bilgileri nasıl kullanırız</h2>

@@ -107,6 +107,9 @@ function homePage(loc){
   const r=loc==='en'?'':'../';
   const hero=heroMark({kw:T.h1.kw,tail:T.h1.tail,lead:T.lead,sub:false});
   const body='<!--@@HOME@@-->';PEND.home=mainContent.parts(T,'');
+  const gd=guideData(loc)||{};const lp=loc==='en'?'':'/'+loc;
+  PEND.home.guides=Object.entries(GUIDE_PATHS).filter(([k])=>gd[k]).map(([k,gp])=>({href:lp+'/'+gp+'/',title:gd[k].crumb,desc:gd[k].desc}));
+  PEND.home.guidesHref=lp+'/guides/';
   const dir=dirModule.html(null,r,T,loc==='en',loc);
   const o={locale:loc,T,path:'/',r,base:r,kind:'home',title:T.meta.title,desc:T.meta.desc,ogAlt:T.meta.alt,alt:true,hue:main.hue,homeHref:'./',uploadBtn:T.nav.upload,
     app:{name:T.h1.kw,desc:T.meta.desc},faq:mainContent.faqPlain(T),faqName:T.faq.title,itemList:dirModule.itemList(),directory:true,
@@ -288,7 +291,7 @@ write('sitemap-tools.xml',urlset(all.flatMap(p=>toolTranslations.locales(p.slug)
 const idx=`<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${DOMAIN}/sitemap-pages.xml</loc></sitemap>\n  <sitemap><loc>${DOMAIN}/sitemap-tools.xml</loc></sitemap>\n</sitemapindex>\n`;
 write('sitemap-index.xml',idx);
 write('sitemap.xml',idx);   // legacy URL kept valid
-write('robots.txt',`User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${DOMAIN}/sitemap-index.xml\n`);
+write('robots.txt',`User-agent: *\nAllow: /\nDisallow: /404.html\n\nUser-agent: Mediapartners-Google\nAllow: /\n\nSitemap: ${DOMAIN}/sitemap-index.xml\n`);
 write('llms.txt',`# ${S.NAME}
 
 > Free online PNG to SVG converter and SVG tools that run entirely in your browser. Files are never uploaded.

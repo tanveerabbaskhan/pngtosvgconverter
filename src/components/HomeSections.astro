@@ -48,6 +48,12 @@ const T = o.T;
   <ul class="sx-fgrid" aria-labelledby="h-feat">{T.chart.feats.map(([h, desc], i) => <li><div class="ic" set:html={d.featIcons[i]}></div><h4>{h}</h4><p>{desc}</p></li>)}</ul>
 </div></section>
 
+<section class="block sx" id="guides" aria-labelledby="h-guides"><div class="wrap">
+  <header class="sx-h"><p class="eyebrow">{T.nav.guides}</p><h2 class="title" id="h-guides"><a href={d.guidesHref}>{T.nav.guides}</a></h2>
+  <p class="sx-def">{T.guidesHub.lead}</p></header>
+  <ul class="sx-fgrid home-guides">{d.guides.map((g) => <li><h3><a href={g.href}>{g.title}</a></h3><p>{g.desc}</p></li>)}</ul>
+</div></section>
+
 <section class="block sx" id="faq" aria-labelledby="h-faq"><div class="wrap">
   <header class="sx-h"><p class="eyebrow">{T.faq.eyebrow}</p><h2 class="title" id="h-faq">{T.faq.title}</h2>
   <p class="sx-def">{d.faqDef}</p></header>

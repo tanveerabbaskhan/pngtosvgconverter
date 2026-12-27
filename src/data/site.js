@@ -11,9 +11,18 @@ module.exports={
   SOCIAL:[],                       // add social profile URLs here to populate Organization.sameAs
   VERIFY:{google:'ZsbbYdnAKNqMrWxXeVfk9NgsMpZiTG5I-ZhOEeJoCyw',bing:'',yandex:''},   // live site's Search Console token (verified on pngtosvgconverter.com, 24 Nov 2026)
   ADSENSE:'',      // AdSense DISABLED 2026-11-25 — no ad units on the site; publisher id was ca-pub-7770994681303453 (restore it to re-enable ads)
+  // AD PLACEMENT PLAN (do not enable without owner go-ahead + AdSense account/CMP confirmation):
+  // - Manual units only; Auto ads OFF (configure in AdSense before the review script goes on,
+  //   otherwise ads can land next to upload/download/slider controls = accidental-click risk).
+  // - Keep clear spacing from interactive controls: upload/drop zone, Choose image, sliders,
+  //   compare handle, Copy code, Download buttons, sticky header Upload button.
+  // - Never on excluded screens: /privacy/, /terms/, /about-us/, /contact-us/, /sitemap/,
+  //   /guides/ hub index screens, 404, or any thank-you/navigation-only screen.
+  // - EEA/UK/CH personalized ads only via Google-certified CMP (AdSense Privacy & messaging);
+  //   Consent Mode defaults in SeoHead.astro already deny ad/analytics storage there.
   GA4:'G-796EBDP5V3',                       // Google Analytics 4 measurement id (live site's, verified 24 Nov 2026)
   CONTACT_ENDPOINT:process.env.CONTACT_ENDPOINT||'',   // optional form-handler URL (e.g. Formspree); empty = mailto fallback
-  UPDATED:'2026-12-26',   // legal-pages (Privacy/Terms) last-revised date — pinned, update manually when legal text changes
+  UPDATED:'2026-12-27',   // legal-pages (Privacy/Terms) last-revised date — pinned, update manually when legal text changes
   DEFAULT_LOCALE:'en',
   // code, native name, og:locale, dir
   LOCALES:[

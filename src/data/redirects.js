@@ -64,6 +64,6 @@ function build() {
 
 // Wildcard rules for the host _redirects file only (not Astro pages): old WordPress
 // install under /news/ (wp-admin, feeds, plugins) seen in GSC 404s 2026-12-21.
-const WILDCARDS = [['/news/*', '/', 301]];
+const WILDCARDS = [['/news/*', '/', 301], ['https://www.pngtosvgconverter.com/*', 'https://pngtosvgconverter.com/:splat', 301]];
 
 module.exports = { build, RULES, WILDCARDS, OLD_LOCALES, NEW_LOCALES: [...NEW_LOCALES] };

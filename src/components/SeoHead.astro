@@ -36,7 +36,8 @@ const ld = JSON.stringify(graph(o)).replace(/</g, '\\u003c');
 {S.ADSENSE && <meta name="google-adsense-account" content={S.ADSENSE} />}
 {S.ADSENSE && <script async src={'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + S.ADSENSE} crossorigin="anonymous"></script>}
 {S.GA4 && <script is:inline set:html={'window.addEventListener("load",function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=' + S.GA4 + '";document.head.appendChild(s);});'}></script>}
-{S.GA4 && <script is:inline set:html={'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","' + S.GA4 + '");'}></script>}
+{/* Consent Mode v2 defaults MUST run before gtag config: EEA+UK+CH denied until the Google-certified CMP (AdSense Privacy & messaging) records consent; granted elsewhere. No custom banner. */}
+{S.GA4 && <script is:inline set:html={'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"});gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});gtag("set","ads_data_redaction",true);gtag("set","url_passthrough",true);gtag("js",new Date());gtag("config","' + S.GA4 + '");'}></script>}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={S.NAME} />
 <meta property="og:title" content={o.title} />
