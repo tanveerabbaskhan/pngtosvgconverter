@@ -33,6 +33,9 @@ const about={slug:'about-us',type:'AboutPage',about:true,
 </ul>
 <h2>Kvalitet och uppdateringar</h2>
 <p>Vi testar konverteraren mot ett bibliotek av inbyggda exempel (logotyper, ikoner, illustrationer, skannade sidor, signaturer, pixelkonst) och förbättrar hela tiden spårningsmotorn och vägledningen på varje sida. Om något ser fel ut med din fil, berätta för oss.</p>
+<h2>Hur verktygen byggs och testas</h2>
+<p>Varje verktyg är handskriven JavaScript som körs i din webbläsare, så dina filer behandlas på din egen enhet och laddas aldrig upp. Innan en ändring släpps testar vi den mot ett inbyggt exempelsbibliotek med logotyper, ikoner, illustrationer, signaturer, skanningar och pixelkonst.</p>
+<p>Våra kontroller omfattar antal noder och filstorlek, om banorna är slutna för skärmaskiner och hur resultatet visas i aktuella webbläsare. När konverteringsmotorn ändras uppdaterar vi guiderna och inställningsråden på verktygssidorna. Om du hittar en bugg eller en fil som konverteras dåligt, berätta för oss via <a href="../contact-us/">kontaktsidan</a>.</p>
 <h2>Kontakta oss</h2>
 <p>Frågor, felrapporter eller idéer till nya verktyg? Använd <a href="../contact-us/">kontaktsidan</a> eller mejla ${mail}.</p>`};
 
@@ -101,9 +104,13 @@ const privacy={slug:'privacy',type:'WebPage',
 <li><strong>Tekniska loggar.</strong> Som de flesta webbplatser kan vår värdleverantör spara vanliga serverloggar (till exempel IP-adress, webbläsartyp, begärd sida och tid) för säkerhet och tillförlitlighet.</li>
 </ul>
 <h2>3. Cookies och analys</h2>
-<p>Vi sätter inga reklam- eller spårningscookies. När detta skrivs kör vi ingen analys eller reklamskript från tredje part. Om vi i framtiden lägger till integritetsvänlig analys eller cookies uppdaterar vi den här sidan och ber vid behov om ditt samtycke.</p>
+<p>Ditt temaval (ljust eller mörkt) sparas i webbläsarens lokala lagring och stannar på din enhet; det skickas inte till oss.</p>
+<p>Vi använder Google Analytics 4 för att förstå hur webbplatsen används. Google sätter cookies (till exempel _ga) och samlar in information som vilka sidor du besöker, din enhets- och webbläsartyp, din ungefärliga plats och din IP-adress, som Google behandlar. Vi tittar på informationen sammantaget för att se vilka verktyg som används och förbättra dem.</p>
+<p>Webbplatsen kan visa annonser via Google AdSense. Tredjepartsleverantörer, däribland Google, använder cookies, webbfyrar, IP-adresser och andra identifierare för att visa annonser baserat på dina tidigare besök på den här och andra webbplatser. Annonserna kan vara personligt anpassade, och Google och dess partner kan placera och läsa cookies i din webbläsare till följd av annonsvisningen på den här webbplatsen.</p>
+<p>Du kan styra personligt anpassad annonsering i <a href="https://adssettings.google.com/">Googles annonsinställningar</a> och genom valen på <a href="https://www.aboutads.info/choices/">aboutads.info</a>. Du kan också blockera eller radera cookies i webbläsarens inställningar; verktygen fungerar fortfarande, även om ditt temaval kanske inte sparas.</p>
+<p>Om du befinner dig i Europeiska ekonomiska samarbetsområdet eller Storbritannien ber vi, när lagen kräver det, om ditt samtycke till analys- och annonscookies genom ett samtyckesmeddelande innan de sätts, och du kan när som helst återkalla eller ändra samtycket i samma meddelande.</p>
 <h2>4. Tredje part</h2>
-<p>Webbplatsen levereras av en värd- och innehållsleveransleverantör som behandlar tekniska förfrågningsdata för vår räkning. Om kontaktformuläret är konfigurerat med en extern formulärtjänst behandlar den tjänsten meddelandet du skickar för att leverera det till oss. Vi säljer inte dina personuppgifter.</p>
+<p>Webbplatsen levereras av en värd- och innehållsleveransleverantör som behandlar tekniska förfrågningsdata för vår räkning. Google är en tredje part för analys (Google Analytics) och annonsering (Google AdSense), som beskrivs ovan. Om kontaktformuläret är konfigurerat med en extern formulärtjänst behandlar den tjänsten meddelandet du skickar för att leverera det till oss. Vi säljer inte dina personuppgifter.</p>
 <h2>5. Hur vi använder informationen</h2>
 <p>Vi använder den begränsade information som beskrivs ovan för att driva och skydda webbplatsen, svara på meddelanden och förbättra verktygen. Vi sparar meddelanden bara så länge som behövs för att hantera din förfrågan och för rimlig dokumentation.</p>
 <h2>6. Dina rättigheter</h2>

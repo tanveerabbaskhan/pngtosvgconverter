@@ -3,7 +3,8 @@ module.exports={
  h1:{kw:'Convertidor de PNG a SVG',tail:'convierte cualquier PNG en un SVG escalable'},
  lead:'Convierte PNG a SVG en línea en segundos. Este convertidor gratuito traza tu imagen en trazados vectoriales limpios dentro del navegador, sin subir archivos, sin registro y sin marcas de agua.',
  skip:'Saltar al contenido principal',
- nav:{converter:'Convertidor',all:'Todos los convertidores',faq:'Preguntas frecuentes',about:'Quiénes somos',contact:'Contacto',menu:'Menú',theme:'Cambiar tema',upload:'Subir imagen',main:'Navegación principal',toc:'En esta página'},
+ nav:{converter:'Convertidor',guides:'Guías',all:'Todos los convertidores',faq:'Preguntas frecuentes',about:'Quiénes somos',contact:'Contacto',menu:'Menú',theme:'Cambiar tema',upload:'Subir imagen',main:'Navegación principal',toc:'En esta página'},
+ guidesHub:{lead:'Guías prácticas sobre trazado, ajustes, tamaño de archivo y archivos de corte, escritas desde cómo funcionan realmente las herramientas.'},
  toc:{how:'Cómo funciona',proc:'Proceso de conversión',chart:'Tabla y funciones',faq:'Preguntas frecuentes',all:'Todos los convertidores'},
  ui:{
   toolH2:'Herramienta para convertir PNG a SVG',step1:'Añade tu imagen',dropAria:'Subir una imagen',drop:'Suelta tu PNG aquí o haz clic para buscarlo',paste:'También puedes pegar con Ctrl+V. No se sube nada.',

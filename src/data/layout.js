@@ -35,6 +35,7 @@ function navItems(o){
   return [
     {key:'converter',label:T.nav.converter,...a('converter')},
     {key:'all',label:T.nav.all,...a('all')},
+    {key:'guides',label:T.nav.guides||'Guides',href:sroot(o,base)+'guides/',abs:urlOf('/guides/',STATIC.has(o.locale)?o.locale:'en')},
     {key:'faq',label:T.nav.faq,...a('faq')},
     {key:'about',label:T.nav.about,href:sroot(o,base)+'about-us/',abs:urlOf('/about-us/',STATIC.has(o.locale)?o.locale:'en')},
     {key:'contact',label:T.nav.contact,href:sroot(o,base)+'contact-us/',abs:urlOf('/contact-us/',STATIC.has(o.locale)?o.locale:'en')}
@@ -54,7 +55,7 @@ function graph(o){
   g.push({'@type':'WebSite','@id':siteId,url:DOMAIN+'/',name:NAME,description:S.DESCRIPTION,publisher:{'@id':orgId},inLanguage:LOCALES.map(l=>l.code)});
   navItems(o).forEach(n=>g.push({'@type':'SiteNavigationElement','@id':DOMAIN+'/#nav-'+n.key+(o.kind==='static'||o.kind==='404'?'':'-'+(o.locale)),name:n.label,url:n.abs}));
   g.push({'@type':'ImageObject','@id':imgId,url:DOMAIN+S.OG.path,contentUrl:DOMAIN+S.OG.path,width:S.OG.w,height:S.OG.h,caption:o.ogAlt||S.OG.alt,inLanguage:lang});
-  const wp={'@type':o.pageType||'WebPage','@id':pageId,url,name:o.title,description:o.desc,inLanguage:lang,isPartOf:{'@id':siteId},primaryImageOfPage:{'@id':imgId},image:{'@id':imgId},datePublished:PUBLISHED,dateModified:MODIFIED,potentialAction:[{'@type':'ReadAction',target:[url]}]};
+  const wp={'@type':o.pageType||'WebPage','@id':pageId,url,name:o.title,description:o.desc,inLanguage:lang,isPartOf:{'@id':siteId},primaryImageOfPage:{'@id':imgId},image:{'@id':imgId},datePublished:o.datePublished||PUBLISHED,dateModified:o.dateModified||MODIFIED,potentialAction:[{'@type':'ReadAction',target:[url]}]};
   if(o.about)wp.about={'@id':orgId};
   if(o.pageType==='Article'){wp.headline=o.title;wp.author={'@id':orgId};wp.publisher={'@id':orgId};wp.mainEntityOfPage={'@id':pageId}}
   if(o.pageType==='ContactPage')wp.mainEntity={'@id':orgId};

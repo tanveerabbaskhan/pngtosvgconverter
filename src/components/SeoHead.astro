@@ -7,7 +7,7 @@ const L = LB[o.locale];
 const robots = o.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
 const available = avail(o);
 const alternates = o.alt ? S.LOCALES.filter((l) => available.includes(l.code)).map((l) => ({ lang: l.code, href: urlOf(o.path, l.code) })) : [];
-const ogAlts = o.alt ? S.LOCALES.filter((l) => l.code !== o.locale).map((l) => l.og) : [];
+const ogAlts = o.alt ? S.LOCALES.filter((l) => l.code !== o.locale && available.includes(l.code)).map((l) => l.og) : [];
 const img = S.DOMAIN + S.OG.path;
 const v = S.VERIFY;
 const hue = hueCss(o.hue || 258).replace(/^<style>/, '').replace(/<\/style>$/, '');

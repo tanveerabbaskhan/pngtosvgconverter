@@ -3,7 +3,8 @@ module.exports={
  h1:{kw:'Konwerter PNG na SVG',tail:'zamień dowolny PNG na skalowalny SVG'},
  lead:'Konwertuj PNG na SVG online w kilka sekund. Ten darmowy konwerter zamienia obraz na czyste ścieżki wektorowe w przeglądarce — bez przesyłania plików, rejestracji i znaków wodnych.',
  skip:'Przejdź do głównej treści',
- nav:{converter:'Konwerter',all:'Wszystkie konwertery',faq:'FAQ',about:'O nas',contact:'Kontakt',menu:'Menu',theme:'Zmień motyw',upload:'Prześlij obraz',main:'Nawigacja główna',toc:'Na tej stronie'},
+ nav:{converter:'Konwerter',guides:'Poradniki',all:'Wszystkie konwertery',faq:'FAQ',about:'O nas',contact:'Kontakt',menu:'Menu',theme:'Zmień motyw',upload:'Prześlij obraz',main:'Nawigacja główna',toc:'Na tej stronie'},
+ guidesHub:{lead:'Praktyczne poradniki o trasowaniu, ustawieniach, rozmiarze plików i plikach do cięcia — napisane na podstawie rzeczywistego działania narzędzi.'},
  toc:{how:'Jak to działa',proc:'Proces konwersji',chart:'Tabela i funkcje',faq:'FAQ',all:'Wszystkie konwertery'},
  ui:{
   toolH2:'Narzędzie do konwersji PNG na SVG',step1:'Dodaj obraz',dropAria:'Prześlij obraz',drop:'Upuść tutaj plik PNG lub kliknij, aby wybrać',paste:'Możesz też wkleić przez Ctrl+V. Nic nie jest przesyłane.',

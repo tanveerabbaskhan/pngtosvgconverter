@@ -3,7 +3,8 @@ module.exports={
  h1:{kw:'Penukar PNG ke SVG',tail:'tukarkan sebarang PNG kepada SVG yang boleh diskalakan'},
  lead:'Tukar PNG kepada SVG dalam talian dalam beberapa saat. Penukar percuma ini menjejak imej anda menjadi laluan vektor yang bersih terus dalam pelayar, tanpa muat naik fail, tanpa pendaftaran dan tanpa tera air.',
  skip:'Langkau ke kandungan utama',
- nav:{converter:'Penukar',all:'Semua penukar',faq:'Soalan Lazim',about:'Tentang kami',contact:'Hubungi kami',menu:'Menu',theme:'Tukar tema',upload:'Muat naik imej',main:'Navigasi utama',toc:'Pada halaman ini'},
+ nav:{converter:'Penukar',guides:'Panduan',all:'Semua penukar',faq:'Soalan Lazim',about:'Tentang kami',contact:'Hubungi kami',menu:'Menu',theme:'Tukar tema',upload:'Muat naik imej',main:'Navigasi utama',toc:'Pada halaman ini'},
+ guidesHub:{lead:'Panduan praktikal tentang penjejakan, tetapan, saiz fail dan fail potongan — ditulis berdasarkan cara alat ini benar-benar berfungsi.'},
  toc:{how:'Cara ia berfungsi',proc:'Proses penukaran',chart:'Jadual dan ciri',faq:'Soalan Lazim',all:'Semua penukar'},
  ui:{
   toolH2:'Alat penukar PNG ke SVG',step1:'Tambah imej anda',dropAria:'Muat naik imej',drop:'Lepaskan PNG anda di sini, atau klik untuk layari',paste:'Anda juga boleh tampal dengan Ctrl+V. Tiada apa-apa dimuat naik.',

@@ -33,6 +33,9 @@ const about={slug:'about-us',type:'AboutPage',about:true,
 </ul>
 <h2>Kualitas dan pembaruan</h2>
 <p>Kami menguji konverter dengan pustaka contoh bawaan (logo, ikon, ilustrasi, halaman pindai, tanda tangan, pixel art) dan terus memperbaiki mesin penelusuran serta panduan di setiap halaman. Jika ada yang tampak salah pada file Anda, beri tahu kami.</p>
+<h2>Cara alat dibuat dan diuji</h2>
+<p>Setiap alat adalah JavaScript yang ditulis tangan dan berjalan di browser Anda, sehingga file Anda diproses di perangkat Anda sendiri dan tidak pernah diunggah. Sebelum perubahan dirilis, kami mengujinya dengan pustaka contoh bawaan yang mencakup logo, ikon, ilustrasi, tanda tangan, hasil pindai, dan pixel art.</p>
+<p>Pemeriksaan kami mencakup jumlah simpul dan ukuran file, apakah jalur tertutup untuk mesin pemotong, dan bagaimana hasil ditampilkan di browser terkini. Ketika mesin konversi berubah, kami memperbarui panduan dan petunjuk pengaturan di halaman alat agar sesuai. Jika Anda menemukan bug atau file yang hasil konversinya buruk, beri tahu kami melalui <a href="../contact-us/">halaman kontak</a>.</p>
 <h2>Hubungi kami</h2>
 <p>Pertanyaan, laporan bug, atau ide alat baru? Gunakan <a href="../contact-us/">halaman kontak</a> atau kirim email ke ${mail}.</p>`};
 
@@ -101,9 +104,13 @@ const privacy={slug:'privacy',type:'WebPage',
 <li><strong>Log teknis.</strong> Seperti kebanyakan situs web, penyedia hosting kami dapat menyimpan log server standar (misalnya alamat IP, jenis browser, halaman yang diminta, dan waktu) demi keamanan dan keandalan.</li>
 </ul>
 <h2>3. Cookie dan analitik</h2>
-<p>Kami tidak memasang cookie iklan atau pelacakan. Saat ini kami tidak menjalankan analitik atau skrip iklan pihak ketiga. Jika kelak kami menambahkan analitik yang ramah privasi atau cookie apa pun, kami akan memperbarui halaman ini dan, bila diwajibkan, meminta persetujuan Anda.</p>
+<p>Pilihan tema Anda (terang atau gelap) disimpan di penyimpanan lokal browser Anda dan tetap berada di perangkat Anda; pilihan itu tidak dikirim kepada kami.</p>
+<p>Kami menggunakan Google Analytics 4 untuk memahami cara situs digunakan. Google memasang cookie (misalnya _ga) dan mengumpulkan informasi seperti halaman yang Anda kunjungi, jenis perangkat dan browser Anda, perkiraan lokasi Anda, serta alamat IP Anda, yang diproses oleh Google. Kami meninjau informasi ini secara agregat untuk melihat alat mana yang digunakan dan memperbaikinya.</p>
+<p>Situs ini dapat menampilkan iklan melalui Google AdSense. Vendor pihak ketiga, termasuk Google, menggunakan cookie, web beacon, alamat IP, dan pengenal lain untuk menayangkan iklan berdasarkan kunjungan Anda sebelumnya ke situs ini dan situs web lain. Iklan dapat dipersonalisasi, dan Google serta mitranya dapat memasang dan membaca cookie di browser Anda sebagai akibat penayangan iklan di situs ini.</p>
+<p>Anda dapat mengontrol iklan yang dipersonalisasi di <a href="https://adssettings.google.com/">Setelan Iklan Google</a> dan melalui pilihan di <a href="https://www.aboutads.info/choices/">aboutads.info</a>. Anda juga dapat memblokir atau menghapus cookie di pengaturan browser Anda; alat-alat ini akan tetap berfungsi, meskipun pilihan tema Anda mungkin tidak diingat.</p>
+<p>Jika Anda berada di Wilayah Ekonomi Eropa atau Britania Raya, apabila diwajibkan oleh hukum, kami meminta persetujuan Anda untuk cookie analitik dan periklanan melalui pesan persetujuan sebelum cookie dipasang, dan Anda dapat menarik atau mengubah persetujuan itu kapan saja melalui pesan yang sama.</p>
 <h2>4. Pihak ketiga</h2>
-<p>Situs disajikan oleh penyedia hosting dan jaringan pengiriman konten yang memproses data teknis permintaan atas nama kami. Jika formulir kontak dikonfigurasi dengan layanan formulir eksternal, layanan itu memproses pesan yang Anda kirim agar dapat diteruskan kepada kami. Kami tidak menjual informasi pribadi Anda.</p>
+<p>Situs disajikan oleh penyedia hosting dan jaringan pengiriman konten yang memproses data teknis permintaan atas nama kami. Google adalah pihak ketiga untuk analitik (Google Analytics) dan periklanan (Google AdSense), seperti dijelaskan di atas. Jika formulir kontak dikonfigurasi dengan layanan formulir eksternal, layanan itu memproses pesan yang Anda kirim agar dapat diteruskan kepada kami. Kami tidak menjual informasi pribadi Anda.</p>
 <h2>5. Cara kami menggunakan informasi</h2>
 <p>Kami menggunakan informasi terbatas yang dijelaskan di atas untuk mengoperasikan dan mengamankan situs, membalas pesan, dan meningkatkan alat. Kami menyimpan pesan hanya selama diperlukan untuk menangani permintaan Anda dan pencatatan yang wajar.</p>
 <h2>6. Hak Anda</h2>

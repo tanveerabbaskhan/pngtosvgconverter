@@ -13,7 +13,7 @@ const NM = data('i18n/tool-names.js');
 const locales = S.LOCALES.map((l) => l.code);
 const rtl = new Set(S.LOCALES.filter((l) => l.dir === 'rtl').map((l) => l.code));
 const slugs = NM.slugs; // '' = home + 42 tools
-const statics = ['about-us', 'contact-us', 'terms', 'privacy', 'sitemap'];
+const statics = ['about-us', 'contact-us', 'terms', 'privacy', 'sitemap', 'guides'];
 
 const fileOf = (loc, slug) => path.join(DIST, loc === 'en' ? '' : loc, slug, 'index.html');
 const read = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null);

@@ -33,6 +33,9 @@ const about={slug:'about-us',type:'AboutPage',about:true,
 </ul>
 <h2>Qualidade e atualizações</h2>
 <p>Testamos o conversor com uma biblioteca de amostras integradas (logotipos, ícones, ilustrações, páginas digitalizadas, assinaturas, pixel art) e melhoramos continuamente o motor de traçado e as orientações de cada página. Se algo parecer errado com o seu arquivo, avise-nos.</p>
+<h2>Como as ferramentas são criadas e testadas</h2>
+<p>Cada ferramenta é JavaScript escrito à mão que roda no seu navegador, portanto os seus arquivos são processados no seu próprio dispositivo e nunca são enviados. Antes de publicar uma alteração, nós a testamos em uma biblioteca de amostras integradas que inclui logotipos, ícones, ilustrações, assinaturas, digitalizações e pixel art.</p>
+<p>Nossas verificações incluem a contagem de nós e o tamanho do arquivo, se os caminhos estão fechados para máquinas de corte e como o resultado é exibido nos navegadores atuais. Quando o motor de conversão muda, atualizamos os guias e as orientações de configurações nas páginas das ferramentas. Se você encontrar um erro ou um arquivo que converte mal, avise-nos pela <a href="../contact-us/">página de contato</a>.</p>
 <h2>Fale conosco</h2>
 <p>Dúvidas, relatos de erros ou ideias para uma nova ferramenta? Use a <a href="../contact-us/">página de contato</a> ou escreva para ${mail}.</p>`};
 
@@ -101,9 +104,13 @@ const privacy={slug:'privacy',type:'WebPage',
 <li><strong>Registros técnicos.</strong> Como a maioria dos sites, nosso provedor de hospedagem pode manter registros padrão do servidor (por exemplo, endereço IP, tipo de navegador, página solicitada e horário) por segurança e confiabilidade.</li>
 </ul>
 <h2>3. Cookies e análises</h2>
-<p>Não definimos cookies de publicidade nem de rastreamento. No momento, não usamos análises de terceiros nem scripts de publicidade. Se adicionarmos análises que respeitem a privacidade ou cookies no futuro, atualizaremos esta página e, quando exigido, pediremos seu consentimento.</p>
+<p>A sua escolha de tema (claro ou escuro) é guardada no armazenamento local do seu navegador e permanece no seu dispositivo; não nos é enviada.</p>
+<p>Usamos o Google Analytics 4 para entender como o site é utilizado. O Google define cookies (por exemplo, _ga) e coleta informações como as páginas que você visita, o tipo do seu dispositivo e navegador, a sua localização aproximada e o seu endereço IP, que o Google processa. Analisamos essas informações de forma agregada para ver quais ferramentas são usadas e melhorá-las.</p>
+<p>O site pode exibir publicidade por meio do Google AdSense. Fornecedores terceiros, incluindo o Google, usam cookies, web beacons, endereços IP e outros identificadores para exibir anúncios com base nas suas visitas anteriores a este e a outros sites. Os anúncios podem ser personalizados, e o Google e os seus parceiros podem definir e ler cookies no seu navegador em resultado da exibição de anúncios neste site.</p>
+<p>Você pode controlar a publicidade personalizada nas <a href="https://adssettings.google.com/">Configurações de anúncios do Google</a> e por meio das opções em <a href="https://www.aboutads.info/choices/">aboutads.info</a>. Você também pode bloquear ou excluir cookies nas configurações do seu navegador; as ferramentas continuarão funcionando, embora a sua escolha de tema possa não ser lembrada.</p>
+<p>Se você estiver no Espaço Econômico Europeu ou no Reino Unido, quando a lei exigir, pedimos o seu consentimento para cookies de análise e publicidade por meio de uma mensagem de consentimento antes de eles serem definidos, e você pode retirar ou alterar esse consentimento a qualquer momento na mesma mensagem.</p>
 <h2>4. Terceiros</h2>
-<p>O site é entregue por um provedor de hospedagem e de distribuição de conteúdo que trata dados técnicos de solicitações em nosso nome. Se o formulário de contato usar um serviço externo de formulários, esse serviço trata a mensagem enviada para entregá-la a nós. Não vendemos seus dados pessoais.</p>
+<p>O site é entregue por um provedor de hospedagem e de distribuição de conteúdo que trata dados técnicos de solicitações em nosso nome. O Google é um terceiro para análises (Google Analytics) e publicidade (Google AdSense), conforme descrito acima. Se o formulário de contato usar um serviço externo de formulários, esse serviço trata a mensagem enviada para entregá-la a nós. Não vendemos seus dados pessoais.</p>
 <h2>5. Como usamos as informações</h2>
 <p>Usamos as informações limitadas descritas acima para operar e proteger o site, responder mensagens e melhorar as ferramentas. Guardamos as mensagens apenas pelo tempo necessário para atender sua solicitação e manter registros razoáveis.</p>
 <h2>6. Seus direitos</h2>

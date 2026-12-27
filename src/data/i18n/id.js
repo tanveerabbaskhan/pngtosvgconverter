@@ -3,7 +3,8 @@ module.exports={
  h1:{kw:'Konverter PNG ke SVG',tail:'ubah PNG apa pun menjadi SVG yang bisa diskalakan'},
  lead:'Konversi PNG ke SVG online dalam hitungan detik. Konverter gratis ini menelusuri gambar Anda menjadi jalur vektor yang bersih langsung di browser, tanpa unggah file, tanpa daftar, dan tanpa watermark.',
  skip:'Lompat ke konten utama',
- nav:{converter:'Konverter',all:'Semua konverter',faq:'FAQ',about:'Tentang kami',contact:'Kontak',menu:'Menu',theme:'Ganti tema',upload:'Unggah gambar',main:'Navigasi utama',toc:'Di halaman ini'},
+ nav:{converter:'Konverter',guides:'Panduan',all:'Semua konverter',faq:'FAQ',about:'Tentang kami',contact:'Kontak',menu:'Menu',theme:'Ganti tema',upload:'Unggah gambar',main:'Navigasi utama',toc:'Di halaman ini'},
+ guidesHub:{lead:'Panduan praktis tentang penelusuran, pengaturan, ukuran file, dan file potong — ditulis berdasarkan cara kerja alat yang sebenarnya.'},
  toc:{how:'Cara kerja',proc:'Proses konversi',chart:'Tabel dan fitur',faq:'FAQ',all:'Semua konverter'},
  ui:{
   toolH2:'Alat konversi PNG ke SVG',step1:'Tambahkan gambar Anda',dropAria:'Unggah gambar',drop:'Letakkan PNG di sini, atau klik untuk menelusuri',paste:'Anda juga bisa menempel dengan Ctrl+V. Tidak ada yang diunggah.',

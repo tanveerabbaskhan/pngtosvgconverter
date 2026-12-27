@@ -33,6 +33,9 @@ const about={slug:'about-us',type:'AboutPage',about:true,
 </ul>
 <h2>Jakość i aktualizacje</h2>
 <p>Testujemy konwerter na bibliotece wbudowanych próbek (logo, ikony, ilustracje, zeskanowane strony, podpisy, pixel art) i stale ulepszamy silnik śledzenia oraz wskazówki na każdej stronie. Jeśli coś wygląda źle z Twoim plikiem, daj nam znać.</p>
+<h2>Jak narzędzia są tworzone i testowane</h2>
+<p>Każde narzędzie to ręcznie napisany JavaScript działający w Twojej przeglądarce, więc Twoje pliki są przetwarzane na Twoim urządzeniu i nigdy nie są wysyłane. Przed udostępnieniem zmiany testujemy ją na wbudowanej bibliotece próbek obejmującej logo, ikony, ilustracje, podpisy, skany i pixel art.</p>
+<p>Nasze kontrole obejmują liczbę węzłów i rozmiar pliku, to, czy ścieżki są zamknięte dla maszyn tnących, oraz sposób wyświetlania wyniku w bieżących przeglądarkach. Gdy silnik konwersji się zmienia, aktualizujemy poradniki i wskazówki dotyczące ustawień na stronach narzędzi. Jeśli znajdziesz błąd albo plik, który źle się konwertuje, daj nam znać przez <a href="../contact-us/">stronę kontaktową</a>.</p>
 <h2>Kontakt</h2>
 <p>Pytania, zgłoszenia błędów lub pomysły na nowe narzędzie? Skorzystaj ze <a href="../contact-us/">strony kontaktowej</a> lub napisz na ${mail}.</p>`};
 
@@ -101,9 +104,13 @@ const privacy={slug:'privacy',type:'WebPage',
 <li><strong>Dzienniki techniczne.</strong> Jak większość serwisów, nasz dostawca hostingu może przechowywać standardowe dzienniki serwera (np. adres IP, typ przeglądarki, żądaną stronę i czas) ze względów bezpieczeństwa i niezawodności.</li>
 </ul>
 <h2>3. Pliki cookie i analityka</h2>
-<p>Nie ustawiamy reklamowych ani śledzących plików cookie. Obecnie nie używamy zewnętrznej analityki ani skryptów reklamowych. Jeśli w przyszłości dodamy analitykę przyjazną prywatności lub jakiekolwiek cookie, zaktualizujemy tę stronę i w razie potrzeby poprosimy o zgodę.</p>
+<p>Twój wybór motywu (jasny lub ciemny) jest zapisywany w pamięci lokalnej przeglądarki i pozostaje na Twoim urządzeniu; nie jest do nas wysyłany.</p>
+<p>Używamy Google Analytics 4, aby zrozumieć, jak korzysta się z serwisu. Google ustawia pliki cookie (na przykład _ga) i zbiera informacje takie jak odwiedzane przez Ciebie strony, typ urządzenia i przeglądarki, Twoją przybliżoną lokalizację oraz adres IP, które Google przetwarza. Przeglądamy te informacje w formie zbiorczej, aby zobaczyć, które narzędzia są używane, i je ulepszać.</p>
+<p>Serwis może wyświetlać reklamy za pośrednictwem Google AdSense. Zewnętrzni dostawcy, w tym Google, używają plików cookie, sygnałów nawigacyjnych, adresów IP i innych identyfikatorów, aby wyświetlać reklamy na podstawie Twoich wcześniejszych wizyt w tym i innych serwisach. Reklamy mogą być spersonalizowane, a Google i jego partnerzy mogą w wyniku wyświetlania reklam w tym serwisie ustawiać i odczytywać pliki cookie w Twojej przeglądarce.</p>
+<p>Spersonalizowanymi reklamami możesz zarządzać w <a href="https://adssettings.google.com/">ustawieniach reklam Google</a> oraz za pomocą opcji na stronie <a href="https://www.aboutads.info/choices/">aboutads.info</a>. Możesz też blokować lub usuwać pliki cookie w ustawieniach przeglądarki; narzędzia nadal będą działać, choć wybór motywu może nie zostać zapamiętany.</p>
+<p>Jeśli znajdujesz się w Europejskim Obszarze Gospodarczym lub Wielkiej Brytanii, gdy wymaga tego prawo, prosimy o zgodę na pliki cookie analityczne i reklamowe za pomocą komunikatu o zgodzie, zanim zostaną ustawione, a zgodę tę możesz w każdej chwili wycofać lub zmienić w tym samym komunikacie.</p>
 <h2>4. Osoby trzecie</h2>
-<p>Serwis jest dostarczany przez dostawcę hostingu i sieci dostarczania treści, który przetwarza techniczne dane żądań w naszym imieniu. Jeśli formularz kontaktowy korzysta z zewnętrznej usługi obsługi formularzy, usługa ta przetwarza wysłaną wiadomość, aby nam ją dostarczyć. Nie sprzedajemy Twoich danych osobowych.</p>
+<p>Serwis jest dostarczany przez dostawcę hostingu i sieci dostarczania treści, który przetwarza techniczne dane żądań w naszym imieniu. Google jest osobą trzecią w zakresie analityki (Google Analytics) i reklam (Google AdSense), jak opisano powyżej. Jeśli formularz kontaktowy korzysta z zewnętrznej usługi obsługi formularzy, usługa ta przetwarza wysłaną wiadomość, aby nam ją dostarczyć. Nie sprzedajemy Twoich danych osobowych.</p>
 <h2>5. Jak wykorzystujemy informacje</h2>
 <p>Wykorzystujemy opisane powyżej ograniczone informacje do prowadzenia i zabezpieczania serwisu, odpowiadania na wiadomości i ulepszania narzędzi. Wiadomości przechowujemy tylko tak długo, jak to potrzebne do obsługi Twojej prośby i rozsądnego prowadzenia dokumentacji.</p>
 <h2>6. Twoje prawa</h2>

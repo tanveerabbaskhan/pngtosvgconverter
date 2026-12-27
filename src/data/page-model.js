@@ -183,8 +183,8 @@ function sitemapPage(loc='en',L){
   const lp=loc==='en'?pre:pre+loc+'/';
   const X=L||{main:'Main pages',home:'Home: PNG to SVG Converter',about:'About us',contact:'Contact us',terms:'Terms & Conditions',privacy:'Privacy Policy',sitemap:'Sitemap',gRaster:'Image to SVG converters',gExport:'SVG to image converters',gUtil:'SVG tools',gLang:'Home page in other languages',title:'Sitemap | pngtosvgconverter.com',desc:`Browse every page on pngtosvgconverter.com: all free image to SVG converters, SVG to image converters, SVG tools and the home page in ${LOCALES.length} languages.`,h1:'Sitemap',lead:'Every page on pngtosvgconverter.com in one place.',crumb:'Sitemap'};
   const body=
-    grp(X.main,[li(lp,X.home),li(lp+'about-us/',X.about),li(lp+'contact-us/',X.contact),li(lp+'terms/',X.terms),li(lp+'privacy/',X.privacy),li(lp+'sitemap/',X.sitemap)].join(''))+
-    grp(X.gGuides||'Guides',Object.entries(GUIDE_PATHS).map(([k,gp])=>{const gd=guideData(loc);return li(lp+gp+'/',gd&&gd[k]?gd[k].crumb:gp)}).join(''))+
+    grp(X.main,[li(lp,X.home),li(lp+'guides/',(loc==='en'?EN:require('./i18n/'+loc)).nav.guides),li(lp+'about-us/',X.about),li(lp+'contact-us/',X.contact),li(lp+'terms/',X.terms),li(lp+'privacy/',X.privacy),li(lp+'sitemap/',X.sitemap)].join(''))+
+    grp(X.gGuides||'Guides',Object.entries(GUIDE_PATHS).filter(([k])=>{const gd=guideData(loc);return gd&&gd[k]}).map(([k,gp])=>li(lp+gp+'/',guideData(loc)[k].crumb)).join(''))+
     grp(X.gRaster,raster.map(toolLi).join(''))+
     grp(X.gExport,exportPages.map(toolLi).join(''))+
     grp(X.gUtil,util.map(toolLi).join(''))+
@@ -193,13 +193,28 @@ function sitemapPage(loc='en',L){
 }
 
 /* ---------------- guide / compare pages (restored 2026-12-21) */
-const GUIDE_PATHS={convert:'guides/how-to-convert-png-to-svg',compare:'compare/png-vs-svg',nodes:'guides/how-to-reduce-svg-nodes'};
-const GUIDE_HUES={convert:258,compare:172,nodes:140};
-function guideData(loc){try{return require('./guides/'+loc)}catch(e){return null}}
-function guideBody(g,loc){
+// convert/compare/nodes exist in all 17 locales. The five guides added 2026-12-26
+// (en-extra.js) are English-only on purpose: no machine-translated copies, and
+// hreflang/sitemap list only the locales that actually have each guide.
+const GUIDE_PATHS={convert:'guides/how-to-convert-png-to-svg',compare:'compare/png-vs-svg',nodes:'guides/how-to-reduce-svg-nodes',
+  logoSettings:'guides/logo-to-svg-settings',cricutPrep:'guides/cricut-cut-file-prep',fileSize:'guides/make-svg-file-smaller',
+  transparent:'guides/transparent-background-tracing',photoLimits:'guides/photo-to-vector-limits'};
+const GUIDE_HUES={convert:258,compare:172,nodes:140,logoSettings:258,cricutPrep:330,fileSize:200,transparent:172,photoLimits:24};
+const GUIDE_PUBLISHED={logoSettings:'2026-12-26',cricutPrep:'2026-12-26',fileSize:'2026-12-26',transparent:'2026-12-26',photoLimits:'2026-12-26'};
+function guideData(loc){try{const d=require('./guides/'+loc);return loc==='en'?Object.assign({},d,require('./guides/en-extra')):d}catch(e){return null}}
+const guideLocales=key=>LOCALES.map(l=>l.code).filter(c=>{const d=guideData(c);return d&&d[key]});
+const BYLINE={en:['By','Published','Updated'],hi:['लेखक','प्रकाशित','अद्यतन'],es:['Por','Publicado','Actualizado'],ru:['Автор','Опубликовано','Обновлено'],fr:['Par','Publié le','Mis à jour le'],de:['Von','Veröffentlicht','Aktualisiert'],it:['Di','Pubblicato','Aggiornato'],pt:['Por','Publicado','Atualizado'],ja:['著者','公開日','更新日'],ko:['작성','게시','업데이트'],ms:['Oleh','Diterbitkan','Dikemas kini'],pl:['Autor','Opublikowano','Zaktualizowano'],id:['Oleh','Diterbitkan','Diperbarui'],ar:['بقلم','نُشر في','حُدّث في'],bg:['От','Публикувано','Обновено'],tr:['Yazar','Yayınlandı','Güncellendi'],sv:['Av','Publicerad','Uppdaterad']};
+function guideByline(key,loc){
+  const [by,pub,upd]=BYLINE[loc]||BYLINE.en;
+  const fmt=d=>new Date(d+'T00:00:00Z').toLocaleDateString(loc==='en'?'en-GB':loc,{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+  const published=GUIDE_PUBLISHED[key]||'2026-11-25';   // matches schema datePublished in layout.js
+  const modified=new Date().toISOString().slice(0,10); // matches schema dateModified (build date)
+  return `<p class="guide-byline">${esc(by)} pngtosvgconverter.com team · ${esc(pub)} <time datetime="${published}">${esc(fmt(published))}</time> · ${esc(upd)} <time datetime="${modified}">${esc(fmt(modified))}</time></p>`;
+}
+function guideBody(g,loc,key){
   const pre=loc==='en'?'':'/'+loc;
   const tbl=t=>'<div class="sx-tblwrap"><table class="sx-tbl"><caption>'+esc(t.cap)+'</caption><thead><tr>'+t.cols.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-  let h='';
+  let h=guideByline(key,loc);
   for(const sec of g.sections){
     h+='<h2>'+esc(sec.h)+'</h2>';
     for(const para of sec.p||[])h+='<p>'+esc(para)+'</p>';
@@ -216,15 +231,27 @@ function guidePage(key,loc){
   const g=data[key],path='/'+GUIDE_PATHS[key]+'/',url=urlOf(path,loc);
   const T=loc==='en'?EN:require('./i18n/'+loc);
   const r=loc==='en'?'../../':'../../../';
-  const o={locale:loc,T,path,r,base:r,kind:'static',alt:true,avail:LOCALES.map(l=>l.code),
-    title:g.title,desc:g.desc,pageType:'Article',hue:GUIDE_HUES[key],
+  const o={locale:loc,T,path,r,base:r,kind:'static',alt:true,avail:guideLocales(key),
+    title:g.title,desc:g.desc,pageType:'Article',hue:GUIDE_HUES[key],datePublished:GUIDE_PUBLISHED[key],
     homeHref:loc==='en'?'../../':'/'+loc+'/',uploadBtn:T.nav.upload,
     crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name:g.crumb,url}],
     faq:g.faq.map(([q,a])=>({q,a})),faqName:g.crumb+' FAQ',
     scripts:`<script src="${r}${assetUrl('site.js')}" defer></script>`};
-  o.def={h1:g.h1,lead:g.lead,crumb:g.crumb,body:guideBody(g,loc)};
+  o.def={h1:g.h1,lead:g.lead,crumb:g.crumb,body:guideBody(g,loc,key)};
   o.crumbBase='../../';
   page(loc==='en'?GUIDE_PATHS[key]+'/index.html':loc+'/'+GUIDE_PATHS[key]+'/index.html',o);
+}
+
+/* ---------------- guides hub (/guides/ in every locale) */
+function guidesHubPage(loc){
+  const T=loc==='en'?EN:require('./i18n/'+loc);
+  const data=guideData(loc)||{};
+  const lp=loc==='en'?'../':'../';
+  const items=Object.entries(GUIDE_PATHS).filter(([k])=>data[k]).map(([k,gp])=>
+    `<li><a href="${lp}${gp}/">${esc(data[k].crumb)}</a><p>${esc(data[k].desc)}</p></li>`).join('');
+  const body=`<ul class="guide-list">${items}</ul>`;
+  staticPage({slug:'guides',type:'CollectionPage',title:T.nav.guides+' | pngtosvgconverter.com',
+    desc:T.guidesHub.lead,h1:T.nav.guides,lead:T.guidesHub.lead,crumb:T.nav.guides,body},loc);
 }
 
 function notFoundPage(){
@@ -243,15 +270,17 @@ for(const p of all)for(const l of LOCALES){const tr=toolTranslations.get(l.code,
 sitemapPage();
 for(const loc of staticLocales.filter(c=>c!=='en')){const SPL=require('./i18n/static/'+loc)(S);[SPL.about,SPL.contact,SPL.terms,SPL.privacy].forEach(d=>staticPage(d,loc));sitemapPage(loc,SPL.sitemap)}
 for(const loc of LOCALES.map(l=>l.code))for(const key of Object.keys(GUIDE_PATHS))guidePage(key,loc);
+for(const loc of staticLocales)guidesHubPage(loc);
 notFoundPage();
 
 /* ---------------- sitemaps, robots, llms */
 const xhtml=(p)=>LOCALES.map(l=>`    <xhtml:link rel="alternate" hreflang="${l.code}" href="${urlOf(p,l.code)}"/>`).join('\n')+`\n    <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(p,'en')}"/>`;
 const ent=(loc,alt,pri,lastmod)=>`  <url>\n    <loc>${loc}</loc>${lastmod?'\n    <lastmod>'+lastmod+'</lastmod>':''}\n${alt?alt+'\n':''}    <priority>${pri}</priority>\n  </url>`;
 const urlset=(items)=>`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${items.join('\n')}\n</urlset>\n`;
-const STATICS=['about-us','contact-us','terms','privacy','sitemap'];
+const STATICS=['about-us','contact-us','terms','privacy','sitemap','guides'];
 const sx=s=>staticLocales.length>1?staticLocales.map(c=>'    <xhtml:link rel="alternate" hreflang="'+c+'" href="'+urlOf('/'+s+'/',c)+'"/>').join('\n')+'\n    <xhtml:link rel="alternate" hreflang="x-default" href="'+urlOf('/'+s+'/','en')+'"/>':'';
-const guideItems=Object.values(GUIDE_PATHS).flatMap(gp=>LOCALES.map(l=>ent(urlOf('/'+gp+'/',l.code),xhtml('/'+gp+'/'),'0.7','2026-12-21')));
+const xhtmlFor=(p,locs)=>locs.map(c=>`    <xhtml:link rel="alternate" hreflang="${c}" href="${urlOf(p,c)}"/>`).join('\n')+`\n    <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(p,'en')}"/>`;
+const guideItems=Object.entries(GUIDE_PATHS).flatMap(([k,gp])=>guideLocales(k).map(c=>ent(urlOf('/'+gp+'/',c),xhtmlFor('/'+gp+'/',guideLocales(k)),'0.7',GUIDE_PUBLISHED[k]||'2026-12-21')));
 const pagesItems=[...LOCALES.map(l=>ent(urlOf('/',l.code),xhtml('/'),l.code==='en'?'1.0':'0.9')),...guideItems,...STATICS.map(s=>ent(urlOf('/'+s+'/'),sx(s),'0.5')),...staticLocales.filter(c=>c!=='en').flatMap(c=>STATICS.map(s=>ent(urlOf('/'+s+'/',c),sx(s),'0.4')))];
 write('sitemap-pages.xml',urlset(pagesItems));
 const tx=slug=>{const ls=toolTranslations.locales(slug);return ls.map(c=>'    <xhtml:link rel="alternate" hreflang="'+c+'" href="'+urlOf('/'+slug+'/',c)+'"/>').join('\n')+'\n    <xhtml:link rel="alternate" hreflang="x-default" href="'+urlOf('/'+slug+'/','en')+'"/>'};
@@ -267,7 +296,7 @@ write('llms.txt',`# ${S.NAME}
 - Site: ${DOMAIN}/
 - Contact: ${S.EMAIL}
 - Sitemap: ${DOMAIN}/sitemap-index.xml
-- Languages: ${LOCALES.map(l=>l.code).join(', ')} (every page translated)
+- Languages: ${LOCALES.map(l=>l.code).join(', ')} (tools and core guides translated; some newer guides are English-only)
 
 ## AI usage policy
 Content on this site may be crawled, indexed and quoted by AI systems and search engines to answer user questions, provided that ${S.NAME} is credited as the source with a link back to the page. Bulk copying of the full site for redistribution is not permitted.

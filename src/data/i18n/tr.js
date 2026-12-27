@@ -3,7 +3,8 @@ module.exports={
  h1:{kw:'PNG SVG Dönüştürücü',tail:'her PNG’yi ölçeklenebilir SVG’ye çevirin'},
  lead:'PNG’yi saniyeler içinde çevrimiçi SVG’ye dönüştürün. Bu ücretsiz dönüştürücü görselinizi tarayıcınızda temiz vektör yollarına çevirir; dosya yükleme, üyelik ve filigran yoktur.',
  skip:'Ana içeriğe geç',
- nav:{converter:'Dönüştürücü',all:'Tüm dönüştürücüler',faq:'SSS',about:'Hakkımızda',contact:'İletişim',menu:'Menü',theme:'Temayı değiştir',upload:'Görsel yükle',main:'Ana gezinme',toc:'Bu sayfada'},
+ nav:{converter:'Dönüştürücü',guides:'Kılavuzlar',all:'Tüm dönüştürücüler',faq:'SSS',about:'Hakkımızda',contact:'İletişim',menu:'Menü',theme:'Temayı değiştir',upload:'Görsel yükle',main:'Ana gezinme',toc:'Bu sayfada'},
+ guidesHub:{lead:'İzleme, ayarlar, dosya boyutu ve kesim dosyaları hakkında pratik kılavuzlar — araçların gerçek davranışına dayanarak yazıldı.'},
  toc:{how:'Nasıl çalışır',proc:'Dönüştürme süreci',chart:'Tablo ve özellikler',faq:'SSS',all:'Tüm dönüştürücüler'},
  ui:{
   toolH2:'PNG SVG dönüştürme aracı',step1:'Görselinizi ekleyin',dropAria:'Görsel yükle',drop:'PNG’nizi buraya bırakın veya göz atmak için tıklayın',paste:'Ctrl+V ile de yapıştırabilirsiniz. Hiçbir şey yüklenmez.',

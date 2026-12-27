@@ -31,11 +31,13 @@ for (const p of real) {
   const canon = (p.h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
   if (canon !== p.url) add('canonical is not the page URL', `${p.url} -> ${canon}`);
   if (map[loc] !== p.url) add('no self-referencing hreflang', `${p.url} (${loc} -> ${map[loc]})`);
-  const expected = [...codes, 'x-default'].sort().join(',');
-  if (Object.keys(map).sort().join(',') !== expected) add('hreflang set differs from site languages', `${p.url}: ${Object.keys(map).sort().join(',')}`);
+  // Expected hreflang set = locales where this slug is actually built (some guides are EN-only)
+  const built = codes.filter((c) => byUrl.has(DOMAIN + '/' + (c === 'en' ? '' : c + '/') + slug));
+  const expected = [...built, 'x-default'].sort().join(',');
+  if (Object.keys(map).sort().join(',') !== expected) add('hreflang set differs from built locales', `${p.url}: ${Object.keys(map).sort().join(',')} want ${expected}`);
   const en = DOMAIN + '/' + slug;
   if (map['x-default'] !== en) add('x-default is not the English URL', `${p.url} -> ${map['x-default']}`);
-  for (const c of codes) { const want = DOMAIN + '/' + (c === 'en' ? '' : c + '/') + slug; if (map[c] !== want) add('hreflang URL wrong', `${p.url}: ${c} -> ${map[c]} (want ${want})`); }
+  for (const c of built) { const want = DOMAIN + '/' + (c === 'en' ? '' : c + '/') + slug; if (map[c] !== want) add('hreflang URL wrong', `${p.url}: ${c} -> ${map[c]} (want ${want})`); }
   for (const [c, u] of alts) { if (!u.startsWith('https://')) add('hreflang not absolute https', p.url); if (!u.endsWith('/')) add('hreflang no trailing slash', `${p.url} ${u}`); if (!byUrl.has(u)) add('hreflang target not built (or redirect)', `${p.url} -> ${u}`); }
   const key = slug; const val = JSON.stringify(map);
   if (!sets.has(key)) sets.set(key, val); else if (sets.get(key) !== val) add('hreflang set differs between language versions', `${slug} (${p.url})`);
@@ -45,7 +47,7 @@ for (const p of real) {
   const og = (p.h.match(/property="og:locale" content="([^"]+)"/) || [])[1];
   if (og !== ogOf[loc]) add('og:locale mismatch', `${p.url}: ${og} (want ${ogOf[loc]})`);
   const ogAlt = [...p.h.matchAll(/property="og:locale:alternate" content="([^"]+)"/g)].map((m) => m[1]);
-  if (ogAlt.includes(og) || ogAlt.length !== codes.length - 1) add('og:locale:alternate wrong', p.url);
+  if (ogAlt.includes(og) || ogAlt.length !== built.length - 1) add('og:locale:alternate wrong', p.url);
   if (/name="robots" content="[^"]*noindex/.test(p.h)) add('real page is noindex', p.url);
   if (!/name="viewport"/.test(p.h)) add('no viewport meta', p.url);
 }

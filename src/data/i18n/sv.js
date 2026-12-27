@@ -3,7 +3,8 @@ module.exports={
  h1:{kw:'PNG till SVG-konverterare',tail:'förvandla vilken PNG som helst till skalbar SVG'},
  lead:'Konvertera PNG till SVG online på några sekunder. Den här gratis konverteraren spårar din bild till rena vektorbanor direkt i webbläsaren – utan uppladdning, registrering eller vattenstämpel.',
  skip:'Hoppa till huvudinnehållet',
- nav:{converter:'Konverterare',all:'Alla konverterare',faq:'Vanliga frågor',about:'Om oss',contact:'Kontakt',menu:'Meny',theme:'Byt tema',upload:'Ladda upp bild',main:'Huvudnavigering',toc:'På den här sidan'},
+ nav:{converter:'Konverterare',guides:'Guider',all:'Alla konverterare',faq:'Vanliga frågor',about:'Om oss',contact:'Kontakt',menu:'Meny',theme:'Byt tema',upload:'Ladda upp bild',main:'Huvudnavigering',toc:'På den här sidan'},
+ guidesHub:{lead:'Praktiska guider om spårning, inställningar, filstorlek och skärfiler — skrivna utifrån hur verktygen faktiskt beter sig.'},
  toc:{how:'Så fungerar det',proc:'Konverteringsprocessen',chart:'Tabell och funktioner',faq:'Vanliga frågor',all:'Alla konverterare'},
  ui:{
   toolH2:'Verktyg för att konvertera PNG till SVG',step1:'Lägg till din bild',dropAria:'Ladda upp en bild',drop:'Släpp din PNG här eller klicka för att bläddra',paste:'Du kan också klistra in med Ctrl+V. Inget laddas upp.',

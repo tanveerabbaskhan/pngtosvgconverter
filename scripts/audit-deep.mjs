@@ -37,6 +37,8 @@ const LATIN_OTHER = /[ऀ-ॿ؀-ۿЀ-ӿ぀-ヿ一-鿿가-힯]/; // foreign scrip
 
 const enHtml = {};
 for (const f of htmls) { const r = rel(f); if (locOf(r) === 'en') enHtml[r] = fs.readFileSync(f, 'utf8'); }
+const slugLocales = {};
+for (const f of htmls) { const r = rel(f), loc = locOf(r); const slug = loc === 'en' ? r : r.split('/').slice(1).join('/'); (slugLocales[slug] ||= new Set()).add(loc); }
 
 const idsPerLocalePage = {};
 let linkCount = 0, checkedSegs = 0;
@@ -57,7 +59,7 @@ for (const f of htmls) {
   if (lang !== loc) add('head: html lang mismatch', `${tag} lang=${lang}`);
   if ((dir || 'ltr') !== dirOf[loc]) add('head: dir mismatch', `${tag} dir=${dir}`);
   const hl = [...h.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => m[1]);
-  const expectHl = locales.length + 1;
+  const expectHl = slugLocales[slug].size + 1; // built locales for this slug + x-default (some guides are EN-only)
   if (new Set(hl).size !== expectHl) add('head: hreflang count', `${tag} has ${new Set(hl).size}, expected ${expectHl}`);
   if (hl.includes('bn')) add('head: bn hreflang', tag);
   const h1 = (h.match(/<h1\b/g) || []).length;

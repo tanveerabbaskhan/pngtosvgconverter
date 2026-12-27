@@ -34,6 +34,9 @@ const about={
 </ul>
 <h2>Quality and updates</h2>
 <p>We test the converter against a library of built-in samples that cover logos, icons, illustrations, scanned pages, signatures and pixel art, and we keep improving the tracing engine and the guidance on each page. If something looks wrong with your file, tell us.</p>
+<h2>How the tools are built and tested</h2>
+<p>Each tool is hand-built JavaScript that runs in your browser, so your files are processed on your own device and are never uploaded. Before a change is released, we test it against a built-in sample library covering logos, icons, illustrations, signatures, scans and pixel art.</p>
+<p>Our checks include node counts and file size, whether paths are closed for cutting machines, and how the result renders in current browsers. When the conversion engine changes, we update the guides and the settings guidance on the tool pages to match. If you find a bug or a file that converts badly, please tell us through the <a href="../contact-us/">contact page</a>.</p>
 <h2>Get in touch</h2>
 <p>Questions, bug reports or ideas for a new tool? Use the <a href="../contact-us/">contact page</a> or email ${mail}.</p>`
 };
@@ -108,9 +111,13 @@ const privacy={
 <li><strong>Technical logs.</strong> Like most websites, our hosting provider may keep standard server logs (for example IP address, browser type, requested page and time) for security and reliability.</li>
 </ul>
 <h2>3. Cookies and analytics</h2>
-<p>We do not set advertising or tracking cookies. At the time of writing we do not run third-party analytics or advertising scripts. If we add privacy-friendly analytics or any cookies in the future, we will update this page and, where required, ask for your consent.</p>
+<p>Your theme choice (light or dark) is stored in your browser’s local storage and stays on your device; it is not sent to us.</p>
+<p>We use Google Analytics 4 to understand how the site is used. Google sets cookies (such as _ga) and collects information including the pages you visit, your device and browser type, your approximate location, and your IP address, which Google processes. We look at this information in aggregate to see which tools are used and to improve them.</p>
+<p>The site may show advertising through Google AdSense. Third-party vendors, including Google, use cookies, web beacons, IP addresses and other identifiers to serve ads based on your prior visits to this and other websites. Ads may be personalized, and Google and its partners may place and read cookies in your browser as a result of ad serving on this site.</p>
+<p>You can control personalized advertising in <a href="https://adssettings.google.com/">Google Ads Settings</a> and through the choices at <a href="https://www.aboutads.info/choices/">aboutads.info</a>. You can also block or delete cookies in your browser settings; the tools will still work, although your theme choice may not be remembered.</p>
+<p>If you are in the European Economic Area or the United Kingdom, where the law requires it we ask for your consent to analytics and advertising cookies through a consent message before they are set, and you can withdraw or change that consent at any time through the same message.</p>
 <h2>4. Third parties</h2>
-<p>The website is delivered by a hosting and content-delivery provider, which processes technical request data on our behalf. If the contact form is configured to use an external form-handling service, that service processes the message you submit so it can be delivered to us. We do not sell your personal information.</p>
+<p>The website is delivered by a hosting and content-delivery provider, which processes technical request data on our behalf. Google is a third party for analytics (Google Analytics) and advertising (Google AdSense), as described above. If the contact form is configured to use an external form-handling service, that service processes the message you submit so it can be delivered to us. We do not sell your personal information.</p>
 <h2>5. How we use information</h2>
 <p>We use the limited information described above to operate and secure the website, respond to messages, and improve the tools. We keep messages only as long as needed to handle your request and for reasonable record-keeping.</p>
 <h2>6. Your rights</h2>

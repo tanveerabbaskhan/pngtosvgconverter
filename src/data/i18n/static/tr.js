@@ -33,6 +33,9 @@ const about={slug:'about-us',type:'AboutPage',about:true,
 </ul>
 <h2>Kalite ve güncellemeler</h2>
 <p>Dönüştürücüyü logo, simge, illüstrasyon, taranmış sayfa, imza ve piksel sanatı içeren yerleşik örnek kütüphanesiyle test eder; izleme motorunu ve her sayfadaki yönlendirmeyi sürekli geliştiririz. Dosyanızla ilgili bir sorun görürseniz bize bildirin.</p>
+<h2>Araçlar nasıl oluşturulur ve test edilir</h2>
+<p>Her araç, tarayıcınızda çalışan elle yazılmış JavaScript'tir; böylece dosyalarınız kendi cihazınızda işlenir ve asla yüklenmez. Bir değişikliği yayınlamadan önce onu logo, simge, illüstrasyon, imza, tarama ve piksel sanatı içeren yerleşik örnek kütüphanesiyle test ederiz.</p>
+<p>Kontrollerimiz düğüm sayılarını ve dosya boyutunu, yolların kesim makineleri için kapalı olup olmadığını ve sonucun güncel tarayıcılarda nasıl göründüğünü kapsar. Dönüştürme motoru değiştiğinde araç sayfalarındaki kılavuzları ve ayar yönlendirmelerini buna göre güncelleriz. Bir hata veya kötü dönüşen bir dosya bulursanız lütfen <a href="../contact-us/">iletişim sayfası</a> üzerinden bize bildirin.</p>
 <h2>İletişim</h2>
 <p>Sorularınız, hata bildirimleriniz veya yeni araç fikirleriniz mi var? <a href="../contact-us/">İletişim sayfasını</a> kullanın veya ${mail} adresine yazın.</p>`};
 
@@ -101,9 +104,13 @@ const privacy={slug:'privacy',type:'WebPage',
 <li><strong>Teknik kayıtlar.</strong> Çoğu web sitesi gibi barındırma sağlayıcımız, güvenlik ve güvenilirlik için standart sunucu kayıtlarını (örneğin IP adresi, tarayıcı türü, istenen sayfa ve zaman) tutabilir.</li>
 </ul>
 <h2>3. Çerezler ve analiz</h2>
-<p>Reklam veya izleme çerezi kullanmayız. Bu metnin yazıldığı tarihte üçüncü taraf analiz veya reklam betikleri çalıştırmıyoruz. İleride gizlilik dostu analiz ya da çerez eklersek bu sayfayı güncelleyecek ve gerekirse onayınızı isteyeceğiz.</p>
+<p>Tema seçiminiz (açık veya koyu) tarayıcınızın yerel depolama alanında saklanır ve cihazınızda kalır; bize gönderilmez.</p>
+<p>Sitenin nasıl kullanıldığını anlamak için Google Analytics 4 kullanırız. Google çerezler (örneğin _ga) yerleştirir ve ziyaret ettiğiniz sayfalar, cihaz ve tarayıcı türünüz, yaklaşık konumunuz ve Google'ın işlediği IP adresiniz gibi bilgileri toplar. Bu bilgileri, hangi araçların kullanıldığını görmek ve onları iyileştirmek için toplu olarak inceleriz.</p>
+<p>Site, Google AdSense aracılığıyla reklam gösterebilir. Google dahil üçüncü taraf satıcılar, bu siteye ve diğer web sitelerine önceki ziyaretlerinize dayanarak reklam sunmak için çerezler, web işaretçileri, IP adresleri ve diğer tanımlayıcıları kullanır. Reklamlar kişiselleştirilebilir ve bu sitede reklam sunulması sonucunda Google ve iş ortakları tarayıcınıza çerez yerleştirebilir ve bunları okuyabilir.</p>
+<p>Kişiselleştirilmiş reklamcılığı <a href="https://adssettings.google.com/">Google Reklam Ayarları</a> üzerinden ve <a href="https://www.aboutads.info/choices/">aboutads.info</a> adresindeki seçeneklerle kontrol edebilirsiniz. Çerezleri tarayıcı ayarlarınızdan da engelleyebilir veya silebilirsiniz; araçlar çalışmaya devam eder, ancak tema seçiminiz hatırlanmayabilir.</p>
+<p>Avrupa Ekonomik Alanı'nda veya Birleşik Krallık'taysanız, yasanın gerektirdiği durumlarda analiz ve reklam çerezleri yerleştirilmeden önce bir onay mesajı aracılığıyla onayınızı isteriz; bu onayı aynı mesaj üzerinden istediğiniz zaman geri çekebilir veya değiştirebilirsiniz.</p>
 <h2>4. Üçüncü taraflar</h2>
-<p>Site, adımıza teknik istek verilerini işleyen bir barındırma ve içerik dağıtım sağlayıcısı tarafından sunulur. İletişim formu harici bir form hizmetiyle yapılandırılmışsa, bu hizmet gönderdiğiniz mesajı bize ulaştırmak için işler. Kişisel bilgilerinizi satmayız.</p>
+<p>Site, adımıza teknik istek verilerini işleyen bir barındırma ve içerik dağıtım sağlayıcısı tarafından sunulur. Google, yukarıda açıklandığı gibi analiz (Google Analytics) ve reklamcılık (Google AdSense) için bir üçüncü taraftır. İletişim formu harici bir form hizmetiyle yapılandırılmışsa, bu hizmet gönderdiğiniz mesajı bize ulaştırmak için işler. Kişisel bilgilerinizi satmayız.</p>
 <h2>5. Bilgileri nasıl kullanırız</h2>
 <p>Yukarıda açıklanan sınırlı bilgileri siteyi işletmek ve güvenceye almak, mesajlara yanıt vermek ve araçları geliştirmek için kullanırız. Mesajları yalnızca talebinizi ele almak ve makul kayıt tutmak için gereken süre kadar saklarız.</p>
 <h2>6. Haklarınız</h2>

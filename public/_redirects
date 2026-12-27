@@ -16,7 +16,6 @@
 /convert/image-to-svg/ /image-to-svg-converter/ 301
 /convert/jpg-to-svg/ /jpg-to-svg-converter/ 301
 /convert/webp-to-svg/ /webp-to-svg-converter/ 301
-/guides/ /sitemap/ 301
 /guides/how-to-vectorize-an-image/ /image-to-svg-converter/ 301
 /guides/png-vs-svg/ /compare/png-vs-svg/ 301
 /guides/convert-logo-to-svg/ /logo-to-svg-converter/ 301
@@ -41,7 +40,6 @@
 /de/convert/image-to-svg/ /de/image-to-svg-converter/ 301
 /de/convert/jpg-to-svg/ /de/jpg-to-svg-converter/ 301
 /de/convert/webp-to-svg/ /de/webp-to-svg-converter/ 301
-/de/guides/ /de/sitemap/ 301
 /de/guides/how-to-vectorize-an-image/ /de/image-to-svg-converter/ 301
 /de/guides/png-vs-svg/ /de/compare/png-vs-svg/ 301
 /de/guides/convert-logo-to-svg/ /de/logo-to-svg-converter/ 301
@@ -66,7 +64,6 @@
 /es/convert/image-to-svg/ /es/image-to-svg-converter/ 301
 /es/convert/jpg-to-svg/ /es/jpg-to-svg-converter/ 301
 /es/convert/webp-to-svg/ /es/webp-to-svg-converter/ 301
-/es/guides/ /es/sitemap/ 301
 /es/guides/how-to-vectorize-an-image/ /es/image-to-svg-converter/ 301
 /es/guides/png-vs-svg/ /es/compare/png-vs-svg/ 301
 /es/guides/convert-logo-to-svg/ /es/logo-to-svg-converter/ 301
@@ -91,7 +88,6 @@
 /fr/convert/image-to-svg/ /fr/image-to-svg-converter/ 301
 /fr/convert/jpg-to-svg/ /fr/jpg-to-svg-converter/ 301
 /fr/convert/webp-to-svg/ /fr/webp-to-svg-converter/ 301
-/fr/guides/ /fr/sitemap/ 301
 /fr/guides/how-to-vectorize-an-image/ /fr/image-to-svg-converter/ 301
 /fr/guides/png-vs-svg/ /fr/compare/png-vs-svg/ 301
 /fr/guides/convert-logo-to-svg/ /fr/logo-to-svg-converter/ 301
@@ -116,7 +112,6 @@
 /ja/convert/image-to-svg/ /ja/image-to-svg-converter/ 301
 /ja/convert/jpg-to-svg/ /ja/jpg-to-svg-converter/ 301
 /ja/convert/webp-to-svg/ /ja/webp-to-svg-converter/ 301
-/ja/guides/ /ja/sitemap/ 301
 /ja/guides/how-to-vectorize-an-image/ /ja/image-to-svg-converter/ 301
 /ja/guides/png-vs-svg/ /ja/compare/png-vs-svg/ 301
 /ja/guides/convert-logo-to-svg/ /ja/logo-to-svg-converter/ 301
@@ -145,7 +140,7 @@
 /nl/convert/image-to-svg/ /image-to-svg-converter/ 301
 /nl/convert/jpg-to-svg/ /jpg-to-svg-converter/ 301
 /nl/convert/webp-to-svg/ /webp-to-svg-converter/ 301
-/nl/guides/ /sitemap/ 301
+/nl/guides/ /guides/ 301
 /nl/guides/how-to-convert-png-to-svg/ /guides/how-to-convert-png-to-svg/ 301
 /nl/guides/how-to-reduce-svg-nodes/ /guides/how-to-reduce-svg-nodes/ 301
 /nl/guides/how-to-vectorize-an-image/ /image-to-svg-converter/ 301

@@ -775,6 +775,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .prose p{margin:0 0 14px}
 .prose ul{margin:0 0 14px;padding-inline-start:22px;display:grid;gap:8px}
 .prose strong{color:var(--text)}
+.prose .guide-byline{font-size:14px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+.prose .guide-list{list-style:none;padding-inline-start:0;gap:18px}
+.prose .guide-list a{font-weight:700;font-size:18px}
+.prose .guide-list p{margin:4px 0 0}
 .prose .sx-tblwrap{overflow-x:auto;margin:0 0 18px}
 .prose .sx-q{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 10px;background:var(--surface)}
 .prose .sx-q summary{cursor:pointer}

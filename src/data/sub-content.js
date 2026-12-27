@@ -8,8 +8,8 @@ for(const [slug,file] of [['layered-svg-maker','content-cut-layered'],['png-to-s
 }
 
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-// escape text but keep our own <a href> links
-const rich=s=>esc(s).replace(/&lt;a href=&quot;([^&]*)&quot;&gt;(.*?)&lt;\/a&gt;/g,'<a href="$1">$2</a>');
+// escape text but keep our own <a href> links (authored with double or single quotes)
+const rich=s=>esc(s).replace(/&lt;a href=(?:&quot;|')([^&']*)(?:&quot;|')&gt;(.*?)&lt;\/a&gt;/g,'<a href="$1">$2</a>');
 const plain=s=>String(s).replace(/<a [^>]*>/g,'').replace(/<\/a>/g,'');
 const uniq=(svg,k)=>svg.replace(/\bid="([^"]+)"/g,`id="${k}$1"`).replace(/url\(#([^)]+)\)/g,`url(#${k}$1)`);
 let UID=0;

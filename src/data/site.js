@@ -13,7 +13,7 @@ module.exports={
   ADSENSE:'',      // AdSense DISABLED 2026-11-25 — no ad units on the site; publisher id was ca-pub-7770994681303453 (restore it to re-enable ads)
   GA4:'G-796EBDP5V3',                       // Google Analytics 4 measurement id (live site's, verified 24 Nov 2026)
   CONTACT_ENDPOINT:process.env.CONTACT_ENDPOINT||'',   // optional form-handler URL (e.g. Formspree); empty = mailto fallback
-  UPDATED:new Date().toISOString().slice(0,10),
+  UPDATED:'2026-12-26',   // legal-pages (Privacy/Terms) last-revised date — pinned, update manually when legal text changes
   DEFAULT_LOCALE:'en',
   // code, native name, og:locale, dir
   LOCALES:[

@@ -3,7 +3,8 @@ module.exports={
  h1:{kw:'PNG SVG 변환기',tail:'모든 PNG를 확대해도 깨지지 않는 SVG로'},
  lead:'PNG를 SVG로 온라인에서 몇 초 만에 변환하세요. 이 무료 변환기는 브라우저 안에서 이미지를 깔끔한 벡터 경로로 추적합니다. 업로드, 가입, 워터마크가 없습니다.',
  skip:'본문으로 건너뛰기',
- nav:{converter:'변환기',all:'모든 변환기',faq:'자주 묻는 질문',about:'소개',contact:'문의하기',menu:'메뉴',theme:'테마 전환',upload:'이미지 업로드',main:'주요 탐색',toc:'이 페이지의 내용'},
+ nav:{converter:'변환기',guides:'가이드',all:'모든 변환기',faq:'자주 묻는 질문',about:'소개',contact:'문의하기',menu:'메뉴',theme:'테마 전환',upload:'이미지 업로드',main:'주요 탐색',toc:'이 페이지의 내용'},
+ guidesHub:{lead:'트레이싱, 설정, 파일 크기, 커팅 파일에 대한 실용 가이드 — 도구의 실제 동작을 바탕으로 작성했습니다.'},
  toc:{how:'작동 방식',proc:'변환 과정',chart:'비교표와 기능',faq:'자주 묻는 질문',all:'모든 변환기'},
  ui:{
   toolH2:'PNG SVG 변환 도구',step1:'이미지 추가',dropAria:'이미지 업로드',drop:'PNG를 여기에 놓거나 클릭하여 찾아보기',paste:'Ctrl+V로 붙여넣을 수도 있습니다. 아무것도 업로드되지 않습니다.',

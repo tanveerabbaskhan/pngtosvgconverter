@@ -31,7 +31,7 @@ const RULES = {
   '/convert/image-to-svg/': '/image-to-svg-converter/',
   '/convert/jpg-to-svg/': '/jpg-to-svg-converter/',
   '/convert/webp-to-svg/': '/webp-to-svg-converter/',
-  '/guides/': '/sitemap/',
+  '/guides/': '/guides/',                                        // real guides hub since 2026-12-26 (identity; nl -> English hub)
   '/guides/how-to-convert-png-to-svg/': '/guides/how-to-convert-png-to-svg/',   // restored real page 2026-12-21
   '/guides/how-to-reduce-svg-nodes/': '/guides/how-to-reduce-svg-nodes/',       // restored real page 2026-12-21
   '/guides/how-to-vectorize-an-image/': '/image-to-svg-converter/',

@@ -33,6 +33,9 @@ const about={slug:'about-us',type:'AboutPage',about:true,
 </ul>
 <h2>Qualität und Aktualisierungen</h2>
 <p>Wir testen den Konverter mit einer Bibliothek eingebauter Beispiele (Logos, Icons, Illustrationen, gescannte Seiten, Unterschriften, Pixel Art) und verbessern laufend die Tracing-Engine und die Hinweise auf jeder Seite. Wenn mit deiner Datei etwas nicht stimmt, sag uns Bescheid.</p>
+<h2>Wie die Werkzeuge gebaut und getestet werden</h2>
+<p>Jedes Werkzeug ist von Hand geschriebener JavaScript-Code, der in deinem Browser läuft. Deine Dateien werden also auf deinem eigenen Gerät verarbeitet und nie hochgeladen. Bevor eine Änderung veröffentlicht wird, testen wir sie mit einer eingebauten Beispielbibliothek aus Logos, Icons, Illustrationen, Unterschriften, Scans und Pixel Art.</p>
+<p>Zu unseren Prüfungen gehören die Anzahl der Knoten und die Dateigröße, ob Pfade für Schneidemaschinen geschlossen sind und wie das Ergebnis in aktuellen Browsern dargestellt wird. Ändert sich die Umwandlungs-Engine, aktualisieren wir die Anleitungen und die Hinweise zu den Einstellungen auf den Werkzeugseiten entsprechend. Wenn du einen Fehler findest oder eine Datei schlecht umgewandelt wird, melde dich über die <a href="../contact-us/">Kontaktseite</a>.</p>
 <h2>Kontakt</h2>
 <p>Fragen, Fehlermeldungen oder Ideen für ein neues Werkzeug? Nutze die <a href="../contact-us/">Kontaktseite</a> oder schreibe an ${mail}.</p>`};
 
@@ -101,9 +104,13 @@ const privacy={slug:'privacy',type:'WebPage',
 <li><strong>Technische Protokolle.</strong> Wie die meisten Websites kann unser Hosting-Anbieter übliche Server-Logs (z. B. IP-Adresse, Browsertyp, angeforderte Seite, Zeit) aus Sicherheits- und Zuverlässigkeitsgründen speichern.</li>
 </ul>
 <h2>3. Cookies und Analyse</h2>
-<p>Wir setzen keine Werbe- oder Tracking-Cookies. Derzeit nutzen wir keine Analyse- oder Werbeskripte von Drittanbietern. Falls wir künftig datenschutzfreundliche Analysen oder Cookies einführen, aktualisieren wir diese Seite und holen bei Bedarf deine Einwilligung ein.</p>
+<p>Deine Wahl des Designs (hell oder dunkel) wird im lokalen Speicher deines Browsers abgelegt und bleibt auf deinem Gerät; sie wird nicht an uns gesendet.</p>
+<p>Wir nutzen Google Analytics 4, um zu verstehen, wie die Website verwendet wird. Google setzt Cookies (zum Beispiel _ga) und erhebt Informationen wie die von dir besuchten Seiten, deinen Geräte- und Browsertyp, deinen ungefähren Standort und deine IP-Adresse, die Google verarbeitet. Wir werten diese Informationen zusammengefasst aus, um zu sehen, welche Werkzeuge genutzt werden, und sie zu verbessern.</p>
+<p>Die Website kann Werbung über Google AdSense anzeigen. Drittanbieter, einschließlich Google, verwenden Cookies, Web-Beacons, IP-Adressen und andere Kennungen, um Werbung auf Grundlage deiner früheren Besuche auf dieser und anderen Websites auszuspielen. Die Werbung kann personalisiert sein, und Google und seine Partner können infolge der Werbeausspielung auf dieser Website Cookies in deinem Browser setzen und auslesen.</p>
+<p>Personalisierte Werbung kannst du in den <a href="https://adssettings.google.com/">Google-Anzeigeneinstellungen</a> und über die Auswahlmöglichkeiten auf <a href="https://www.aboutads.info/choices/">aboutads.info</a> steuern. Du kannst Cookies auch in deinen Browsereinstellungen blockieren oder löschen; die Werkzeuge funktionieren dann weiterhin, auch wenn deine Designwahl möglicherweise nicht gespeichert bleibt.</p>
+<p>Wenn du dich im Europäischen Wirtschaftsraum oder im Vereinigten Königreich befindest, holen wir, soweit gesetzlich erforderlich, über eine Einwilligungsnachricht deine Einwilligung zu Analyse- und Werbe-Cookies ein, bevor sie gesetzt werden. Du kannst diese Einwilligung jederzeit über dieselbe Nachricht widerrufen oder ändern.</p>
 <h2>4. Dritte</h2>
-<p>Die Website wird von einem Hosting- und Content-Delivery-Anbieter ausgeliefert, der technische Anfragedaten in unserem Auftrag verarbeitet. Wird das Kontaktformular mit einem externen Formulardienst betrieben, verarbeitet dieser deine Nachricht, um sie uns zuzustellen. Wir verkaufen deine personenbezogenen Daten nicht.</p>
+<p>Die Website wird von einem Hosting- und Content-Delivery-Anbieter ausgeliefert, der technische Anfragedaten in unserem Auftrag verarbeitet. Google ist ein Dritter für Analyse (Google Analytics) und Werbung (Google AdSense), wie oben beschrieben. Wird das Kontaktformular mit einem externen Formulardienst betrieben, verarbeitet dieser deine Nachricht, um sie uns zuzustellen. Wir verkaufen deine personenbezogenen Daten nicht.</p>
 <h2>5. Wie wir Informationen verwenden</h2>
 <p>Wir nutzen die beschriebenen begrenzten Informationen, um die Website zu betreiben und zu sichern, Nachrichten zu beantworten und die Werkzeuge zu verbessern. Nachrichten bewahren wir nur so lange auf, wie es für die Bearbeitung deiner Anfrage und eine angemessene Dokumentation nötig ist.</p>
 <h2>6. Deine Rechte</h2>

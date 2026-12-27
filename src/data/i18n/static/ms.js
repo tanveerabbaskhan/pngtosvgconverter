@@ -33,6 +33,9 @@ const about={slug:'about-us',type:'AboutPage',about:true,
 </ul>
 <h2>Kualiti dan kemas kini</h2>
 <p>Kami menguji penukar dengan pustaka sampel terbina dalam (logo, ikon, ilustrasi, halaman diimbas, tandatangan, seni piksel) dan terus memperbaiki enjin penjejakan serta panduan di setiap halaman. Jika ada yang kelihatan salah dengan fail anda, beritahu kami.</p>
+<h2>Cara alat dibina dan diuji</h2>
+<p>Setiap alat ialah JavaScript yang ditulis tangan dan berjalan dalam pelayar anda, jadi fail anda diproses pada peranti anda sendiri dan tidak pernah dimuat naik. Sebelum perubahan dikeluarkan, kami mengujinya dengan pustaka sampel terbina dalam yang merangkumi logo, ikon, ilustrasi, tandatangan, imbasan dan seni piksel.</p>
+<p>Semakan kami merangkumi bilangan nod dan saiz fail, sama ada laluan tertutup untuk mesin pemotong, dan cara hasil dipaparkan dalam pelayar semasa. Apabila enjin penukaran berubah, kami mengemas kini panduan dan petunjuk tetapan pada halaman alat agar sepadan. Jika anda menemui pepijat atau fail yang hasil penukarannya tidak baik, beritahu kami melalui <a href="../contact-us/">halaman hubungi</a>.</p>
 <h2>Hubungi kami</h2>
 <p>Soalan, laporan pepijat atau idea alat baharu? Gunakan <a href="../contact-us/">halaman hubungi</a> atau e-mel ${mail}.</p>`};
 
@@ -101,9 +104,13 @@ const privacy={slug:'privacy',type:'WebPage',
 <li><strong>Log teknikal.</strong> Seperti kebanyakan laman web, penyedia pengehosan kami mungkin menyimpan log pelayan standard (contohnya alamat IP, jenis pelayar, halaman yang diminta dan masa) untuk keselamatan dan kebolehpercayaan.</li>
 </ul>
 <h2>3. Kuki dan analitik</h2>
-<p>Kami tidak menetapkan kuki pengiklanan atau penjejakan. Pada masa ini kami tidak menjalankan analitik atau skrip pengiklanan pihak ketiga. Jika kami menambah analitik mesra privasi atau sebarang kuki pada masa depan, kami akan mengemas kini halaman ini dan, jika diperlukan, meminta persetujuan anda.</p>
+<p>Pilihan tema anda (cerah atau gelap) disimpan dalam storan setempat pelayar anda dan kekal pada peranti anda; ia tidak dihantar kepada kami.</p>
+<p>Kami menggunakan Google Analytics 4 untuk memahami cara laman ini digunakan. Google menetapkan kuki (contohnya _ga) dan mengumpul maklumat seperti halaman yang anda lawati, jenis peranti dan pelayar anda, lokasi anggaran anda dan alamat IP anda, yang diproses oleh Google. Kami menyemak maklumat ini secara agregat untuk melihat alat yang digunakan dan menambah baiknya.</p>
+<p>Laman ini mungkin memaparkan iklan melalui Google AdSense. Vendor pihak ketiga, termasuk Google, menggunakan kuki, suar web, alamat IP dan pengecam lain untuk menyiarkan iklan berdasarkan lawatan anda sebelum ini ke laman ini dan laman web lain. Iklan mungkin diperibadikan, dan Google serta rakan kongsinya mungkin menetapkan dan membaca kuki dalam pelayar anda hasil daripada penyiaran iklan di laman ini.</p>
+<p>Anda boleh mengawal pengiklanan yang diperibadikan dalam <a href="https://adssettings.google.com/">Tetapan Iklan Google</a> dan melalui pilihan di <a href="https://www.aboutads.info/choices/">aboutads.info</a>. Anda juga boleh menyekat atau memadam kuki dalam tetapan pelayar anda; alat ini akan terus berfungsi, walaupun pilihan tema anda mungkin tidak diingati.</p>
+<p>Jika anda berada di Kawasan Ekonomi Eropah atau United Kingdom, apabila dikehendaki oleh undang-undang kami meminta persetujuan anda untuk kuki analitik dan pengiklanan melalui mesej persetujuan sebelum kuki ditetapkan, dan anda boleh menarik balik atau menukar persetujuan itu pada bila-bila masa melalui mesej yang sama.</p>
 <h2>4. Pihak ketiga</h2>
-<p>Laman web disampaikan oleh penyedia pengehosan dan rangkaian penghantaran kandungan yang memproses data permintaan teknikal bagi pihak kami. Jika borang hubungi dikonfigurasi dengan perkhidmatan borang luaran, perkhidmatan itu memproses mesej yang anda hantar supaya dapat disampaikan kepada kami. Kami tidak menjual maklumat peribadi anda.</p>
+<p>Laman web disampaikan oleh penyedia pengehosan dan rangkaian penghantaran kandungan yang memproses data permintaan teknikal bagi pihak kami. Google ialah pihak ketiga untuk analitik (Google Analytics) dan pengiklanan (Google AdSense), seperti yang diterangkan di atas. Jika borang hubungi dikonfigurasi dengan perkhidmatan borang luaran, perkhidmatan itu memproses mesej yang anda hantar supaya dapat disampaikan kepada kami. Kami tidak menjual maklumat peribadi anda.</p>
 <h2>5. Cara kami menggunakan maklumat</h2>
 <p>Kami menggunakan maklumat terhad yang diterangkan di atas untuk mengendalikan dan melindungi laman web, membalas mesej dan menambah baik alat. Kami menyimpan mesej hanya selama yang perlu untuk mengendalikan permintaan anda dan penyimpanan rekod yang munasabah.</p>
 <h2>6. Hak anda</h2>
