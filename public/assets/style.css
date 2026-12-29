@@ -929,3 +929,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .prose .guide-related a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .prose .guide-related span{color:var(--accent);flex:none}
 @media (max-width:600px){.prose .guide-related{grid-template-columns:1fr}.prose .author-card{padding:14px}.prose .guide-article h2{font-size:21px}.prose .guide-cta{padding:18px}}
+
+/* Guide presentation components (2026-12-30) */
+.prose .guide-short-answer{border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-radius:16px;padding:16px 20px;margin:0 0 24px}
+.prose .guide-short-answer .gsa-label{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.prose .guide-short-answer ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.prose .guide-short-answer li{font-size:15.5px;line-height:1.6}
+.prose .guide-symptom{margin:0 0 26px}
+.prose .guide-checklist{border:1px solid var(--line);border-radius:16px;background:var(--surface-2);padding:18px 22px;margin:30px 0 6px}
+.prose .guide-checklist h2{margin-top:0}
+.prose .guide-checklist ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.prose .guide-checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15.5px;line-height:1.55}
+.prose .guide-checklist input[type=checkbox]{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.prose .guide-checklist input:checked+span{color:var(--muted);text-decoration:line-through}
+.prose .guide-downloads{border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--line));border-radius:14px;padding:14px 18px;margin:0 0 22px}
+.prose .guide-downloads>p{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+.prose .guide-downloads ul{margin:0;padding-inline-start:20px;display:grid;gap:5px}
+.prose .guide-downloads a{color:var(--accent);text-decoration:none}
+.prose .guide-downloads a:hover,.prose .guide-downloads a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.prose .guide-sources{margin:30px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+.prose .guide-sources h2{font-size:18px}
+.prose .guide-sources ul{margin:0 0 8px;padding-inline-start:20px;display:grid;gap:5px;font-size:14.5px}
+.prose .guide-sources p{font-size:13px;color:var(--faint);margin:0}

@@ -31,12 +31,14 @@ module.exports = {
         ['Signature', 'Mono, threshold 160', '2 (ink)', '85%', '55%', '3 px²'],
         ['Scanned document', 'Mono + Denoise 1.5', '2 (ink)', '85%', '40%', '40 px²'],
         ['Photograph', 'Photo', '32–48', '55%', '60%', '24 px²'],
-      ] } },
-      { h: 'Worked example: the same logo, messy settings and fixed settings', p: [
-        'I drew a two-colour test logo (a ring, a triangle and the word NORTHWIND) at 1600 by 500 pixels, then traced it two ways with a small test script so I could count exactly what changed. The messy run asked for 32 colours with barely any smoothing and no speck removal. The fixed run asked for 4 colours, the real palette plus room for edge blending, with moderate smoothing and small specks removed. Same artwork, same 14 paths both times. The node count is where the settings show up.',
+      ] }, p2: [
+        'What the colour count alone does, measured on the test logo in the next section: asking for 32 colours produced 1,139 nodes and a 15,438-byte file. Asking for 4, the real palette plus edge room, produced 220 nodes and 3,507 bytes. Same artwork, same tracer. That is why the table starts from the real palette.',
+      ] },
+      { h: 'Worked example: the same logo, messy settings and fixed settings', downloads: [['Test logo PNG, 1600 by 500 (20,479 bytes)','/examples/test-logo.png'],['Traced at 4 colours, fixed settings (3,507 bytes)','/examples/test-logo-traced-4-colours.svg'],['Traced at 24 colours, fringe layers included (13,118 bytes)','/examples/test-logo-traced-24-colours.svg']], p: [
+        'I drew a two-colour test logo (a ring, a triangle and the word NORTHWIND) at 1600 by 500 pixels, then traced it two ways with a small test script so I could count exactly what changed. The messy run asked for 32 colours with barely any smoothing and no speck removal. The fixed run asked for 4 colours, the real palette plus room for edge blending, with moderate smoothing and small specks removed. Same artwork both times. The messy run also grew extra fringe paths, and the node count is where the settings really show up.',
       ], table: { cap: 'One test logo traced two ways, measured', cols: ['Run', 'Colours asked for', 'Paths', 'Nodes', 'File size'], rows: [
-        ['Messy settings', '32', '14', '3,364', '27,571 bytes'],
-        ['Fixed settings', '4', '14', '196', '2,061 bytes'],
+        ['Messy settings', '32', '28', '1,139', '15,438 bytes'],
+        ['Fixed settings', '4', '15', '220', '3,507 bytes'],
       ] } },
       { h: 'The four mistakes that ruin a trace, and how to spot each one', list: [
         'Symptom: grey or pale rings hugging every shape. Cause: too many colours, so anti-aliased edge shades became their own layers. One change: set the colour count to the real palette plus one, then trace again.',
@@ -110,13 +112,13 @@ module.exports = {
         'Print, signage, merch and embroidery, where the same artwork is produced at many sizes.',
         'Cutting and engraving: Cricut, Silhouette, laser and vinyl machines need vector paths.',
       ] },
-      { h: 'Is SVG always smaller than PNG?', p: [
+      { h: 'Is SVG always smaller than PNG?', downloads: [['Test logo PNG, 1600 by 500 (20,479 bytes)','/examples/test-logo.png'],['Test logo as SVG, any size (3,507 bytes, 1,086 gzipped)','/examples/test-logo-traced-4-colours.svg']], p: [
         '“SVG is always smaller” is only true for flat artwork, and here is the measured version. I drew a two-colour test logo, exported it as PNG at three widths, and traced it to SVG. The SVG is one file that stays sharp at every size, and it is smaller than even the smallest PNG export. Trace a photograph, though, and the SVG can reach megabytes of tiny paths while the JPG stays a few hundred kilobytes. Complexity is the deciding factor: shapes are cheap, pixels are cheap, whichever your image has less of wins.',
-      ], table: { cap: 'One two-colour test logo, measured as PNG and SVG', cols: ['File', 'Size'], rows: [
-        ['PNG, 200 px wide', '7,015 bytes'],
-        ['PNG, 400 px wide', '13,053 bytes'],
-        ['PNG, 800 px wide', '24,873 bytes'],
-        ['SVG, any size', '2,061 bytes'],
+      ], table: { cap: 'One two-colour test logo, measured as PNG and SVG', cols: ['File', 'Size', 'Gzipped (web transfer)'], rows: [
+        ['PNG, 200 px wide', '7,741 bytes', '7,764 bytes'],
+        ['PNG, 400 px wide', '15,738 bytes', '15,639 bytes'],
+        ['PNG, 800 px wide', '31,071 bytes', '30,032 bytes'],
+        ['SVG, any size', '3,507 bytes', '1,086 bytes'],
       ] } },
       { h: 'Which format do you need?', list: [
         'Is it a photo or full of gradients? Keep PNG (or JPG/WebP).',
@@ -172,15 +174,15 @@ module.exports = {
         'No editor handy? Run the file through this site’s SVG optimizer instead: drop the SVG in, download the cleaned version, and compare the node count and the artwork side by side before you replace the original.',
         'Illustrator users: Object > Path > Simplify, and move the curve precision slider down in small steps while watching the node count it reports. Stop while corners still look like corners.',
       ] },
-      { h: 'Worked example: one wobbly path, simplified at three tolerances', p: [
-        'I built a test file to measure this properly: one circle outline on an 800-unit canvas, drawn the way a pixel-step trace draws it, with 720 nodes and a slight wobble. Then I simplified it at three tolerances. Tolerance here means how far, in canvas units, the simplified curve is allowed to drift from the original points. Bigger tolerance, fewer nodes, more drift.',
+      { h: 'Worked example: one wobbly path, simplified at three tolerances', downloads: [['Wobbly circle before, 720 nodes (9,956 bytes)','/examples/wobbly-circle-720-nodes.svg'],['Simplified at 2 units, 99 nodes (1,471 bytes)','/examples/wobbly-circle-simplified.svg']], p: [
+        'I built a test file to measure this properly: one circle outline on a 640-unit canvas, drawn the way a pixel-step trace draws it, with 720 nodes and a slight wobble. Then I simplified it at three tolerances. Tolerance here means how far, in canvas units, the simplified curve is allowed to drift from the original points. Bigger tolerance, fewer nodes, more drift.',
       ], table: { cap: 'One 720-node test path simplified at three tolerances, measured', cols: ['Tolerance', 'Nodes left', 'File size'], rows: [
-        ['None (as traced)', '720', '5,818 bytes'],
-        ['1 unit', '505', '4,109 bytes'],
-        ['2 units', '345', '2,833 bytes'],
-        ['4 units', '169', '1,428 bytes'],
+        ['None (as traced)', '720', '9,956 bytes'],
+        ['1 unit', '165', '2,376 bytes'],
+        ['2 units', '99', '1,471 bytes'],
+        ['4 units', '71', '1,091 bytes'],
       ] }, p2: [
-        'At 2 units the file is half the size and the circle still looks like the same circle at normal sizes. At 4 units it is a quarter of the size, and that is where you must check by eye: on a real logo, that much drift starts rounding corners and flattening tight curves. The right tolerance is the largest one where your sharpest feature still holds.',
+        'At 2 units the file is about a seventh of the size and the circle still looks like the same circle at normal sizes. At 4 units only 71 nodes are left, and that is where you must check by eye: on a real logo, that much drift starts rounding corners and flattening tight curves. The right tolerance is the largest one where your sharpest feature still holds.',
       ] },
       { h: 'Step 3: round the numbers, delete the dead weight', p: [
         'Coordinates like 123.456789 carry no visible meaning. Rounding path numbers to two decimal places shrinks the file without removing a single node, and an optimizer does it for you. While you are there, delete hidden layers, empty groups and shapes completely covered by others. That is byte cleanup rather than node reduction, and the file-size guide below covers it properly. This guide is about editability and cutting; that one is about bytes.',

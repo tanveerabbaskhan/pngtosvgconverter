@@ -206,7 +206,7 @@ const GUIDE_PATHS={convert:'guides/how-to-convert-png-to-svg',compare:'compare/p
   whiteBox:'guides/svg-white-box-background'};
 const GUIDE_HUES={convert:258,compare:172,nodes:140,logoSettings:258,cricutPrep:330,fileSize:200,transparent:172,photoLimits:24,blurrySvg:258,cricut5000:330,whiteBox:200};
 const GUIDE_PUBLISHED={logoSettings:'2026-12-26',cricutPrep:'2026-12-26',fileSize:'2026-12-26',transparent:'2026-12-26',photoLimits:'2026-12-26',blurrySvg:'2026-12-30',cricut5000:'2026-12-30',whiteBox:'2026-12-30'};
-function guideData(loc){try{const d=require('./guides/'+loc);return loc==='en'?Object.assign({},d,require('./guides/en-extra')):d}catch(e){return null}}
+function guideData(loc){try{const d=require('./guides/'+loc);if(loc!=='en')return d;const g=Object.assign({},d,require('./guides/en-extra'));const pres=require('./guides/en-presentation');for(const k of Object.keys(pres))if(g[k])g[k]=Object.assign({},g[k],pres[k]);return g}catch(e){return null}}
 const guideLocales=key=>LOCALES.map(l=>l.code).filter(c=>{const d=guideData(c);return d&&d[key]});
 const BYLINE={en:['By','Published','Updated'],hi:['लेखक','प्रकाशित','अद्यतन'],es:['Por','Publicado','Actualizado'],ru:['Автор','Опубликовано','Обновлено'],fr:['Par','Publié le','Mis à jour le'],de:['Von','Veröffentlicht','Aktualisiert'],it:['Di','Pubblicato','Aggiornato'],pt:['Por','Publicado','Atualizado'],ja:['著者','公開日','更新日'],ko:['작성','게시','업데이트'],ms:['Oleh','Diterbitkan','Dikemas kini'],pl:['Autor','Opublikowano','Zaktualizowano'],id:['Oleh','Diterbitkan','Diperbarui'],ar:['بقلم','نُشر في','حُدّث في'],bg:['От','Публикувано','Обновено'],tr:['Yazar','Yayınlandı','Güncellendi'],sv:['Av','Publicerad','Uppdaterad']};
 const AUTHOR_ROLE={en:'SEO specialist · builder of pngtosvgconverter.com',hi:'SEO विशेषज्ञ · pngtosvgconverter.com के निर्माता',es:'Especialista SEO · creador de pngtosvgconverter.com',ru:'SEO-специалист · создатель pngtosvgconverter.com',fr:'Spécialiste SEO · créateur de pngtosvgconverter.com',de:'SEO-Spezialist · Ersteller von pngtosvgconverter.com',it:'Specialista SEO · creatore di pngtosvgconverter.com',pt:'Especialista em SEO · criador do pngtosvgconverter.com',ja:'SEOスペシャリスト · pngtosvgconverter.com の開発者',ko:'SEO 전문가 · pngtosvgconverter.com 제작자',ms:'Pakar SEO · pembina pngtosvgconverter.com',pl:'Specjalista SEO · twórca pngtosvgconverter.com',id:'Spesialis SEO · pembuat pngtosvgconverter.com',ar:'أخصائي SEO · منشئ pngtosvgconverter.com',bg:'SEO специалист · създател на pngtosvgconverter.com',tr:'SEO uzmanı · pngtosvgconverter.com kurucusu',sv:'SEO-specialist · skapare av pngtosvgconverter.com'};
@@ -228,6 +228,10 @@ function guideBody(g,loc,key){
   const tbl=t=>'<div class="sx-tblwrap guide-table"><table class="sx-tbl"><caption>'+esc(t.cap)+'</caption><thead><tr>'+t.cols.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   const ids=g.sections.map((sec,i)=>slugify(sec.h,i));
   let h='<article class="guide-article">'+guideByline(key,loc);
+  if(g.shortAnswer)h+='<aside class="guide-short-answer"><p class="gsa-label">Short answer</p><ul>'+g.shortAnswer.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></aside>';
+  const symptomSec=g.symptomFromSection?g.sections.find(sec=>sec.h===g.symptomFromSection):null;
+  if(g.symptom)h+='<div class="guide-symptom">'+tbl(g.symptom)+'</div>';
+  else if(symptomSec&&symptomSec.table)h+='<div class="guide-symptom">'+tbl(symptomSec.table)+'</div>';
   if(g.sections.length>=3){
     h+='<nav class="guide-toc" aria-label="'+esc(T.nav.toc||'On this page')+'"><p>'+esc(T.nav.toc||'On this page')+'</p><ol>'+
       g.sections.map((sec,i)=>'<li><a href="#'+ids[i]+'">'+esc(sec.h)+'</a></li>').join('')+
@@ -239,12 +243,15 @@ function guideBody(g,loc,key){
     if(sec.callout)h+='<aside class="guide-callout"><p>'+esc(sec.callout)+'</p></aside>';
     if(sec.img)h+='<figure class="guide-figure"><img src="'+esc(sec.img.src)+'" alt="'+esc(sec.img.alt)+'" width="1200" height="630" loading="lazy">'+(sec.img.cap?'<figcaption>'+esc(sec.img.cap)+'</figcaption>':'')+'</figure>';
     if(sec.list)h+='<ul>'+sec.list.map(li=>'<li>'+esc(li)+'</li>').join('')+'</ul>';
-    if(sec.table)h+=tbl(sec.table);
+    if(sec.table&&!(symptomSec&&sec===symptomSec))h+=tbl(sec.table);
     for(const para of sec.p2||[])h+='<p>'+esc(para)+'</p>';
     if(sec.links)h+='<ul class="guide-related">'+sec.links.map(([label,path])=>'<li><a href="'+pre+path+'">'+esc(label)+'<span aria-hidden="true">→</span></a></li>').join('')+'</ul>';
+    if(sec.downloads)h+='<div class="guide-downloads"><p>Download the test files</p><ul>'+sec.downloads.map(([label,path])=>'<li><a href="'+esc(path)+'" download>'+esc(label)+'</a></li>').join('')+'</ul></div>';
   });
+  if(g.checklist)h+='<section class="guide-checklist"><h2>Final checklist</h2><ul>'+g.checklist.map(x=>'<li><label><input type="checkbox"> <span>'+esc(x)+'</span></label></li>').join('')+'</ul></section>';
   h+='<div class="guide-cta"><p>'+esc(g.cta.label)+'</p><a class="btn primary lg" href="'+pre+g.cta.path+'">'+esc(g.cta.label)+'</a></div>';
   h+='<h2 id="faq">FAQ</h2><div class="guide-faq">'+g.faq.map(([q,a])=>'<details class="sx-q"><summary><h3>'+esc(q)+'</h3></summary><div class="sx-a"><p>'+esc(a)+'</p></div></details>').join('')+'</div>';
+  if(g.sources)h+='<section class="guide-sources"><h2>Sources</h2><ul>'+g.sources.map(([label,url])=>'<li><a href="'+esc(url)+'" rel="noopener" target="_blank">'+esc(label)+'</a></li>').join('')+'</ul><p>Checked 30 December 2026.</p></section>';
   const relTitle=loc==='en'?'Keep reading':(T.nav.guides||'Guides');
   h+='<h2>'+esc(relTitle)+'</h2><ul class="guide-related">'+g.related.map(([label,path])=>'<li><a href="'+pre+path+'">'+esc(label)+'<span aria-hidden="true">→</span></a></li>').join('')+'</ul>';
   h+='</article>';

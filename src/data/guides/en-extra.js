@@ -22,11 +22,11 @@ module.exports = {
         ['Mascot or illustrated logo', '12–20', 'Small facial details disappearing first'],
         ['Gradient or metallic-effect logo', 'Trace will band', 'Consider redrawing with a real SVG gradient'],
       ] } },
-      { h: 'Worked example: one test logo, measured', p: [
-        'I drew a two-colour test logo, a ring, a triangle and the word NORTHWIND, as a 1600 by 500 pixel PNG (20,761 bytes), then traced it with a small test script at two colour counts. Asking for 24 colours built fringe layers out of the edge blending. Asking for 4, the real palette plus room for the edges, kept the same 14 paths with a fraction of the nodes.',
+      { h: 'Worked example: one test logo, measured', downloads: [['Test logo PNG, 1600 by 500 (20,479 bytes)','/examples/test-logo.png'],['Traced at 4 colours (3,507 bytes)','/examples/test-logo-traced-4-colours.svg'],['Traced at 24 colours (13,118 bytes)','/examples/test-logo-traced-24-colours.svg']], p: [
+        'I drew a two-colour test logo, a ring, a triangle and the word NORTHWIND, as a 1600 by 500 pixel PNG (20,479 bytes), then traced it with a small test script at two colour counts. Asking for 24 colours built fringe layers out of the edge blending. Asking for 4, the real palette plus room for the edges, kept it to 15 paths with a fraction of the nodes.',
       ], table: { cap: 'Two-colour test logo traced at two colour counts, measured', cols: ['Colours asked for', 'Paths', 'Nodes', 'File size'], rows: [
-        ['24', '14', '2,680', '22,131 bytes'],
-        ['4', '14', '196', '2,061 bytes'],
+        ['24', '37', '913', '13,118 bytes'],
+        ['4', '15', '220', '3,507 bytes'],
       ] }, p2: [
         'Your logo won’t land on these exact numbers, but the shape of the result is reliable: colour count is the setting that decides whether you get a clean mark or a clean mark wrapped in grey rings.',
       ] },
@@ -115,6 +115,11 @@ module.exports = {
         'Decide the finished physical size first, the width on the shirt, mug or sign, and set it deliberately. SVG files carry their own dimensions, and design software doesn’t always interpret them the way the exporting tool meant, so a design can arrive at a fraction or a multiple of the intended size. After importing, read the size the software reports and resize to your target before cutting; 1 inch is 25.4 mm if you are converting between a pattern and your mat markings.',
         'Remember the material limits too: the cut area is smaller than the mat, and wider than 12 inches means tiling, a larger mat, or a different machine. Scaling a design up also scales its thinnest lines, which sometimes rescues detail that was unweedable at the original size.',
         'The classic wrong-size import has a specific cause: dots per inch. SVG sizes are often written assuming 96 DPI, the web standard, while some tools read them at 72 DPI, the old print standard. A design meant to be 4 inches wide can arrive at 3 inches, exactly 72/96 = 0.75 of the intended size. If your import looks like a clean three-quarter scale, that is the bug. The fix is to scale it back up to 133.3% (96/72), or simply type the finished width you want into the size field and let the height follow. Typing the real width is the habit that ends this problem for good.',
+      ] },
+      { h: 'Mirror iron-on, add a weeding box, unzip first', list: [
+        'Mirror heat-transfer vinyl: iron-on designs are cut in reverse and flipped onto the fabric, so mirror the design before sending it to the machine. Design Space offers a Mirror toggle on the mat screen for iron-on material. Text is the giveaway: if it reads correctly on the mat preview, it will read backwards on the shirt.',
+        'Add a weeding box around fine detail: draw a rectangle around the design, a few millimetres clear of the artwork, and cut it with the design. Weeding then starts from a clean edge and the waste comes away in sections instead of one sheet dragging across tiny pieces. Delete the box from the file afterwards if you reuse the design at another size.',
+        'Unzip downloads before uploading: purchased and free cut files usually arrive as a ZIP containing the SVG, a DXF, a PNG preview and sometimes a licence note. Design Space and Silhouette Studio will not open the ZIP itself. Extract it, then upload the .svg file, not the preview PNG, which would need tracing all over again.',
       ] },
       { h: 'Run a test cut first, plus the Silhouette Basic exception', p: [
         'Always run a small test cut on scrap of the actual material, ideally including the finest detail in the design, not just a calibration square. Blade pressure, material batch and mat grip all vary, and a two-minute test is the difference between adjusting a setting and wasting a full sheet. Weed the test piece completely, that’s where you learn whether the detail survives.',
@@ -296,14 +301,14 @@ module.exports = {
         'When a gradient is forced into a handful of flat colours, it breaks into visible steps called bands. In a sky or a studio backdrop, banding reads as a printing error. Across a whole image with a deliberate palette, the same effect is posterization, the screen-print, pop-art look, and it can be genuinely attractive. The difference is intent and consistency: bands that follow the forms of the subject look designed; bands that slice across a face at random don’t.',
         'Faces are the hardest test. Skin is a subtle gradient with almost no hard edges, so banding lands as contour lines across cheeks and foreheads, and small colour shifts around eyes and lips get exaggerated. Portraits traced at low colour counts often look sunburned or bruised. If the photo is a person and the result must flatter them, tracing is usually the wrong process.',
       ] },
-      { h: 'Colour count decides the result, measured', p: [
-        'I built a test image to put numbers on this: an 800 by 600 gradient scene, sky, sun and hills with a little texture noise, saved as a 63,513-byte JPG. Then I traced it with a test script at three colour counts and counted the paths and bytes each time.',
+      { h: 'Colour count decides the result, measured', downloads: [['Test image JPG, 800 by 600 (62,252 bytes)','/examples/test-photo.jpg'],['Traced at 8 colours (49,305 bytes)','/examples/test-photo-traced-8-colours.svg'],['Traced at 24 colours (148,982 bytes)','/examples/test-photo-traced-24-colours.svg'],['Traced at 48 colours (265,687 bytes)','/examples/test-photo-traced-48-colours.svg']], p: [
+        'I built a test image to put numbers on this: an 800 by 600 gradient scene, sky, sun and hills with a little texture noise, saved as a 62,252-byte JPG. Then I traced it with a test script at three colour counts and counted the paths and bytes each time.',
       ], table: { cap: 'One gradient test image traced at three colour counts, measured', cols: ['Colours', 'Paths', 'Nodes', 'SVG size', 'Looks like'], rows: [
-        ['8', '693', '5,772', '64,622 bytes', 'Bold poster; detail mostly gone'],
-        ['24', '1,616', '11,724', '136,161 bytes', 'Illustration style; subject readable'],
-        ['48', '2,186', '16,186', '186,786 bytes', 'Detailed posterised photo; banding still visible'],
+        ['8', '290', '3,019', '49,305 bytes', 'Bold poster; detail mostly gone'],
+        ['24', '907', '9,036', '148,982 bytes', 'Illustration style; subject readable'],
+        ['48', '1,672', '15,886', '265,687 bytes', 'Detailed posterised photo; banding still visible'],
       ] }, p2: [
-        'Read that table against the 63,513-byte JPG it came from. Even the 8-colour trace is slightly bigger than the photo, and the 48-colour version is nearly three times the size while still showing bands. That is the trap at the top end: more colours buy diminishing resemblance at rapidly growing file size, and the banding never fully leaves because flat regions are all a trace can make. The sweet spot for most creative uses is the illustration range, where the result stops pretending to be a photo and starts looking like artwork.',
+        'Read that table against the 62,252-byte JPG it came from. The 8-colour poster trace is smaller than the photo, which is the one honest win. By 24 colours the SVG is well over twice the photo size, and the 48-colour version is more than four times the size while still showing bands. That is the trap at the top end: more colours buy diminishing resemblance at rapidly growing file size, and the banding never fully leaves because flat regions are all a trace can make. The sweet spot for most creative uses is the illustration range, where the result stops pretending to be a photo and starts looking like artwork.',
       ] },
       { h: 'Gradients, texture and detail that won’t survive', list: [
         'Smooth gradients, skies, walls, studio backdrops, band first and worst, because there’s no texture to hide the steps.',
@@ -334,7 +339,7 @@ module.exports = {
       ['Can a photo be converted to a true vector?', 'It can be traced into vector shapes, but the result is a flat-colour interpretation, not a scalable photograph. Gradients band, fine detail is discarded, and enlarging shows bigger bands rather than more detail.'],
       ['Why does my traced photo have stripes across the sky?', 'That is banding: a smooth gradient forced into a few flat colours. More colours make the bands thinner but never remove them. A photo with texture or a busier sky hides the effect better.'],
       ['How many colours should I use for a photo trace?', 'For a poster or illustration look, 12–24. Below that you get stencil art; above 32 the file grows fast while still looking banded. Match the count to the style you actually want.'],
-      ['Why is the SVG larger than the original photo?', 'Thousands of traced regions mean thousands of paths, each stored as text coordinates. In my test, a 63,513-byte JPG became a 186,786-byte SVG at 48 colours. Photographic detail is exactly what raster compression handles well and vector shapes handle badly.'],
+      ['Why is the SVG larger than the original photo?', 'Thousands of traced regions mean thousands of paths, each stored as text coordinates. In my test, a 62,252-byte JPG became a 265,687-byte SVG at 48 colours. Photographic detail is exactly what raster compression handles well and vector shapes handle badly.'],
       ['What photos trace best?', 'Bold subjects, strong contrast, clear separation from the background, minimal fine texture. Silhouettes, architecture and graphic landscapes work; soft portraits and busy scenes struggle.'],
     ],
     related: [
@@ -437,7 +442,7 @@ module.exports = {
         'If the count is far below 5,000 and upload still fails, the problem is something else: an embedded raster image, unsupported features, or a design larger than the mat. Don’t attack a healthy file with aggressive simplification.',
       ] },
       { h: 'The fix order that saves the design', p: [
-        'Work on a copy, and go in this order, because each step removes geometry you don’t need before touching geometry you do. First, delete what the job never cuts: hidden layers, alternate versions, off-canvas experiments, duplicates, and specks too small to survive weeding at the finished size. This alone often drops the count by most of its excess without moving a single visible edge. Second, merge overlapping shapes of the same colour into one path, union in Inkscape, unite in Illustrator, because stacked pieces that cut as one shape don’t need separate outlines.',
+        'Work on a copy, and go in this order, because each step removes geometry you don’t need before touching geometry you do. First, delete what the job never cuts: hidden layers, alternate versions, off-canvas experiments, duplicates, and specks too small to survive weeding at the finished size. This alone often drops the count by most of its excess without moving a single visible edge. Second, merge overlapping shapes of the same colour into one path, union in Inkscape, unite in Illustrator, because stacked pieces that cut as one shape don’t need separate outlines. Separate pieces of one colour that never touch can be combined into a single compound path instead: select them in Inkscape and use Path > Combine. The pieces stay separate on the mat but count as one path. Grouping is not combining: 5,100 paths inside one group are still 5,100 paths.',
         'Third, if you still have the original PNG, retrace it with cut-friendly settings instead of repairing the noisy file: fewer colours (the number of vinyl colours you’ll actually cut), stronger speck removal, lower detail. A clean retrace lands far under the limit and usually cuts better than the repaired version. Fourth, simplify paths only if nodes are the issue, understand that simplification smooths points inside paths; it doesn’t reduce the path count, which is why it so often changes nothing for this error. Last resort: split the design across two uploads and reassemble on the canvas. Clumsy, but it works when a design genuinely needs the detail.',
       ] },
       { h: 'Blurry Design Space uploads and lost thin lines', p: [
