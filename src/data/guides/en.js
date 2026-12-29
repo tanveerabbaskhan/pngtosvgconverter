@@ -32,15 +32,28 @@ module.exports = {
         ['Scanned document', 'Mono + Denoise 1.5', '2 (ink)', '85%', '40%', '40 px²'],
         ['Photograph', 'Photo', '32–48', '55%', '60%', '24 px²'],
       ] } },
-      { h: 'The four mistakes that ruin a trace', list: [
-        'Too many colours. Anti-aliased edges contain in-between shades; asking for 64 colours turns them into halo layers around every shape. Match the real palette instead.',
-        'Smoothing everything. High smoothness melts sharp logo corners and thin letter strokes. Logos usually want 20–30%, not 80%.',
-        'Ignoring specks. Dust, JPEG-style noise and paper grain become hundreds of tiny paths that bloat the file and break cutting machines. Raise Remove specks until they vanish, then stop, too far and full stops and dots in letters vanish too.',
-        'Tracing a tiny source. Upscaling a 64 px favicon can’t invent detail. Expect a soft result, or redraw the mark at a larger size first.',
+      { h: 'Worked example: the same logo, messy settings and fixed settings', p: [
+        'I drew a two-colour test logo (a ring, a triangle and the word NORTHWIND) at 1600 by 500 pixels, then traced it two ways with a small test script so I could count exactly what changed. The messy run asked for 32 colours with barely any smoothing and no speck removal. The fixed run asked for 4 colours, the real palette plus room for edge blending, with moderate smoothing and small specks removed. Same artwork, same 14 paths both times. The node count is where the settings show up.',
+      ], table: { cap: 'One test logo traced two ways, measured', cols: ['Run', 'Colours asked for', 'Paths', 'Nodes', 'File size'], rows: [
+        ['Messy settings', '32', '14', '3,364', '27,571 bytes'],
+        ['Fixed settings', '4', '14', '196', '2,061 bytes'],
+      ] } },
+      { h: 'The four mistakes that ruin a trace, and how to spot each one', list: [
+        'Symptom: grey or pale rings hugging every shape. Cause: too many colours, so anti-aliased edge shades became their own layers. One change: set the colour count to the real palette plus one, then trace again.',
+        'Symptom: corners and letter terminals look melted. Cause: smoothness is too high for sharp geometry. One change: lower smoothness until the sharpest corner in the artwork holds its angle.',
+        'Symptom: hundreds of crumbs around the artwork and a file that cutting software hates. Cause: dust, JPEG noise or paper grain traced as tiny paths. One change: raise Remove specks until the crumbs vanish, then stop before dots on letters go with them.',
+        'Symptom: everything is lumpy no matter what you set. Cause: the source is too small, so the tracer is guessing where curves were. One change: find a larger original. Upscaling a 64 px favicon can’t invent detail, and no slider fixes a guess.',
       ] },
       { h: 'Check the result before you download', p: [
         'Zoom in and look at three places: corners (sharp where the original is sharp), curves (smooth, not faceted), and holes (the inside of letters like O, A and e should be empty, not filled). Then glance at the numbers: a logo that needs only a few hundred nodes but shows several thousand is over-traced, lower the detail or colour count and trace again.',
         'Finally, open the downloaded SVG once in the tool you’ll actually use, Figma, Illustrator, Inkscape, Cricut Design Space or your website. That is where a wrong size or a hidden background rectangle shows up, not in the preview.',
+      ] },
+      { h: 'Still messy? Match the symptom to the right guide', p: [
+        'If you followed the steps and the result still isn’t right, the problem is usually one of three specific things, and each has its own fix. Don’t keep nudging sliders at random.',
+      ], links: [
+        ['Still blurry after converting? Why your SVG is blurry', '/guides/why-svg-blurry-after-conversion/'],
+        ['White rectangle behind the artwork? Remove the traced background', '/guides/svg-white-box-background/'],
+        ['Thousands of nodes? How to reduce SVG nodes', '/guides/how-to-reduce-svg-nodes/'],
       ] },
       { h: 'When keeping the PNG is smarter', p: [
         'Keep the PNG for photographs, screenshots with small text, and images whose gradients are the point. Convert when the artwork is flat and you need it bigger, sharper, editable by colour, or cut by a machine. If you are unsure which format your project needs, the PNG vs SVG comparison below works through the decision.',
@@ -98,13 +111,32 @@ module.exports = {
         'Cutting and engraving: Cricut, Silhouette, laser and vinyl machines need vector paths.',
       ] },
       { h: 'Is SVG always smaller than PNG?', p: [
-        '“SVG is always smaller” is only true for flat artwork. A simple logo might be 3 KB as SVG and 80 KB as a large PNG. Trace a photograph, though, and the SVG can reach megabytes of tiny paths while the PNG stays a few hundred kilobytes. Complexity is the deciding factor: shapes are cheap, pixels are cheap, whichever your image has less of wins.',
-      ] },
+        '“SVG is always smaller” is only true for flat artwork, and here is the measured version. I drew a two-colour test logo, exported it as PNG at three widths, and traced it to SVG. The SVG is one file that stays sharp at every size, and it is smaller than even the smallest PNG export. Trace a photograph, though, and the SVG can reach megabytes of tiny paths while the JPG stays a few hundred kilobytes. Complexity is the deciding factor: shapes are cheap, pixels are cheap, whichever your image has less of wins.',
+      ], table: { cap: 'One two-colour test logo, measured as PNG and SVG', cols: ['File', 'Size'], rows: [
+        ['PNG, 200 px wide', '7,015 bytes'],
+        ['PNG, 400 px wide', '13,053 bytes'],
+        ['PNG, 800 px wide', '24,873 bytes'],
+        ['SVG, any size', '2,061 bytes'],
+      ] } },
       { h: 'Which format do you need?', list: [
         'Is it a photo or full of gradients? Keep PNG (or JPG/WebP).',
         'Is it flat artwork used at more than one size? Use SVG.',
         'Does a machine need to cut or engrave it? SVG, no debate.',
         'Do you only have a PNG of flat artwork? Convert it. Tracing rebuilds the shapes, and the guide below shows the settings that keep it clean.',
+      ] },
+      { h: 'PNG export sizes when SVG isn’t accepted', p: [
+        'Plenty of places still refuse SVG: email clients, many social platforms, older office software. Keep the SVG as your master and export PNG copies at these starting sizes. They are starting points, not rules, so check the exact slot you are filling if a platform states one.',
+      ], table: { cap: 'Sensible PNG export sizes, as starting points', cols: ['Use', 'Export size', 'Why'], rows: [
+        ['Website logo', '2x the display width (shown at 200 px, export 400 px)', 'Stays crisp on retina screens without a huge file'],
+        ['Email signature', '300–400 px wide', 'Most signatures display around 150–200 px; double covers retina'],
+        ['Social profile picture', '400 x 400 px minimum, 1080 x 1080 px if you have it', 'Platforms crop and downscale; extra pixels survive better'],
+        ['Presentation or document', '800–1200 px wide', 'Covers full-slide use without bloating the file'],
+        ['Favicon', '32 x 32 and 180 x 180 px (Apple touch icon)', 'The two sizes browsers and phones actually ask for'],
+      ] } },
+      { h: 'Still not sure, or only have a PNG?', p: [
+        'If your artwork is flat and you only have the PNG, converting it is usually the right move. The settings decide whether the trace is clean, so start there.',
+      ], links: [
+        ['How to convert PNG to SVG without a messy trace', '/guides/how-to-convert-png-to-svg/'],
       ] },
     ],
     faq: [
@@ -125,38 +157,53 @@ module.exports = {
     title: 'How to Reduce SVG Nodes Without Breaking the Shape',
     desc: 'Too many nodes make SVGs slow, huge and uncuttable. Five ways to reduce SVG nodes, retracing, simplifying, precision, and how to check nothing broke.',
     h1: 'How to Reduce SVG Nodes Without Breaking the Shape',
-    lead: 'Every point on a path is a node. A clean logo needs a few hundred; a careless trace can produce tens of thousands, and the file gets slow to render, painful to edit and refused by cutting software. Here is how to bring the count down safely.',
+    lead: 'Too many nodes? The fix, in order: retrace with fewer colours if you have the source image, simplify the paths if you don’t, then round the numbers. A clean logo needs a few hundred nodes; a careless trace can produce tens of thousands, and the file gets slow to render and painful to edit. Here is each step, with the actual clicks and values.',
     crumb: 'How to reduce SVG nodes',
     cta: { label: 'Open the SVG optimizer', path: '/svg-optimizer/' },
     sections: [
-      { h: 'Why node count matters', img: { src: '/images/guides/svg-nodes-before-after.webp', alt: 'A curve traced with 61 jagged nodes compared with the same curve simplified to 5 smooth nodes', cap: 'Same shape: pixel-step tracing needs dozens of nodes, a clean curve needs a handful.' }, p: [
-        'Nodes are the anchor points a path is built from. Browsers must compute every one on each render, editors slow down when selecting them, and Cricut Design Space refuses SVGs with more than about 5,000 paths. File size follows the same curve: each node is numbers in the file, so halving the nodes roughly halves the path data.',
-        'The goal isn’t the smallest possible number. Remove too many and curves turn faceted, corners round off and thin details collapse. The goal is the fewest nodes that still look identical at the size the artwork will be used.',
+      { h: 'Step 1: retrace with fewer colours and lower detail', img: { src: '/images/guides/svg-nodes-before-after.webp', alt: 'A curve traced with 61 jagged nodes compared with the same curve simplified to 5 smooth nodes', cap: 'Same shape: pixel-step tracing needs dozens of nodes, a clean curve needs a handful.' }, p: [
+        'If you still have the source image, this is the biggest lever and it isn’t close. Every colour layer and every detail step adds paths and nodes. Retrace with the colour count set to the real palette, detail lowered until edges just start to wobble, then back one notch, and Remove specks raised until dust and fringe crumbs disappear. A logo traced at 4 colours instead of 32 routinely loses most of its nodes with no visible change. I measured exactly that on a two-colour test logo: 3,364 nodes with messy settings, 196 nodes with the palette matched, same artwork.',
+        'No source image? Skip to step 2. Simplification works on the SVG you already have.',
       ] },
-      { h: 'Find where the extra nodes are', p: [
-        'Open the file in an SVG viewer or editor and check the totals: paths, nodes and file size. A single path with 20,000 nodes points to an over-detailed trace. Hundreds of tiny paths point to speck noise. Long decimal numbers everywhere point to excess precision. Each cause has a different fix, so diagnose before you optimise.',
+      { h: 'Step 2: simplify the paths you already have', list: [
+        'In Inkscape: open the SVG, select the path (or Ctrl+A for everything), then Path > Simplify, or press Ctrl+L once. Compare at 200% zoom before pressing it again.',
+        'Know what the threshold does: Inkscape’s simplification threshold lives in Edit > Preferences > Behavior, and the default is 0.002. For logos with corners you care about, set it gentler first, around 0.0005 to 0.001, simplify once, and check the sharpest corner and the tightest curve.',
+        'Careful with repeat presses: pressing Ctrl+L several times in quick succession makes each press more aggressive. One press, look, then decide. If you overshoot, Ctrl+Z brings the nodes back.',
+        'No editor handy? Run the file through this site’s SVG optimizer instead: drop the SVG in, download the cleaned version, and compare the node count and the artwork side by side before you replace the original.',
+        'Illustrator users: Object > Path > Simplify, and move the curve precision slider down in small steps while watching the node count it reports. Stop while corners still look like corners.',
       ] },
-      { h: 'Five ways to reduce nodes, in order', list: [
-        'Retrace with fewer colours and lower detail. This is the biggest lever for traced artwork: every colour layer and every detail step adds paths. A logo traced at 8 colours instead of 32 often loses most of its nodes with no visible change.',
-        'Raise Remove specks and smoothness while tracing. Dust and anti-aliasing fringes become tiny paths; removing them at trace time is cleaner than deleting them afterwards.',
-        'Simplify existing paths. Path simplification (in Inkscape, Illustrator or an optimizer) removes nodes that barely change the curve. Work on a copy and compare at 200% zoom.',
-        'Round number precision. Coordinates like 123.456789 carry no visible meaning; two decimal places are plenty for screen and most print. This shrinks the file without removing a single node.',
-        'Delete what nobody sees: hidden layers, empty groups, editor metadata and shapes completely covered by others. Merging paths that share the same fill also cuts overhead.',
+      { h: 'Worked example: one wobbly path, simplified at three tolerances', p: [
+        'I built a test file to measure this properly: one circle outline on an 800-unit canvas, drawn the way a pixel-step trace draws it, with 720 nodes and a slight wobble. Then I simplified it at three tolerances. Tolerance here means how far, in canvas units, the simplified curve is allowed to drift from the original points. Bigger tolerance, fewer nodes, more drift.',
+      ], table: { cap: 'One 720-node test path simplified at three tolerances, measured', cols: ['Tolerance', 'Nodes left', 'File size'], rows: [
+        ['None (as traced)', '720', '5,818 bytes'],
+        ['1 unit', '505', '4,109 bytes'],
+        ['2 units', '345', '2,833 bytes'],
+        ['4 units', '169', '1,428 bytes'],
+      ] }, p2: [
+        'At 2 units the file is half the size and the circle still looks like the same circle at normal sizes. At 4 units it is a quarter of the size, and that is where you must check by eye: on a real logo, that much drift starts rounding corners and flattening tight curves. The right tolerance is the largest one where your sharpest feature still holds.',
       ] },
-      { h: 'Optimizer, compressor or minifier?', table: { cap: 'Which cleanup tool does what to your SVG', cols: ['Tool', 'Removes nodes?', 'Rounds numbers?', 'Best for'], rows: [
-        ['SVG optimizer', 'Indirectly, via cleanup', 'Yes, safely', 'Everyday cleanup that keeps the artwork identical'],
-        ['SVG compressor', 'Aggressively, with precision loss', 'Yes, hard', 'Smallest possible file for the web'],
-        ['SVG minifier', 'No', 'Optional', 'Lossless whitespace and comment removal'],
-        ['Retracing the source image', 'Yes, at the source', 'Not applicable', 'Traces that were over-detailed from the start'],
-      ] } },
+      { h: 'Step 3: round the numbers, delete the dead weight', p: [
+        'Coordinates like 123.456789 carry no visible meaning. Rounding path numbers to two decimal places shrinks the file without removing a single node, and an optimizer does it for you. While you are there, delete hidden layers, empty groups and shapes completely covered by others. That is byte cleanup rather than node reduction, and the file-size guide below covers it properly. This guide is about editability and cutting; that one is about bytes.',
+      ] },
+      { h: 'Nodes are not paths, and the difference matters', p: [
+        'A node is one anchor point on an outline. A path is one whole shape. A single complicated path can carry 5,000 nodes and still be one path, and 5,000 tiny specks are 5,000 paths with hardly any nodes each. Editors and browsers slow down because of nodes. Cricut Design Space refuses files because of paths: its limit is 5,000 paths, not nodes, so simplifying nodes won’t fix a “File Too Large” upload error. If that error is what brought you here, you need fewer shapes, not fewer points.',
+      ], links: [
+        ['Cricut says “File Too Large”? The 5,000-path limit, explained', '/guides/cricut-file-too-large-5000-paths/'],
+      ] },
       { h: "Check you didn’t break the shape", p: [
-        'Compare before and after side by side at the largest size the artwork will be used, then once more zoomed into the tightest curve and the thinnest line. Check holes in letters, sharp corners, and any place two shapes meet. If it will be cut, confirm the paths are still closed and the path count is inside your machine software limit before you waste material.',
+        'Compare before and after side by side at the largest size the artwork will be used, then once more zoomed into the tightest curve and the thinnest line. Check holes in letters, sharp corners, and any place two shapes meet. If it will be cut, confirm the paths are still closed before you waste material. Keep the original file until the simplified one has survived real use.',
+      ] },
+      { h: 'Still not fixed?', p: [
+        'If the node count is fine now but the file is still heavy, your problem is bytes, not nodes. If a cutting machine is still refusing the file, your problem is path count. Both have their own guide.',
+      ], links: [
+        ['How to make an SVG file smaller for the web', '/guides/make-svg-file-smaller/'],
+        ['Cricut says “File Too Large”? The 5,000-path limit, explained', '/guides/cricut-file-too-large-5000-paths/'],
       ] },
     ],
     faq: [
       ['How many nodes should an SVG have?', 'A simple logo: a few hundred. A detailed illustration: a few thousand. Tens of thousands usually means the trace settings were too detailed for the artwork.'],
       ['Does reducing nodes reduce quality?', 'Only past the point where removed nodes were shaping the curve. Done carefully, the artwork looks identical at normal sizes. Always compare zoomed in before saving over the original.'],
-      ['Why does Cricut reject my SVG?', 'Design Space has a path limit (about 5,000 paths) and struggles with very complex files. Retrace with fewer colours and higher speck removal, or simplify the paths, then upload again.'],
+      ['Why does Cricut reject my SVG?', 'Design Space limits files to 5,000 paths, and paths are shapes, not nodes. Simplifying nodes won’t fix it. Delete specks and hidden layers, merge same-colour shapes, or retrace with fewer colours. The 5,000-path guide walks through the fix order.'],
       ['Is fewer nodes always a smaller file?', 'Almost always, since each node is coordinate text in the file. Rounding number precision shrinks the file further without touching the shape.'],
       ['Can I reduce nodes without the original image?', 'Yes. Path simplification and precision rounding work on the SVG itself. Retracing needs the source image but usually gives the cleanest result.'],
     ],

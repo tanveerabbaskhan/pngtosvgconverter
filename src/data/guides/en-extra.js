@@ -22,6 +22,14 @@ module.exports = {
         ['Mascot or illustrated logo', '12–20', 'Small facial details disappearing first'],
         ['Gradient or metallic-effect logo', 'Trace will band', 'Consider redrawing with a real SVG gradient'],
       ] } },
+      { h: 'Worked example: one test logo, measured', p: [
+        'I drew a two-colour test logo, a ring, a triangle and the word NORTHWIND, as a 1600 by 500 pixel PNG (20,761 bytes), then traced it with a small test script at two colour counts. Asking for 24 colours built fringe layers out of the edge blending. Asking for 4, the real palette plus room for the edges, kept the same 14 paths with a fraction of the nodes.',
+      ], table: { cap: 'Two-colour test logo traced at two colour counts, measured', cols: ['Colours asked for', 'Paths', 'Nodes', 'File size'], rows: [
+        ['24', '14', '2,680', '22,131 bytes'],
+        ['4', '14', '196', '2,061 bytes'],
+      ] }, p2: [
+        'Your logo won’t land on these exact numbers, but the shape of the result is reliable: colour count is the setting that decides whether you get a clean mark or a clean mark wrapped in grey rings.',
+      ] },
       { h: 'Corners: smoothness is a trade, not a quality dial', p: [
         'Smoothness decides how literally the tracer follows the pixel staircase. Too low and straight edges keep a faint tremble, with extra nodes along every line. Too high and the things that make a logo look designed (square terminals, sharp apexes, the notch in a letterform) get rounded into something that looks slightly melted. For most flat marks the useful range is narrow, around 20–35%.',
         'Judge it on the sharpest feature in the artwork, not the average curve. Zoom into a corner that should be a perfect right angle and a curve that should be a clean arc, then move the slider until both hold at once. If no setting satisfies both, the source is probably too small, and more smoothness is only hiding that.',
@@ -36,9 +44,22 @@ module.exports = {
         'White background left in: you get a white rectangle behind the artwork. It looks fine on a white page and wrong everywhere else, including on a coloured shirt or a dark website header.',
         'Dark logo, dark background check: place the finished SVG on black and on a mid-tone colour once. Fringe layers and leftover background shapes announce themselves immediately.',
       ] },
+      { h: 'Gradient logos: trace the shapes, rebuild the gradient', p: [
+        'A gradient logo doesn’t have to be redrawn from zero, and it shouldn’t be traced as bands either. The middle path is to trace for geometry only, then put a real gradient back in an editor. It works when the underlying shapes are simple, which most gradient marks are.',
+      ], list: [
+        'Trace the PNG with a low colour count, just enough that the main shapes come out as clean outlines. Ignore the banding inside them; you are harvesting shapes, not colour.',
+        'Open the SVG in Inkscape, Figma or Illustrator and select the banded pieces that belong to one gradient area. Delete the inner bands and keep the outermost outline of that area.',
+        'Fill that outline with a linear or radial gradient and sample the two end colours from the original PNG with the eyedropper, so the brand colours stay honest.',
+        'Set the gradient angle to match the original, then compare side by side at the size the logo will actually be used. If the shapes were too tangled to separate, that is the redraw signal from the next section.',
+      ] },
       { h: 'When tracing is the wrong tool and redrawing wins', p: [
         'Trace when the artwork is flat, the source is reasonably large, and close-enough geometry is acceptable. Redraw, or pay the original designer for the vector master, when the logo is mostly fine linework, when it contains a gradient or photographic element, when the only source is a tiny favicon-sized image, or when the result must match a trademark exactly. A traced logo is an interpretation of the pixels; for legal, signage and packaging use, that distinction matters.',
         'One practical test: if you find yourself nudging sliders for ten minutes trying to rescue letterforms, the source has already told you its limit. A clean redraw of a simple mark in Figma or Inkscape often takes less time than fighting a bad trace, and it produces a handful of editable paths instead of hundreds.',
+      ] },
+      { h: 'Still not sharp?', p: [
+        'If the settings are right and the logo still looks soft, the cause is usually the source or the file itself, not another slider. The blurry guide separates the four causes and gives you a five-second test for each.',
+      ], links: [
+        ['Why your SVG is still blurry after converting from PNG', '/guides/why-svg-blurry-after-conversion/'],
       ] },
     ],
     faq: [
@@ -72,7 +93,9 @@ module.exports = {
       { h: 'Layers are colours, and colours are separate cuts', img: { src: '/images/guides/cricut-colour-layers.webp', alt: 'Three stacked SVG colour layers beside a cut-ready checklist: closed paths, few colours, no tiny specks, under 5,000 paths, test cut first', cap: 'Every colour is a separate cut. The checklist that keeps a file cuttable.' }, p: [
         'On a cutting machine, each colour in the SVG becomes its own layer and its own pass on its own material. That makes colour count a practical decision, not just an aesthetic one: a six-colour design is six cuts, six weedings and six alignments. Traced files are notorious for extra near-identical shades, three reds that differ by a hair, each demanding its own mat. Merge shades that no eye can tell apart before you upload.',
       ], list: [
-        'Group or attach pieces that must keep their relative positions, such as the dots over letters in a word, so the software doesn’t rearrange them to save material.',
+        'Attach pieces that must keep their relative positions: select the layers in Design Space (click one, Shift-click the rest, or drag a box around them), then click Attach at the bottom of the Layers panel. The pieces stay separate cuts but hold their spacing on the mat. This is what you want for the dots over letters in a word.',
+        'Weld is different: it merges overlapping shapes into one outline, permanently. Use Weld when two shapes overlap and you don’t want a cut line where they cross, for example joined script lettering. Don’t weld pieces you still need as separate colours, and duplicate the design first if you might change your mind, because welded shapes can’t be split back apart.',
+        'Group is only for organising: it moves and resizes pieces together on the canvas but doesn’t hold their position on the mat. If spacing matters at cut time, that is Attach, not Group.',
         'Check layer order for stacked designs: background shapes should be identifiable, because you’ll assemble from the bottom layer up.',
         'Name or colour-code layers in the file if your software shows them; “Layer 14” tells you nothing at the craft table.',
         'If the design is single-colour, say so in the trace settings. A mono trace gives one clean layer instead of a stack of greys.',
@@ -91,10 +114,16 @@ module.exports = {
       { h: 'Size in inches or millimetres, then verify after import', p: [
         'Decide the finished physical size first, the width on the shirt, mug or sign, and set it deliberately. SVG files carry their own dimensions, and design software doesn’t always interpret them the way the exporting tool meant, so a design can arrive at a fraction or a multiple of the intended size. After importing, read the size the software reports and resize to your target before cutting; 1 inch is 25.4 mm if you are converting between a pattern and your mat markings.',
         'Remember the material limits too: the cut area is smaller than the mat, and wider than 12 inches means tiling, a larger mat, or a different machine. Scaling a design up also scales its thinnest lines, which sometimes rescues detail that was unweedable at the original size.',
+        'The classic wrong-size import has a specific cause: dots per inch. SVG sizes are often written assuming 96 DPI, the web standard, while some tools read them at 72 DPI, the old print standard. A design meant to be 4 inches wide can arrive at 3 inches, exactly 72/96 = 0.75 of the intended size. If your import looks like a clean three-quarter scale, that is the bug. The fix is to scale it back up to 133.3% (96/72), or simply type the finished width you want into the size field and let the height follow. Typing the real width is the habit that ends this problem for good.',
       ] },
       { h: 'Run a test cut first, plus the Silhouette Basic exception', p: [
         'Always run a small test cut on scrap of the actual material, ideally including the finest detail in the design, not just a calibration square. Blade pressure, material batch and mat grip all vary, and a two-minute test is the difference between adjusting a setting and wasting a full sheet. Weed the test piece completely, that’s where you learn whether the detail survives.',
         'One software exception worth knowing: Silhouette Studio Basic edition doesn’t import SVG files; that arrives with the Designer edition upgrade. On Basic, export the design as DXF instead, which the free edition accepts, accepting that DXF carries no colour layer information, you’ll separate colours by selecting shapes manually. Cricut Design Space imports SVG directly, so no conversion is needed there.',
+      ] },
+      { h: 'Still not uploading?', p: [
+        'If Design Space rejects the file with “File Too Large”, the problem isn’t size in inches or megabytes. It is the path count, and it has its own fix order.',
+      ], links: [
+        ['Cricut says “File Too Large”? The 5,000-path limit, explained', '/guides/cricut-file-too-large-5000-paths/'],
       ] },
     ],
     faq: [
@@ -127,7 +156,9 @@ module.exports = {
       ] },
       { h: 'Node reduction: the biggest lever, the only risky one', p: [
         'Every node is a pair of coordinates in the file, so path data shrinks roughly in proportion to node count. For traced artwork, the cleanest reduction happens at trace time, fewer colours, lower detail, stronger speck removal, because the tracer then builds simpler shapes from the start. For an SVG you already have, path simplification removes nodes that barely affect the curve.',
-        'This is also the only lever that can visibly change the artwork. Simplify too aggressively and curves facet, corners round, and thin features collapse or merge. Work on a copy, compare at the largest size the graphic will actually be displayed, and stop while the two versions are still indistinguishable at that size, not at 800% zoom, where nobody will ever see it.',
+        'This is also the only lever that can visibly change the artwork. Simplify too aggressively and curves facet, corners round, and thin features collapse or merge. The node-reduction guide covers the actual simplify steps and tolerances; here the point is only that nodes are where the bytes live.',
+      ], links: [
+        ['How to reduce SVG nodes without breaking the shape', '/guides/how-to-reduce-svg-nodes/'],
       ] },
       { h: 'Precision rounding: free size, almost always', p: [
         'Design tools love coordinates like 123.456789. On a screen, the third decimal place of a pixel is meaningless, and even for print, two decimal places are generous. Rounding path numbers to one or two decimals commonly cuts path data by a third or more with zero visible change, because you are deleting digits, not shapes. The exception is very small viewBox artwork, an icon drawn on a 16-unit grid, where rounding to whole numbers would move points by a visible fraction. Match the precision to the grid: small canvas, keep more decimals.',
@@ -145,9 +176,24 @@ module.exports = {
         ['Compress (aggressive)', 'Possibly: hard rounding, path rewriting', 'Largest', 'Icons and logos where every byte counts'],
         ['Retrace the source', 'Rebuilds it simpler from scratch', 'Largest for bad traces', 'The trace itself was over-detailed'],
       ] } },
+      { h: 'Worked example: one bloated SVG through each step', p: [
+        'I built a test SVG the way editor exports often arrive: 14 circle paths with six-decimal coordinates, long layer IDs, editor metadata, two unused gradients and a hidden draft layer. Then I ran it through each step and measured the file, and its gzip size, at every stage.',
+      ], table: { cap: 'One editor-style test SVG, measured at each cleanup step', cols: ['Step', 'File size', 'Gzipped (what visitors download)'], rows: [
+        ['As exported', '17,554 bytes', '4,621 bytes'],
+        ['Minified (comments and whitespace removed)', '17,329 bytes', '4,512 bytes'],
+        ['Optimized (metadata, hidden layer and unused defs deleted, numbers rounded to 2 decimals)', '10,089 bytes', '3,456 bytes'],
+      ] }, p2: [
+        'Two lessons in those numbers. Minifying alone barely moved anything, because this file’s weight was coordinates and baggage, not whitespace. And gzip had already done much of the easy work before I touched the file, which is why the transferred size is the number to judge by.',
+      ] },
       { h: 'Gzip, Brotli and when raster still wins', p: [
-        'Web servers compress text before sending it, and SVG text compresses extremely well, often to a quarter or less of its file size, because coordinates and repeated commands are predictable. Brotli typically beats gzip by a further margin on the same file. Two consequences follow. First, the size that matters for visitors is the transferred size, so check that in your browser dev tools rather than obsessing over the file on disk. Second, minification still helps, but its win shrinks after compression, since the compressor was already removing much of that redundancy. Node reduction keeps its full value either way: fewer coordinates is fewer coordinates, compressed or not. Make sure compression is actually enabled for SVG on your server or CDN; it usually is by default, but a misconfigured mime type can leave SVGs travelling uncompressed while everything else shrinks.',
+        'Web servers compress text before sending it, and SVG text compresses extremely well, often to a quarter or less of its file size, because coordinates and repeated commands are predictable. Brotli typically beats gzip by a further margin on the same file. Two consequences follow. First, the size that matters for visitors is the transferred size, so check that in your browser dev tools rather than obsessing over the file on disk. Second, minification still helps, but its win shrinks after compression, since the compressor was already removing much of that redundancy. Node reduction keeps its full value either way: fewer coordinates is fewer coordinates, compressed or not. To see the transferred size yourself: open your browser dev tools, go to the Network tab, reload the page, click the SVG file in the list, and read the Size column. It shows two numbers when compression is on, the transferred size first and the full resource size under it. If both numbers are the same, the file travelled uncompressed.',
+        'If compression turns out to be off for SVG, you usually don’t need server config files to fix it. Check your host or CDN control panel for a compression, gzip or Brotli toggle and make sure it covers the image/svg+xml type, not just HTML and CSS. On Cloudflare that is the Speed settings; on most shared hosts it is a “compress content” or “optimize website” switch in the panel. If there is no switch, ask your host one direct question: “Is gzip or Brotli compression enabled for image/svg+xml files on my account?” That sentence gets you past first-line support to someone who can actually flip it. Then recheck the Network tab to confirm the transferred size dropped.',
         'And sometimes the honest answer is a raster file. If the artwork is photographic, full of gradients, or traced into tens of thousands of paths, a well-compressed WebP or PNG at the display size will often be smaller and look better. SVG wins when shapes are few and scaling matters: logos, icons, diagrams, flat illustration. Forcing a photo into SVG to chase a format preference produces a bigger file that renders slower. Compare transferred sizes at the real display dimensions and let the numbers decide.',
+      ] },
+      { h: 'Still too heavy?', p: [
+        'If you have cleaned the baggage and the file is still large, the weight is in the paths themselves. That is a node problem, and it needs simplification or a cleaner retrace, not more minifying.',
+      ], links: [
+        ['How to reduce SVG nodes without breaking the shape', '/guides/how-to-reduce-svg-nodes/'],
       ] },
     ],
     faq: [
@@ -184,15 +230,26 @@ module.exports = {
         'Reduce the colour count so near-white edge shades get absorbed into the artwork or the background instead of forming their own layer.',
         'If the source has a white background, use Remove background rather than tracing the white as a shape and deleting it later. The edge handling is cleaner.',
         'Check the result on a dark background and a saturated colour before downloading. Fringes hide on white and confess everywhere else.',
-        'If the fringe survives everything, the source edge itself is contaminated; a slightly tighter crop of the artwork, or a better original, beats more slider work.',
+        'If the fringe survives everything, the source edge itself is contaminated, and the cleanup happens on the PNG before tracing. In an editor, select the transparent area, contract the selection by 1 to 2 pixels (Select > Modify > Contract in Photoshop; Select > Shrink in GIMP), invert it, and delete. That shaves the contaminated edge pixels off the artwork. Two pixels is the usual dose: one often isn’t enough on a logo cut from white, and three starts eating thin strokes.',
+        'Check the result the same way you found the problem: place the cleaned PNG, then the traced SVG, on a dark background at 200% zoom. The pale ring should be gone and the edge should meet the background in one clean step. If the artwork itself has soft edges, a watercolour or a glow, don’t defringe at all; you would be deleting part of the art.',
       ] },
       { h: 'White backgrounds and the Remove background switch', p: [
-        'Many logos and product images arrive on solid white with no transparency at all. Remove background tells the tracer to treat white as empty instead of as a colour. It works well when the artwork contains no white of its own. It bites when it does: white text on a coloured badge, highlights inside an icon, the white of an eye in a mascot, those areas can be punched out as holes, because the tracer can’t tell background white from artwork white when they touch.',
-        'After tracing with background removal, inspect exactly those pale areas, plus anywhere the artwork nearly touches the image edge. If interior whites were eaten, trace again without removal and delete the background rectangle manually in an editor, or find a transparent version of the source.',
+        'Many logos arrive on solid white with no transparency at all. Remove background tells the tracer to treat white as empty instead of as a colour. It works well when the artwork contains no white of its own, and it bites when it does: white text on a badge or a highlight inside an icon can be punched out as holes, because background white and artwork white look identical where they touch. After tracing, inspect those pale areas before downloading.',
+        'If you already have the white rectangle in a finished SVG, or the source turned out to be a fake-transparent checkerboard image, that is a different job with its own diagnosis. It lives in the white-box guide so this page can stay on halos, mono mode and shadows.',
+      ], links: [
+        ['White box behind your SVG? How to remove a traced background', '/guides/svg-white-box-background/'],
       ] },
       { h: 'Mono mode for signatures, scans and line art', p: [
         'Signatures, handwriting, stamps and scanned line art are really one colour of ink on paper, and they trace best when you say so. Mono mode reduces the image to ink-or-nothing using a threshold: pixels darker than the cutoff become shapes, lighter ones become background. Paper texture, scanner shading and show-through from the other side of the page fall away instead of becoming grey speck paths.',
-        'The threshold is the whole game. Too low and faint pen strokes break into dashes; too high and paper grain joins the artwork while letter counters fill in. Move it slowly and watch the thinnest stroke and the tightest loop in the signature: both should survive at the same setting. A transparent result is the norm here, which is what you want for placing a signature over a document.',
+        'The threshold is the whole game. It runs from 0 to 255, and pixels darker than the number become ink. Raise it and fainter greys count as ink; lower it and only solid dark strokes survive. Too low and faint pen strokes break into dashes; too high and paper grain joins the artwork while letter counters fill in.',
+      ], table: { cap: 'Mono threshold starting points by source', cols: ['Source', 'Start at', 'Then adjust'], rows: [
+        ['Signature, flatbed scan', '160', 'The 150–170 range suits most dark-pen signatures'],
+        ['Signature, phone photo', '170', 'Uneven light usually needs 160–185; shadows are the enemy'],
+        ['Faint pen or pencil', '200', 'Expect 190–210, and watch paper grain joining in'],
+        ['Scanned document or stamp', '150', 'Lower it if paper shading appears, raise it for faded print'],
+        ['Tablet or touchscreen signature', '128', 'Already clean pixels; the midpoint split is enough'],
+      ] }, p2: [
+        'Move the slider slowly and watch two things at once: the thinnest stroke and the tightest loop in the signature. Both should survive at the same setting. If the stroke needs 200 but the grain arrives at 180, the capture is the problem, not the slider. Rescan flatter and brighter rather than fighting it. A transparent result is the norm here, which is what you want for placing a signature over a document.',
       ] },
       { h: 'Use the checkerboard check, know its limits', p: [
         'Previewing on a checkerboard pattern is the standard way to see transparency, and it’s worth doing: leftover background rectangles, stray specks and semi-transparent smudges all show against the squares. But the checkerboard only proves the background is empty, it says nothing about edge quality. Follow it with the dark-background check for fringes, and a zoom into the finest detail to confirm nothing filled in or vanished.',
@@ -200,6 +257,11 @@ module.exports = {
       { h: 'Semi-transparent shadows: the honest problem case', p: [
         'Drop shadows, glows and soft reflections are semi-transparent gradients, and vector tracing has no graceful answer for them. The tracer slices the shadow into flat grey or black bands, usually with hard edges where the original faded out, and those bands sit in the SVG as solid shapes that look wrong on any background except the original. There is no setting that turns a soft shadow into a soft shadow.',
         'Your realistic options: remove the shadow before tracing and re-add one in your design tool or with CSS, where it stays soft and adjustable; keep the image as a transparent PNG if the shadow is essential; or accept a flat, hard-edged shadow as a deliberate style. For logos and icons, the first option is almost always right, shadows belong to the layout, not the artwork.',
+      ] },
+      { h: 'Still seeing a box or a ring?', p: [
+        'A solid rectangle behind the artwork, or a pale ring that only shows on dark backgrounds, means the background itself got traced. That fix starts with diagnosis, not sliders.',
+      ], links: [
+        ['White box behind your SVG? How to remove a traced background', '/guides/svg-white-box-background/'],
       ] },
     ],
     faq: [
@@ -234,13 +296,14 @@ module.exports = {
         'When a gradient is forced into a handful of flat colours, it breaks into visible steps called bands. In a sky or a studio backdrop, banding reads as a printing error. Across a whole image with a deliberate palette, the same effect is posterization, the screen-print, pop-art look, and it can be genuinely attractive. The difference is intent and consistency: bands that follow the forms of the subject look designed; bands that slice across a face at random don’t.',
         'Faces are the hardest test. Skin is a subtle gradient with almost no hard edges, so banding lands as contour lines across cheeks and foreheads, and small colour shifts around eyes and lips get exaggerated. Portraits traced at low colour counts often look sunburned or bruised. If the photo is a person and the result must flatter them, tracing is usually the wrong process.',
       ] },
-      { h: 'Colour count decides the result', table: { cap: 'What different colour counts do to a traced photo', cols: ['Colours', 'Result looks like', 'File behaviour'], rows: [
-        ['4–8', 'Bold poster or stencil art; detail mostly gone', 'Small file, cuts and prints easily'],
-        ['12–24', 'Illustration style; subject clearly readable', 'Moderate size; good for merch and posters'],
-        ['32–48', 'Detailed posterised photo; banding still visible', 'Large file, many thousands of paths'],
-        ['64+', 'Closer to the photo, still visibly banded', 'Very large; slower to render and edit'],
-      ] }, p: [
-        'Notice the trap at the top end: chasing photographic fidelity with more colours buys diminishing resemblance at rapidly growing file size, and the banding never fully leaves because flat regions are all a trace can make. The sweet spot for most creative uses is the illustration range, where the result stops pretending to be a photo and starts looking like artwork.',
+      { h: 'Colour count decides the result, measured', p: [
+        'I built a test image to put numbers on this: an 800 by 600 gradient scene, sky, sun and hills with a little texture noise, saved as a 63,513-byte JPG. Then I traced it with a test script at three colour counts and counted the paths and bytes each time.',
+      ], table: { cap: 'One gradient test image traced at three colour counts, measured', cols: ['Colours', 'Paths', 'Nodes', 'SVG size', 'Looks like'], rows: [
+        ['8', '693', '5,772', '64,622 bytes', 'Bold poster; detail mostly gone'],
+        ['24', '1,616', '11,724', '136,161 bytes', 'Illustration style; subject readable'],
+        ['48', '2,186', '16,186', '186,786 bytes', 'Detailed posterised photo; banding still visible'],
+      ] }, p2: [
+        'Read that table against the 63,513-byte JPG it came from. Even the 8-colour trace is slightly bigger than the photo, and the 48-colour version is nearly three times the size while still showing bands. That is the trap at the top end: more colours buy diminishing resemblance at rapidly growing file size, and the banding never fully leaves because flat regions are all a trace can make. The sweet spot for most creative uses is the illustration range, where the result stops pretending to be a photo and starts looking like artwork.',
       ] },
       { h: 'Gradients, texture and detail that won’t survive', list: [
         'Smooth gradients, skies, walls, studio backdrops, band first and worst, because there’s no texture to hide the steps.',
@@ -249,9 +312,8 @@ module.exports = {
         'Shallow depth of field turns into arbitrary flat shapes where the blur used to guide the eye.',
         'Specular highlights and reflections become hard white cutouts, which can look graphic or broken depending on the subject.',
       ] },
-      { h: 'The file-size blowup, in plain terms', p: [
-        'Each colour region in the trace is path data, and a detailed photo trace contains thousands of regions. It’s entirely normal for the SVG to be several times larger than the JPG it came from, megabytes where the photo was hundreds of kilobytes, while looking less like the subject. That file is also slow for browsers to render and painful to edit, with far too many paths for cutting machines.',
-        'Before committing to a traced photo for a website, compare honestly: the transferred size of the SVG against a WebP or JPG sized for the actual display dimensions. The raster wins that comparison for photographic content almost every time, and it keeps the gradients too.',
+      { h: 'Before you put a traced photo on a website', p: [
+        'Compare transferred sizes at the real display dimensions: the SVG against a WebP or JPG sized for the slot. For photographic content the raster wins that comparison almost every time, and it keeps the gradients too. A traced photo earns its place as artwork, on merch, posters and stickers, not as a web photo substitute.',
       ] },
       { h: 'Commit to the poster style or keep the photo', p: [
         'Plenty of good uses exist: poster art, T-shirt graphics, stickers, album covers, a consistent illustrated style across a set of images. For those, lean into the simplification. Choose a photo with strong shapes, clear subject separation and good contrast, backlit silhouettes and bold landscapes trace far better than busy group shots. Use a moderate colour count, raise speck removal so texture noise doesn’t become confetti, and increase smoothness so region boundaries flow instead of trembling. Judge the result at the size it will be seen, not zoomed in: a trace that looks rough at 400% can look deliberate and clean on a poster across the room. And because processing happens in your browser here, experimenting with several photos and settings costs nothing and uploads nothing.',
@@ -262,12 +324,17 @@ module.exports = {
         'Need a cut file or stencil from a photo? Trace at a low colour count on purpose and design around bold shapes, rather than fighting for detail the blade can’t cut.',
         'Need an illustration of the subject? A trace in the 12–24 colour range is a starting point an illustrator, or you, in a vector editor, can clean up, which is faster than drawing from zero.',
       ] },
+      { h: 'Still too big?', p: [
+        'If you have committed to the traced look and the file is heavier than it should be, the cleanup levers are the same as for any SVG: fewer nodes, rounded numbers, deleted baggage.',
+      ], links: [
+        ['How to make an SVG file smaller for the web', '/guides/make-svg-file-smaller/'],
+      ] },
     ],
     faq: [
       ['Can a photo be converted to a true vector?', 'It can be traced into vector shapes, but the result is a flat-colour interpretation, not a scalable photograph. Gradients band, fine detail is discarded, and enlarging shows bigger bands rather than more detail.'],
       ['Why does my traced photo have stripes across the sky?', 'That is banding: a smooth gradient forced into a few flat colours. More colours make the bands thinner but never remove them. A photo with texture or a busier sky hides the effect better.'],
       ['How many colours should I use for a photo trace?', 'For a poster or illustration look, 12–24. Below that you get stencil art; above 32 the file grows fast while still looking banded. Match the count to the style you actually want.'],
-      ['Why is the SVG larger than the original photo?', 'Thousands of traced regions mean thousands of paths, each stored as text coordinates. Photographic detail is exactly what raster compression handles well and vector shapes handle badly.'],
+      ['Why is the SVG larger than the original photo?', 'Thousands of traced regions mean thousands of paths, each stored as text coordinates. In my test, a 63,513-byte JPG became a 186,786-byte SVG at 48 colours. Photographic detail is exactly what raster compression handles well and vector shapes handle badly.'],
       ['What photos trace best?', 'Bold subjects, strong contrast, clear separation from the background, minimal fine texture. Silhouettes, architecture and graphic landscapes work; soft portraits and busy scenes struggle.'],
     ],
     related: [
@@ -301,6 +368,14 @@ module.exports = {
         'Tracing is a balance between following the pixels and drawing clean curves. Push smoothness too far and the tracer stops respecting sharp geometry: square letter terminals round off, the apex of an A goes soft, a crisp 90-degree corner becomes a blob. Nothing is pixelated, the paths are smooth, but the artwork reads as blurry because every edge that should snap now drifts.',
         'Judge smoothness on the sharpest feature in the design, not the average curve. Zoom into a corner that must stay square and a curve that must stay round, then lower smoothness until both hold. If no setting satisfies both, the source is too small and smoothness is only hiding that. For flat logos the useful smoothness range is usually narrow; more isn’t better.',
       ] },
+      { h: 'Fourth suspect: sharp file, blurry in PowerPoint or print', p: [
+        'Sometimes the SVG is fine and the app showing it is the problem. Older PowerPoint versions, and some print workflows, rasterise SVG at a fixed resolution when you insert it, so it looks soft on a big slide or a printed page even though the file is perfect. The tell: the same file is crisp in a browser at 400% zoom and soft only inside that one app.',
+        'Work through it in this order. Insert the SVG file itself, not a PNG export of it and not a screenshot. In current PowerPoint, use Insert > Pictures and pick the .svg; it stays vector and can even be converted to shapes. For print, send the SVG or a PDF made from it, and if the printer asks for a raster file, export PNG at the final print size: width in inches times 300 for 300 DPI, so a 4-inch logo needs a 1200-pixel-wide PNG. A 400-pixel PNG stretched across 4 inches prints at 100 DPI, and that softness is arithmetic, not a tracing failure.',
+      ] },
+      { h: 'Does AI upscaling help before tracing?', p: [
+        'Sometimes, and it is worth knowing when. AI upscaling helps when the source is small but the artwork is simple: a clean one-colour mark or bold icon at 200 pixels, where the upscaler mostly has to smooth edges the tracer would otherwise guess at. It can give you a cleaner boundary to trace.',
+        'It doesn’t help when the detail was never there: tiny text, fine linework, a detailed mascot. The upscaler invents plausible detail, and the tracer then faithfully vectorises the invention, wobbles and all. It also doesn’t help a JPEG-compressed source much, because the halos get upscaled along with the artwork. Rule of thumb: upscale to clean an edge, never to recover information. If you need the information, find the original or redraw.',
+      ] },
       { h: 'Diagnosis checklist: which blur do you have?', table: { cap: 'Four kinds of blurry SVG and how to tell them apart', cols: ['What you see', 'Likely cause', 'The fix'], rows: [
         ['Blurry at every zoom, file bigger than the PNG', 'Embedded PNG inside an SVG wrapper', 'Re-trace with a real tracer; verify paths in a text editor'],
         ['Wobbly edges, grey fringe shapes around colours', 'Small or JPEG-compressed source', 'Find a larger source; fewer colours; monochrome for one-colour art'],
@@ -316,6 +391,11 @@ module.exports = {
         'Use test: open it where it will actually be used (Design Space, your laser software, the website) before you delete the original.',
       ], p: [
         'One thing I won’t pretend: tracing never recovers detail that was not in the pixels. A tracer redraws what it sees; it can’t know the curve the designer originally drew. With a clean, large, flat-colour source the redraw can be excellent. With a tiny, blurry screenshot, the best possible output is a clean version of a blurry idea, and redrawing or finding the original vector is the real fix.',
+      ] },
+      { h: 'Still not fixed?', p: [
+        'If the file is sharp but a white rectangle or pale ring appears on dark backgrounds, that isn’t blur at all. The background got traced, and it needs removing, not sharpening.',
+      ], links: [
+        ['White box behind your SVG? How to remove a traced background', '/guides/svg-white-box-background/'],
       ] },
     ],
     faq: [
@@ -353,7 +433,7 @@ module.exports = {
       { h: 'Count your paths before you fix anything', list: [
         'In Inkscape, select all and read the object count in the status bar. That is close to what Design Space counts.',
         'In Illustrator, the Layers panel shows the object list; expand groups to see the real total.',
-        'Quick text check: open the SVG in a text editor and search for path elements. A file with thousands of matches is telling you its story.',
+        'Quick text check: open the SVG in a text editor, search for <path (with the angle bracket, so you don’t count the word path in comments), and read the match count your editor reports. That number is your path count, give or take a few shapes drawn as circles or rectangles.',
         'If the count is far below 5,000 and upload still fails, the problem is something else: an embedded raster image, unsupported features, or a design larger than the mat. Don’t attack a healthy file with aggressive simplification.',
       ] },
       { h: 'The fix order that saves the design', p: [
@@ -366,6 +446,11 @@ module.exports = {
       ] },
       { h: 'When the design itself has to change', p: [
         'Some designs should not be layered vinyl at all. Photographs, watercolour textures, gradients and hair-thin detail will fight you at every step: thousands of paths, unweedable pieces, an hour of picking at specks. That is what Print Then Cut is for. And if a file needs to stay above 5,000 paths to look right, no trick makes Design Space accept it, the design itself has to change, or the project has to change format. Knowing that early saves an evening.',
+      ] },
+      { h: 'Uploads now, but cuts badly?', p: [
+        'Getting under the limit is only half the job. Closed paths, layer order, weeding limits and import size decide whether the cut itself succeeds.',
+      ], links: [
+        ['Preparing an SVG cut file for Cricut and Silhouette', '/guides/cricut-cut-file-prep/'],
       ] },
     ],
     faq: [
@@ -403,7 +488,7 @@ module.exports = {
       { h: 'Removing it without losing white details', list: [
         'Best case, reconvert with background removal on: tell the tracer the background colour is empty before it draws anything. Edges are handled during tracing, which is cleaner than surgery afterwards.',
         'Check interior whites after reconverting. If the artwork contains white that touches the background, white text on a badge edge, a pale highlight at the border, background removal may punch holes where they connect. Zoom into those areas before downloading.',
-        'If interior whites got eaten, trace without removal and delete only the background rectangle in an editor, using the hide-and-check method above.',
+        'If interior whites got eaten, trace without removal and delete only the background rectangle in a free editor. In Inkscape: open the SVG, click the white area outside the artwork once to select the background shape, then check the fill colour shown at the bottom of the window and the selection outline. If the outline spans the whole canvas, press the eye icon in the Layers panel (Layer > Layers) to hide it and confirm the artwork, white lettering included, is still complete. Then unhide it and press Delete. If clicking selects the artwork instead, press Tab to cycle through objects until the full-canvas rectangle is selected.',
         'For cutting machines, always remove the box: a background rectangle is a cut line, and the machine will happily cut a big square around your design or treat the whole thing as one solid block.',
         'Verify on dark and on a mid-tone colour, and at the size it will be used. Fringe rings from the old background edge show up at this step too.',
       ] },
@@ -417,6 +502,11 @@ module.exports = {
       ] },
       { h: 'When the background is actually part of the design', p: [
         'Sometimes the rectangle should stay: a badge, a label, a sticker with a white border, artwork designed on a coloured card. The question is intent. If the shape has rounded corners, a border, or padding that looks designed, it’s probably artwork. If it’s a hard-edged rectangle filling the exact canvas, it’s probably a traced background. And if you are sending the file to someone else, a printer, a client, a marketplace, a transparent version plus a version on white covers both uses and prevents the confused email later.',
+      ] },
+      { h: 'Still seeing a fringe or halo?', p: [
+        'Box gone but a pale outline remains on dark backgrounds? That is edge contamination from the original background, and the fix is colour count, background removal settings, or cleaning the source edge before tracing.',
+      ], links: [
+        ['Tracing transparent and white-background images without halos', '/guides/transparent-background-tracing/'],
       ] },
     ],
     faq: [

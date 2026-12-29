@@ -240,6 +240,8 @@ function guideBody(g,loc,key){
     if(sec.img)h+='<figure class="guide-figure"><img src="'+esc(sec.img.src)+'" alt="'+esc(sec.img.alt)+'" width="1200" height="630" loading="lazy">'+(sec.img.cap?'<figcaption>'+esc(sec.img.cap)+'</figcaption>':'')+'</figure>';
     if(sec.list)h+='<ul>'+sec.list.map(li=>'<li>'+esc(li)+'</li>').join('')+'</ul>';
     if(sec.table)h+=tbl(sec.table);
+    for(const para of sec.p2||[])h+='<p>'+esc(para)+'</p>';
+    if(sec.links)h+='<ul class="guide-related">'+sec.links.map(([label,path])=>'<li><a href="'+pre+path+'">'+esc(label)+'<span aria-hidden="true">→</span></a></li>').join('')+'</ul>';
   });
   h+='<div class="guide-cta"><p>'+esc(g.cta.label)+'</p><a class="btn primary lg" href="'+pre+g.cta.path+'">'+esc(g.cta.label)+'</a></div>';
   h+='<h2 id="faq">FAQ</h2><div class="guide-faq">'+g.faq.map(([q,a])=>'<details class="sx-q"><summary><h3>'+esc(q)+'</h3></summary><div class="sx-a"><p>'+esc(a)+'</p></div></details>').join('')+'</div>';
