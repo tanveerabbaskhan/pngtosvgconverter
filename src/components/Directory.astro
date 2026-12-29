@@ -4,10 +4,10 @@ const { dir } = Astro.props;
 const D = dir.d;
 ---
 <section class="block dx" id="all" aria-labelledby="h-all"><div class="wrap">
-  <header class="dx-head"><p class="eyebrow">{D.eyebrow}</p><h2 class="title" id="h-all">{D.title}</h2>
+  <header class="dx-head"><p class="eyebrow">{dir.eyebrow || D.eyebrow}</p><h2 class="title" id="h-all">{dir.heading || D.title}</h2>
   <p class="sx-def">{dir.lead}</p>
-  <div class="dx-tools"><label class="dx-search"><span class="sr-only">{D.searchLabel}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="dxq" type="search" placeholder={D.search} autocomplete="off"></label>
-  <div class="dx-tabs" role="group" aria-label={D.filter}><button type="button" class="on" data-f="all" aria-pressed="true">{D.all} <i>{dir.total}</i></button>{dir.groups.map((g) => <button type="button" data-f={g.key} aria-pressed="false">{g.title} <i>{g.count}</i></button>)}</div></div>
+  {!dir.related && <div class="dx-tools"><label class="dx-search"><span class="sr-only">{D.searchLabel}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="dxq" type="search" placeholder={D.search} autocomplete="off"></label>
+  <div class="dx-tabs" role="group" aria-label={D.filter}><button type="button" class="on" data-f="all" aria-pressed="true">{D.all} <i>{dir.total}</i></button>{dir.groups.map((g) => <button type="button" data-f={g.key} aria-pressed="false">{g.title} <i>{g.count}</i></button>)}</div></div>}
   <p class="dx-status" id="dxs" role="status" aria-live="polite"></p></header>
   <nav class="dx-nav" aria-label={D.nav}>
     {dir.groups.map((g) => (
@@ -28,6 +28,7 @@ const D = dir.d;
       </section>
     ))}
   </nav>
+  {dir.allHref && <p class="sx-after"><a class="btn" href={dir.allHref}>{dir.allLabel}</a></p>}
   <p class="dx-empty" id="dxe" hidden>{D.empty}</p>
   {dir.guides && (
     <section class="dx-group" aria-labelledby="dx-guides-h">

@@ -3,6 +3,14 @@ const subUi=require('./i18n/sub-ui');
 const raster=Object.assign({},require('./content-raster'),require('./content-raster2'));
 const svgc=require('./content-svg');
 const CONTENT=Object.assign({},raster,svgc);
+// AIRF T5: measured worked examples + checklists + extra FAQs for the five
+// thinnest SVG tools (English only; localized content replaces these pages
+// wholesale, so locales are unaffected).
+for(const [slug,add] of Object.entries(require('./content-svg-examples'))){
+  if(!CONTENT[slug])throw new Error('T5 content for unknown slug '+slug);
+  CONTENT[slug].sections=[...(CONTENT[slug].sections||[]),...add.sections];
+  CONTENT[slug].faq=[...CONTENT[slug].faq,...add.faq];
+}
 for(const [slug,file] of [['layered-svg-maker','content-cut-layered'],['png-to-svg-for-cricut','content-cut-cricut'],['svg-to-dxf-converter','content-cut-svgdxf'],['png-to-dxf-converter','content-cut-pngdxf'],['bulk-png-to-svg','content-cut-bulk'],['text-to-svg-converter','content-cut-text'],['image-to-stencil-generator','content-cut-stencil']]){
   try{CONTENT[slug]=require('./'+file)}catch(e){console.warn('MISSING CUT CONTENT',slug)}
 }

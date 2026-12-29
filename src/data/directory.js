@@ -64,22 +64,99 @@ const GROUP_META=[{key:'raster',id:'dx-raster',list:()=>[main,...raster]},{key:'
 const fill=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
 let n=0;
 const GUIDE_HEADING={en:'Guides',hi:'गाइड',es:'Guías',ru:'Руководства',fr:'Guides',de:'Anleitungen',it:'Guide',pt:'Guias',ja:'ガイド',ko:'가이드',ms:'Panduan',pl:'Poradniki',id:'Panduan',ar:'أدلة',bg:'Ръководства',tr:'Rehberler',sv:'Guider'};
-const GUIDE_PATHS={convert:'guides/how-to-convert-png-to-svg',compare:'compare/png-vs-svg',nodes:'guides/how-to-reduce-svg-nodes'};
-function guideCards(locale){
-  let data;try{data=require('./guides/'+locale)}catch(e){data=require('./guides/en')}
+const RELATED_HEADING={en:'Related tools',hi:'संबंधित टूल',es:'Herramientas relacionadas',ru:'Похожие инструменты',fr:'Outils associés',de:'Ähnliche Tools',it:'Strumenti correlati',pt:'Ferramentas relacionadas',ja:'関連ツール',ko:'관련 도구',ms:'Alat berkaitan',pl:'Podobne narzędzia',id:'Alat terkait',ar:'أدوات ذات صلة',bg:'Подобни инструменти',tr:'İlgili araçlar',sv:'Relaterade verktyg'};
+const SEE_ALL={en:'See all {n} tools',hi:'सभी {n} टूल देखें',es:'Ver las {n} herramientas',ru:'Все инструменты: {n}',fr:'Voir les {n} outils',de:'Alle {n} Tools ansehen',it:'Vedi tutti gli {n} strumenti',pt:'Ver todas as {n} ferramentas',ja:'全{n}ツールを見る',ko:'전체 {n}개 도구 보기',ms:'Lihat semua {n} alat',pl:'Zobacz wszystkie narzędzia ({n})',id:'Lihat semua {n} alat',ar:'عرض كل الأدوات ({n})',bg:'Вижте всички {n} инструмента',tr:'{n} aracın tümünü gör',sv:'Se alla {n} verktyg'};
+// AIRF T3: contextual guide picks per tool. Each tool links the guides that
+// solve its user's next problem instead of one generic 3-guide block.
+// Only convert/compare/nodes exist outside English; other locales fall back
+// to those three, in the order that fits the tool best.
+const GUIDE_META={
+ convert:['guides/how-to-convert-png-to-svg',258],compare:['compare/png-vs-svg',172],
+ nodes:['guides/how-to-reduce-svg-nodes',140],logoSettings:['guides/logo-to-svg-settings',250],
+ cricutPrep:['guides/cricut-cut-file-prep',150],fileSize:['guides/make-svg-file-smaller',190],
+ transparent:['guides/transparent-background-tracing',194],photoLimits:['guides/photo-to-vector-limits',352],
+ blurrySvg:['guides/why-svg-blurry-after-conversion',30],cricut5000:['guides/cricut-file-too-large-5000-paths',12],
+ whiteBox:['guides/svg-white-box-background',200]};
+const GUIDE_PICKS={
+ 'logo-to-svg-converter':['logoSettings','blurrySvg','convert'],
+ 'icon-to-svg-converter':['logoSettings','fileSize','convert'],
+ 'ico-to-svg-converter':['logoSettings','fileSize','convert'],
+ 'signature-to-svg-converter':['transparent','convert','blurrySvg'],
+ 'scanned-image-to-svg-converter':['transparent','convert','blurrySvg'],
+ 'transparent-image-to-svg-converter':['whiteBox','transparent','convert'],
+ 'photo-to-vector-converter':['photoLimits','convert','fileSize'],
+ 'color-image-to-svg-converter':['convert','photoLimits','compare'],
+ 'outline-image-to-svg-converter':['cricutPrep','nodes','convert'],
+ 'black-and-white-image-to-svg-converter':['cricutPrep','transparent','convert'],
+ 'monochrome-image-to-svg-converter':['cricutPrep','transparent','convert'],
+ 'sketch-to-svg-converter':['convert','transparent','nodes'],
+ 'drawing-to-svg-converter':['convert','nodes','transparent'],
+ 'hand-drawing-to-svg-converter':['convert','transparent','nodes'],
+ 'line-art-to-svg-converter':['convert','cricutPrep','nodes'],
+ 'pixel-art-to-svg-converter':['compare','convert','fileSize'],
+ 'layered-svg-maker':['cricut5000','cricutPrep','nodes'],
+ 'png-to-svg-for-cricut':['cricut5000','cricutPrep','nodes'],
+ 'png-to-dxf-converter':['cricutPrep','cricut5000','nodes'],
+ 'svg-to-dxf-converter':['cricutPrep','cricut5000','nodes'],
+ 'bulk-png-to-svg':['nodes','cricut5000','fileSize'],
+ 'text-to-svg-converter':['cricutPrep','logoSettings','nodes'],
+ 'image-to-stencil-generator':['cricutPrep','transparent','nodes'],
+ 'svg-to-png-converter':['compare','fileSize','blurrySvg'],
+ 'svg-to-jpg-converter':['compare','fileSize','blurrySvg'],
+ 'svg-to-webp-converter':['compare','fileSize','blurrySvg'],
+ 'svg-to-pdf-converter':['compare','logoSettings','fileSize'],
+ 'svg-to-ico-converter':['logoSettings','fileSize','compare'],
+ 'svg-compressor':['fileSize','nodes','convert'],
+ 'svg-optimizer':['fileSize','nodes','convert'],
+ 'svg-minifier':['fileSize','nodes','convert'],
+ 'svg-resizer':['blurrySvg','compare','fileSize'],
+ 'svg-cropper':['whiteBox','blurrySvg','compare'],
+ 'svg-color-changer':['logoSettings','transparent','convert'],
+ 'svg-background-remover':['whiteBox','transparent','convert'],
+ 'svg-viewer':['blurrySvg','whiteBox','nodes'],
+ 'svg-to-base64-converter':['fileSize','compare','convert'],
+ 'svg-to-data-uri-converter':['fileSize','compare','convert'],
+ 'svg-code-formatter':['nodes','fileSize','convert'],
+ 'svg-metadata-remover':['fileSize','logoSettings','convert'],
+ 'svg-validator':['blurrySvg','whiteBox','fileSize']};
+const GUIDE_DEFAULT={raster:['convert','blurrySvg','compare'],export:['compare','fileSize','convert'],util:['fileSize','nodes','convert']};
+function guideCards(locale,cur){
+  let data;
+  if(locale==='en')data=Object.assign({},require('./guides/en'),require('./guides/en-extra'));
+  else{try{data=require('./guides/'+locale)}catch(e){data=require('./guides/en')}}
   const pre=locale==='en'?'':'/'+locale;
-  return Object.entries(GUIDE_PATHS).map(([k,gp])=>({title:data[k].crumb,blurb:data[k].lead,href:pre+'/'+gp+'/',hue:{convert:258,compare:172,nodes:140}[k]}));
+  const wanted=(cur&&GUIDE_PICKS[cur.slug])||(cur&&GUIDE_DEFAULT[cur.group])||['convert','compare','nodes'];
+  const keys=[];
+  for(const k of [...wanted,'convert','compare','nodes'])if(data[k]&&!keys.includes(k)&&keys.length<3)keys.push(k);
+  return keys.map(k=>({title:locale==='en'?data[k].title:data[k].crumb,blurb:data[k].lead,href:pre+'/'+GUIDE_META[k][0]+'/',hue:GUIDE_META[k][1]}));
 }
 function data(cur,base,T,showBlurb,locale='en'){
   const total=1+raster.length+exportPages.length+util.length;
+  const item=(gm,g,p)=>{
+    const isCur=!!(cur&&p===cur),title=names[locale]?.[p.slug||'']||p.kw,blurb=showBlurb?(BLURB[p.slug||'']||''):'';
+    const translated=!p.main&&translations.get(locale,p.slug);
+    const href=p.main?(locale==='en'?'/':'/'+locale+'/'):translated?'/'+locale+'/'+p.slug+'/':base+p.slug+'/';
+    return {key:gm.key,kind:g[0],title,blurb,hue:p.hue,href,hreflang:(translated||p.main)?locale:'en',cur:isCur,search:(title+' '+p.kw+' '+blurb).toLowerCase()};
+  };
+  // AIRF T3: tool pages show related tools from their own group (12, rotated
+  // from the current tool so every tool is linked from its neighbours)
+  // instead of repeating the full 50-tool directory on all 833 tool pages.
+  // The homepage keeps the full searchable directory, and every tool stays
+  // linked from the homepage directory, the HTML sitemap and the XML sitemap.
+  if(cur){
+    const gi=GROUP_META.findIndex(gm=>gm.key===cur.group),gm=GROUP_META[gi],g=T.dir.groups[gi];
+    const list=gm.list(),at=list.indexOf(cur);
+    const related=list.filter(p=>p!==cur);
+    const start=at<0?0:at%related.length;
+    const picked=[...related.slice(start),...related.slice(0,start)].slice(0,12);
+    const groups=[{key:gm.key,id:gm.id,title:g[0],desc:g[1],count:picked.length,icon:ICONS[gi],items:picked.map(p=>item(gm,g,p))}];
+    return {total,related:true,heading:RELATED_HEADING[locale]||RELATED_HEADING.en,eyebrow:g[0],
+      allHref:(locale==='en'?'/':'/'+locale+'/')+'#all',allLabel:fill(SEE_ALL[locale]||SEE_ALL.en,{n:total}),
+      groups,d:T.dir,lead:g[1],guides:guideCards(locale,cur),guidesHeading:GUIDE_HEADING[locale]||'Guides'};
+  }
   const groups=GROUP_META.map((gm,gi)=>{
     const list=gm.list(),g=T.dir.groups[gi];
-    return {key:gm.key,id:gm.id,title:g[0],desc:g[1],count:list.length,icon:ICONS[gi],items:list.map(p=>{
-      const isCur=!!(cur&&p===cur),title=names[locale]?.[p.slug||'']||p.kw,blurb=showBlurb?(BLURB[p.slug||'']||''):'';
-      const translated=!p.main&&translations.get(locale,p.slug);
-      const href=p.main?(locale==='en'?'/':'/'+locale+'/'):translated?'/'+locale+'/'+p.slug+'/':base+p.slug+'/';
-      return {key:gm.key,kind:g[0],title,blurb,hue:p.hue,href,hreflang:(translated||p.main)?locale:'en',cur:isCur,search:(title+' '+p.kw+' '+blurb).toLowerCase()};
-    })};
+    return {key:gm.key,id:gm.id,title:g[0],desc:g[1],count:list.length,icon:ICONS[gi],items:list.map(p=>item(gm,g,p))};
   });
   return {total,groups,d:T.dir,lead:fill(T.dir.lead,{n:total}),guides:guideCards(locale),guidesHeading:GUIDE_HEADING[locale]||'Guides'};
 }
