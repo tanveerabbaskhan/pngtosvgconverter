@@ -55,7 +55,7 @@ function graph(o){
   g.push({'@type':'WebSite','@id':siteId,url:DOMAIN+'/',name:NAME,description:S.DESCRIPTION,publisher:{'@id':orgId},inLanguage:LOCALES.map(l=>l.code)});
   navItems(o).forEach(n=>g.push({'@type':'SiteNavigationElement','@id':DOMAIN+'/#nav-'+n.key+(o.kind==='static'||o.kind==='404'?'':'-'+(o.locale)),name:n.label,url:n.abs}));
   g.push({'@type':'ImageObject','@id':imgId,url:DOMAIN+S.OG.path,contentUrl:DOMAIN+S.OG.path,width:S.OG.w,height:S.OG.h,caption:o.ogAlt||S.OG.alt,inLanguage:lang});
-  const wp={'@type':o.pageType||'WebPage','@id':pageId,url,name:o.title,description:o.desc,inLanguage:lang,isPartOf:{'@id':siteId},primaryImageOfPage:{'@id':imgId},image:{'@id':imgId},datePublished:o.datePublished||PUBLISHED,dateModified:o.dateModified||MODIFIED,potentialAction:[{'@type':'ReadAction',target:[url]}]};
+  const wp={'@type':o.pageType||'WebPage','@id':pageId,url,name:o.title,description:o.desc,inLanguage:lang,isPartOf:{'@id':siteId},primaryImageOfPage:{'@id':imgId},image:{'@id':imgId},datePublished:o.datePublished||PUBLISHED,dateModified:(()=>{const pub=o.datePublished||PUBLISHED,mod=o.dateModified||MODIFIED;return mod>pub?mod:pub})(),potentialAction:[{'@type':'ReadAction',target:[url]}]};
   if(o.about)wp.about={'@id':orgId};
   if(o.pageType==='Article'){wp.headline=o.title;wp.author={'@type':'Person',name:'Tanveer Abbas',url:DOMAIN+'/about-us/',image:DOMAIN+'/images/tanveer-abbas.webp',sameAs:['https://www.linkedin.com/in/tanveer-abbas-khan/']};wp.publisher={'@id':orgId};wp.mainEntityOfPage={'@id':pageId}}
   if(o.pageType==='ContactPage')wp.mainEntity={'@id':orgId};

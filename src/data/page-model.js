@@ -206,6 +206,10 @@ const GUIDE_PATHS={convert:'guides/how-to-convert-png-to-svg',compare:'compare/p
   whiteBox:'guides/svg-white-box-background'};
 const GUIDE_HUES={convert:258,compare:172,nodes:140,logoSettings:258,cricutPrep:330,fileSize:200,transparent:172,photoLimits:24,blurrySvg:258,cricut5000:330,whiteBox:200};
 const GUIDE_PUBLISHED={logoSettings:'2026-12-26',cricutPrep:'2026-12-26',fileSize:'2026-12-26',transparent:'2026-12-26',photoLimits:'2026-12-26',blurrySvg:'2026-12-30',cricut5000:'2026-12-30',whiteBox:'2026-12-30'};
+const GUIDE_CONTENT_UPDATED='2026-12-30'; // EN guides last edited (owner local date; build server runs UTC)
+function guideDates(key,loc){const published=GUIDE_PUBLISHED[key]||'2026-11-25';const buildDate=new Date().toISOString().slice(0,10);
+  const floor=loc==='en'&&GUIDE_CONTENT_UPDATED>published?GUIDE_CONTENT_UPDATED:published;
+  return{published,modified:buildDate>floor?buildDate:floor}} // modified never predates published
 function guideData(loc){try{const d=require('./guides/'+loc);if(loc!=='en')return d;const g=Object.assign({},d,require('./guides/en-extra'));const pres=require('./guides/en-presentation');for(const k of Object.keys(pres))if(g[k]){const p=pres[k];const merged=Object.assign({},g[k],p);
   // Missed-items additions (2026-12-30): definition line first in the short
   // answer, extra sections before the closing routing section, extra FAQs and
@@ -222,9 +226,7 @@ const AUTHOR_ROLE={en:'SEO specialist · builder of pngtosvgconverter.com',hi:'S
 function guideByline(key,loc){
   const [by,pub,upd]=BYLINE[loc]||BYLINE.en;
   const fmt=d=>new Date(d+'T00:00:00Z').toLocaleDateString(loc==='en'?'en-GB':loc,{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
-  const published=GUIDE_PUBLISHED[key]||'2026-11-25';   // matches schema datePublished in layout.js
-  const buildDate=new Date().toISOString().slice(0,10);
-  const modified=buildDate>published?buildDate:published; // never show Updated before Published (timezone edge)
+  const {published,modified}=guideDates(key,loc);
   return `<div class="author-card"><img src="/images/tanveer-abbas.webp" alt="Tanveer Abbas" width="56" height="56" loading="lazy">`+
     `<div class="author-meta"><p class="author-name">${esc(by)} <strong>Tanveer Abbas</strong></p>`+
     `<p class="author-role">${esc(AUTHOR_ROLE[loc]||AUTHOR_ROLE.en)} · <a href="https://www.linkedin.com/in/tanveer-abbas-khan/" rel="noopener" target="_blank">LinkedIn</a></p>`+
@@ -272,7 +274,7 @@ function guidePage(key,loc){
   const T=loc==='en'?EN:require('./i18n/'+loc);
   const r=loc==='en'?'../../':'../../../';
   const o={locale:loc,T,ogAlt:T.meta.alt,path,r,base:r,kind:'static',alt:true,avail:guideLocales(key),
-    title:g.title,desc:g.desc,pageType:'Article',hue:GUIDE_HUES[key],datePublished:GUIDE_PUBLISHED[key],
+    title:g.title,desc:g.desc,pageType:'Article',hue:GUIDE_HUES[key],...(()=>{const d=guideDates(key,loc);return{datePublished:d.published,dateModified:d.modified}})(),
     homeHref:loc==='en'?'../../':'/'+loc+'/',uploadBtn:T.nav.upload,
     crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name:g.crumb,url}],
     faq:g.faq.map(([q,a])=>({q,a})),faqName:g.crumb+' FAQ',
