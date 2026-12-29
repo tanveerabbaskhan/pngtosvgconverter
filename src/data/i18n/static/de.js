@@ -12,7 +12,7 @@ const about={slug:'about-us',type:'AboutPage',about:true,
  lead:'Ein kostenloses, privates Werkzeugset, das Bilder in saubere, skalierbare SVGs umwandelt und vollständig in deinem Browser läuft.',
  crumb:'Über uns',
  body:`<h2>Wer diese Website betreibt</h2>
-<p>${N} ist ein unabhängiges Webtool-Projekt, das vom Team von ${N} betreut wird. Wir entwickeln kleine, gezielte Grafikwerkzeuge für Designer, Entwickler, Macher und alle, die eine Vektorversion eines Bildes brauchen, ohne Software zu installieren.</p>
+<p>${N} ist ein unabhängiges Webtool-Projekt, das von Tanveer Abbas betreut wird. Wir entwickeln kleine, gezielte Grafikwerkzeuge für Designer, Entwickler, Macher und alle, die eine Vektorversion eines Bildes brauchen, ohne Software zu installieren.</p>
 <h2>Warum es existiert</h2>
 <p>Ein Pixelbild in einen Vektor zu verwandeln bedeutet meist, für Desktop-Software zu zahlen oder private Arbeiten auf den Server eines Fremden hochzuladen. Wir wollten es besser machen: ein kostenloser, schneller Konverter, der das Ergebnis beim Einstellen zeigt und deine Dateien nie erhält.</p>
 <h2>Was du hier tun kannst</h2>

@@ -212,7 +212,7 @@ function guideByline(key,loc){
   const fmt=d=>new Date(d+'T00:00:00Z').toLocaleDateString(loc==='en'?'en-GB':loc,{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
   const published=GUIDE_PUBLISHED[key]||'2026-11-25';   // matches schema datePublished in layout.js
   const modified=new Date().toISOString().slice(0,10); // matches schema dateModified (build date)
-  return `<p class="guide-byline">${esc(by)} pngtosvgconverter.com team · ${esc(pub)} <time datetime="${published}">${esc(fmt(published))}</time> · ${esc(upd)} <time datetime="${modified}">${esc(fmt(modified))}</time></p>`;
+  return `<p class="guide-byline">${esc(by)} Tanveer Abbas · ${esc(pub)} <time datetime="${published}">${esc(fmt(published))}</time> · ${esc(upd)} <time datetime="${modified}">${esc(fmt(modified))}</time></p>`;
 }
 function guideBody(g,loc,key){
   const pre=loc==='en'?'':'/'+loc;

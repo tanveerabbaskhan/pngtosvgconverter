@@ -11,7 +11,7 @@ const fill=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m)
 // dateModified is the build date, so it updates on every deploy.
 const PUBLISHED='2026-11-25';
 const MODIFIED=new Date().toISOString().slice(0,10);
-const logoSvg='<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--accent)"/><path d="M8 21 13 11l4 7 3-4 4 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="11" r="2" fill="#fff"/><circle cx="24" cy="21" r="2" fill="#fff"/></svg>';
+const logoSvg='<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b57ff"/><stop offset="1" stop-color="#b13fd8"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#lg)"/><g fill="#fff"><rect x="9" y="30" width="5" height="5" rx="1" opacity=".45"/><rect x="9" y="23" width="5" height="5" rx="1" opacity=".7"/><rect x="16" y="30" width="5" height="5" rx="1" opacity=".85"/><rect x="16" y="23" width="5" height="5" rx="1" opacity=".55"/><rect x="9" y="16" width="5" height="5" rx="1" opacity=".35"/></g><path d="M14 34 C20 34 22 14 34 14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="14" cy="34" r="3.4" fill="#fff"/><circle cx="34" cy="14" r="3.4" fill="#fff"/><circle cx="34" cy="14" r="1.5" fill="#8a4be0"/></svg>';
 
 function hueCss(h){
   const h2=(h+55)%360;
@@ -57,7 +57,7 @@ function graph(o){
   g.push({'@type':'ImageObject','@id':imgId,url:DOMAIN+S.OG.path,contentUrl:DOMAIN+S.OG.path,width:S.OG.w,height:S.OG.h,caption:o.ogAlt||S.OG.alt,inLanguage:lang});
   const wp={'@type':o.pageType||'WebPage','@id':pageId,url,name:o.title,description:o.desc,inLanguage:lang,isPartOf:{'@id':siteId},primaryImageOfPage:{'@id':imgId},image:{'@id':imgId},datePublished:o.datePublished||PUBLISHED,dateModified:o.dateModified||MODIFIED,potentialAction:[{'@type':'ReadAction',target:[url]}]};
   if(o.about)wp.about={'@id':orgId};
-  if(o.pageType==='Article'){wp.headline=o.title;wp.author={'@id':orgId};wp.publisher={'@id':orgId};wp.mainEntityOfPage={'@id':pageId}}
+  if(o.pageType==='Article'){wp.headline=o.title;wp.author={'@type':'Person',name:'Tanveer Abbas',url:DOMAIN+'/about-us/',image:DOMAIN+'/images/tanveer-abbas.webp',sameAs:['https://www.linkedin.com/in/tanveer-abbas-khan/']};wp.publisher={'@id':orgId};wp.mainEntityOfPage={'@id':pageId}}
   if(o.pageType==='ContactPage')wp.mainEntity={'@id':orgId};
   if(o.crumbs&&o.crumbs.length){wp.breadcrumb={'@id':url+'#breadcrumb'}}
   if(o.app){wp.mainEntity={'@id':url+'#app'}}

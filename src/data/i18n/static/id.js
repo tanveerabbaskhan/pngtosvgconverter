@@ -12,7 +12,7 @@ const about={slug:'about-us',type:'AboutPage',about:true,
  lead:'Perangkat gratis dan privat untuk mengubah gambar menjadi SVG yang bersih dan dapat diskalakan, dibuat untuk berjalan sepenuhnya di browser Anda.',
  crumb:'Tentang Kami',
  body:`<h2>Siapa yang mengelola situs ini</h2>
-<p>${N} adalah proyek alat web independen yang dikelola oleh tim ${N}. Kami membuat utilitas grafis kecil dan terfokus untuk desainer, pengembang, kreator, dan siapa pun yang membutuhkan versi vektor dari sebuah gambar tanpa memasang perangkat lunak.</p>
+<p>${N} adalah proyek alat web independen yang dikelola oleh Tanveer Abbas. Kami membuat utilitas grafis kecil dan terfokus untuk desainer, pengembang, kreator, dan siapa pun yang membutuhkan versi vektor dari sebuah gambar tanpa memasang perangkat lunak.</p>
 <h2>Mengapa situs ini ada</h2>
 <p>Mengubah gambar piksel menjadi vektor biasanya berarti membayar perangkat lunak desktop atau mengunggah karya pribadi ke server orang asing. Kami menginginkan yang lebih baik: konverter gratis dan cepat yang menampilkan hasil saat Anda menyesuaikan, dan tidak pernah menerima file Anda.</p>
 <h2>Yang dapat Anda lakukan di sini</h2>

@@ -12,7 +12,7 @@ const about={slug:'about-us',type:'AboutPage',about:true,
  lead:'Une boîte à outils gratuite et privée pour transformer des images en SVG net et redimensionnable, conçue pour fonctionner entièrement dans votre navigateur.',
  crumb:'À propos',
  body:`<h2>Qui gère ce site</h2>
-<p>${N} est un projet indépendant d’outils web maintenu par l’équipe de ${N}. Nous créons de petits utilitaires graphiques ciblés pour les designers, développeurs, créateurs et toute personne qui a besoin de la version vectorielle d’une image sans installer de logiciel.</p>
+<p>${N} est un projet indépendant d’outils web maintenu par Tanveer Abbas. Nous créons de petits utilitaires graphiques ciblés pour les designers, développeurs, créateurs et toute personne qui a besoin de la version vectorielle d’une image sans installer de logiciel.</p>
 <h2>Pourquoi il existe</h2>
 <p>Transformer une image de pixels en vecteur oblige souvent à payer un logiciel de bureau ou à envoyer un travail privé sur le serveur d’un inconnu. Nous voulions mieux : un convertisseur gratuit, rapide, qui affiche le résultat pendant que vous réglez les paramètres et ne reçoit jamais vos fichiers.</p>
 <h2>Ce que vous pouvez faire ici</h2>

@@ -12,7 +12,7 @@ const about={slug:'about-us',type:'AboutPage',about:true,
  lead:'Darmowy i prywatny zestaw narzędzi do zamiany obrazów na czysty, skalowalny SVG, działający w całości w Twojej przeglądarce.',
  crumb:'O nas',
  body:`<h2>Kto prowadzi ten serwis</h2>
-<p>${N} to niezależny projekt narzędzi internetowych prowadzony przez zespół ${N}. Tworzymy małe, wyspecjalizowane narzędzia graficzne dla projektantów, programistów, twórców i każdego, kto potrzebuje wektorowej wersji obrazu bez instalowania oprogramowania.</p>
+<p>${N} to niezależny projekt narzędzi internetowych prowadzony przez Tanveer Abbas. Tworzymy małe, wyspecjalizowane narzędzia graficzne dla projektantów, programistów, twórców i każdego, kto potrzebuje wektorowej wersji obrazu bez instalowania oprogramowania.</p>
 <h2>Po co istnieje</h2>
 <p>Zamiana obrazu rastrowego na wektor zwykle oznacza płacenie za program na komputer albo przesyłanie prywatnych prac na serwer nieznajomego. Chcieliśmy czegoś lepszego: darmowego, szybkiego konwertera, który pokazuje wynik podczas ustawiania i nigdy nie otrzymuje Twoich plików.</p>
 <h2>Co możesz tu zrobić</h2>

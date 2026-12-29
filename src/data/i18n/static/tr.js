@@ -12,7 +12,7 @@ const about={slug:'about-us',type:'AboutPage',about:true,
  lead:'Görselleri temiz, ölçeklenebilir SVG’ye dönüştüren, tamamen tarayıcınızda çalışan ücretsiz ve gizlilik odaklı bir araç seti.',
  crumb:'Hakkımızda',
  body:`<h2>Bu siteyi kim yönetiyor</h2>
-<p>${N}, ${N} ekibi tarafından yürütülen bağımsız bir web araçları projesidir. Tasarımcılar, geliştiriciler, üreticiler ve yazılım kurmadan bir görselin vektör sürümüne ihtiyaç duyan herkes için küçük ve odaklı grafik araçlar geliştiriyoruz.</p>
+<p>${N}, Tanveer Abbas tarafından yürütülen bağımsız bir web araçları projesidir. Tasarımcılar, geliştiriciler, üreticiler ve yazılım kurmadan bir görselin vektör sürümüne ihtiyaç duyan herkes için küçük ve odaklı grafik araçlar geliştiriyoruz.</p>
 <h2>Neden var</h2>
 <p>Piksel görseli vektöre çevirmek genellikle masaüstü yazılıma para ödemek ya da özel çalışmalarınızı bilmediğiniz bir sunucuya yüklemek demektir. Daha iyisini istedik: ücretsiz, hızlı, ayar yaparken sonucu gösteren ve dosyalarınızı asla almayan bir dönüştürücü.</p>
 <h2>Burada neler yapabilirsiniz</h2>

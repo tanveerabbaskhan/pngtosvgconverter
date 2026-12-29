@@ -12,7 +12,7 @@ const about={slug:'about-us',type:'AboutPage',about:true,
  lead:'Set alat percuma dan peribadi untuk menukar imej kepada SVG yang bersih dan boleh diskalakan, dibina untuk berjalan sepenuhnya dalam pelayar anda.',
  crumb:'Tentang Kami',
  body:`<h2>Siapa yang mengendalikan tapak ini</h2>
-<p>${N} ialah projek alat web bebas yang diselenggara oleh pasukan ${N}. Kami membina utiliti grafik kecil yang tertumpu untuk pereka bentuk, pembangun, pencipta dan sesiapa sahaja yang memerlukan versi vektor sesuatu imej tanpa memasang perisian.</p>
+<p>${N} ialah projek alat web bebas yang diselenggara oleh Tanveer Abbas. Kami membina utiliti grafik kecil yang tertumpu untuk pereka bentuk, pembangun, pencipta dan sesiapa sahaja yang memerlukan versi vektor sesuatu imej tanpa memasang perisian.</p>
 <h2>Mengapa ia wujud</h2>
 <p>Menukar imej piksel kepada vektor lazimnya bermakna membayar perisian desktop atau memuat naik karya peribadi ke pelayan orang yang tidak dikenali. Kami mahukan sesuatu yang lebih baik: penukar percuma dan pantas yang menunjukkan hasil semasa anda melaras, dan tidak pernah menerima fail anda.</p>
 <h2>Apa yang boleh anda lakukan di sini</h2>

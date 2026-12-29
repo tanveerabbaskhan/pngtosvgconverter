@@ -12,7 +12,7 @@ const about={slug:'about-us',type:'AboutPage',about:true,
  lead:'En gratis och privat verktygslåda som gör om bilder till rena, skalbara SVG:er och körs helt i din webbläsare.',
  crumb:'Om oss',
  body:`<h2>Vem som driver webbplatsen</h2>
-<p>${N} är ett oberoende webbverktygsprojekt som drivs av teamet bakom ${N}. Vi bygger små, fokuserade grafikverktyg för designers, utvecklare, skapare och alla som behöver en vektorversion av en bild utan att installera program.</p>
+<p>${N} är ett oberoende webbverktygsprojekt som drivs av Tanveer Abbas. Vi bygger små, fokuserade grafikverktyg för designers, utvecklare, skapare och alla som behöver en vektorversion av en bild utan att installera program.</p>
 <h2>Varför den finns</h2>
 <p>Att göra om en pixelbild till en vektor innebär oftast att betala för ett skrivbordsprogram eller ladda upp privat material till en främlings server. Vi ville ha något bättre: en gratis, snabb konverterare som visar resultatet medan du justerar och aldrig tar emot dina filer.</p>
 <h2>Vad du kan göra här</h2>

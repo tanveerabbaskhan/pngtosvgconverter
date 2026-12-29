@@ -12,7 +12,7 @@ const about={slug:'about-us',type:'AboutPage',about:true,
  lead:'Un conjunto de herramientas gratuito y privado para convertir imágenes en SVG limpio y escalable, creado para funcionar por completo en tu navegador.',
  crumb:'Quiénes somos',
  body:`<h2>Quién gestiona este sitio</h2>
-<p>${N} es un proyecto independiente de herramientas web mantenido por el equipo de ${N}. Creamos utilidades gráficas pequeñas y concretas para diseñadores, desarrolladores, creadores y cualquier persona que necesite la versión vectorial de una imagen sin instalar software.</p>
+<p>${N} es un proyecto independiente de herramientas web mantenido por Tanveer Abbas. Creamos utilidades gráficas pequeñas y concretas para diseñadores, desarrolladores, creadores y cualquier persona que necesite la versión vectorial de una imagen sin instalar software.</p>
 <h2>Por qué existe</h2>
 <p>Convertir una imagen de píxeles en un vector suele implicar pagar por un programa de escritorio o subir un trabajo privado al servidor de un desconocido. Queríamos una alternativa mejor: un convertidor gratuito, rápido, que muestre el resultado mientras lo ajustas y que nunca reciba tus archivos.</p>
 <h2>Qué puedes hacer aquí</h2>

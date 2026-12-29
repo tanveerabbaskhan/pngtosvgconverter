@@ -13,7 +13,9 @@ const about={
  lead:'A free, private toolkit for turning images into clean, scalable SVG, built to run entirely in your browser.',
  crumb:'About us',
  body:`<h2>Who runs this site</h2>
-<p>pngtosvgconverter.com is an independent web-tools project maintained by the pngtosvgconverter.com team. We build small, focused graphics utilities for designers, developers, makers and anyone who needs a vector version of an image without installing software or creating an account.</p>
+<p><img src="/images/tanveer-abbas.webp" alt="Tanveer Abbas, builder of pngtosvgconverter.com" width="160" height="160" loading="lazy" style="border-radius:12px;float:left;margin:0 16px 8px 0"></p>
+<p>pngtosvgconverter.com is built and maintained by <strong>Tanveer Abbas</strong>, an SEO specialist with over 4 years of experience who builds free, browser-based SVG tools. The site is an independent web-tools project offering small, focused graphics utilities for designers, developers, makers and anyone who needs a vector version of an image without installing software or creating an account.</p>
+<p>Connect with Tanveer on <a href="https://www.linkedin.com/in/tanveer-abbas-khan/" rel="noopener" target="_blank">LinkedIn</a>.</p>
 <h2>Why it exists</h2>
 <p>Turning a pixel image into a vector usually means paying for desktop software or uploading private artwork to a stranger’s server. We wanted a better option: a converter that is free, fast, shows you the result as you adjust it, and never receives your files.</p>
 <h2>What you can do here</h2>
