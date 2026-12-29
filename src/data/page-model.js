@@ -201,9 +201,11 @@ function sitemapPage(loc='en',L){
 // hreflang/sitemap list only the locales that actually have each guide.
 const GUIDE_PATHS={convert:'guides/how-to-convert-png-to-svg',compare:'compare/png-vs-svg',nodes:'guides/how-to-reduce-svg-nodes',
   logoSettings:'guides/logo-to-svg-settings',cricutPrep:'guides/cricut-cut-file-prep',fileSize:'guides/make-svg-file-smaller',
-  transparent:'guides/transparent-background-tracing',photoLimits:'guides/photo-to-vector-limits'};
-const GUIDE_HUES={convert:258,compare:172,nodes:140,logoSettings:258,cricutPrep:330,fileSize:200,transparent:172,photoLimits:24};
-const GUIDE_PUBLISHED={logoSettings:'2026-12-26',cricutPrep:'2026-12-26',fileSize:'2026-12-26',transparent:'2026-12-26',photoLimits:'2026-12-26'};
+  transparent:'guides/transparent-background-tracing',photoLimits:'guides/photo-to-vector-limits',
+  blurrySvg:'guides/why-svg-blurry-after-conversion',cricut5000:'guides/cricut-file-too-large-5000-paths',
+  whiteBox:'guides/svg-white-box-background'};
+const GUIDE_HUES={convert:258,compare:172,nodes:140,logoSettings:258,cricutPrep:330,fileSize:200,transparent:172,photoLimits:24,blurrySvg:258,cricut5000:330,whiteBox:200};
+const GUIDE_PUBLISHED={logoSettings:'2026-12-26',cricutPrep:'2026-12-26',fileSize:'2026-12-26',transparent:'2026-12-26',photoLimits:'2026-12-26',blurrySvg:'2026-12-30',cricut5000:'2026-12-30',whiteBox:'2026-12-30'};
 function guideData(loc){try{const d=require('./guides/'+loc);return loc==='en'?Object.assign({},d,require('./guides/en-extra')):d}catch(e){return null}}
 const guideLocales=key=>LOCALES.map(l=>l.code).filter(c=>{const d=guideData(c);return d&&d[key]});
 const BYLINE={en:['By','Published','Updated'],hi:['लेखक','प्रकाशित','अद्यतन'],es:['Por','Publicado','Actualizado'],ru:['Автор','Опубликовано','Обновлено'],fr:['Par','Publié le','Mis à jour le'],de:['Von','Veröffentlicht','Aktualisiert'],it:['Di','Pubblicato','Aggiornato'],pt:['Por','Publicado','Atualizado'],ja:['著者','公開日','更新日'],ko:['작성','게시','업데이트'],ms:['Oleh','Diterbitkan','Dikemas kini'],pl:['Autor','Opublikowano','Zaktualizowano'],id:['Oleh','Diterbitkan','Diperbarui'],ar:['بقلم','نُشر في','حُدّث في'],bg:['От','Публикувано','Обновено'],tr:['Yazar','Yayınlandı','Güncellendi'],sv:['Av','Publicerad','Uppdaterad']};
@@ -221,6 +223,7 @@ function guideBody(g,loc,key){
   for(const sec of g.sections){
     h+='<h2>'+esc(sec.h)+'</h2>';
     for(const para of sec.p||[])h+='<p>'+esc(para)+'</p>';
+    if(sec.img)h+='<figure><img src="'+esc(sec.img.src)+'" alt="'+esc(sec.img.alt)+'" width="1200" height="630" loading="lazy" style="max-width:100%;height:auto;border-radius:12px">'+(sec.img.cap?'<figcaption>'+esc(sec.img.cap)+'</figcaption>':'')+'</figure>';
     if(sec.list)h+='<ul>'+sec.list.map(li=>'<li>'+esc(li)+'</li>').join('')+'</ul>';
     if(sec.table)h+=tbl(sec.table);
   }

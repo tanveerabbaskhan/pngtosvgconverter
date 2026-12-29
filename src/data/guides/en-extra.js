@@ -279,4 +279,160 @@ module.exports = {
       ['Bulk PNG to SVG converter', '/bulk-png-to-svg/'],
     ],
   },
+  blurrySvg: {
+    title: 'Why Your SVG Is Still Blurry After Converting From PNG',
+    desc: 'Converted PNG to SVG and it is still blurry? Check for a fake SVG with an embedded PNG, a low-resolution source, JPEG halos, or over-smoothing — and fix each one.',
+    h1: 'Why your SVG is still blurry after converting from PNG',
+    lead: 'You converted the PNG, downloaded the SVG, zoomed in — and the edges are still soft. That feels like a broken promise, because SVG is supposed to stay sharp at any size. In practice there are four different problems hiding behind that one symptom, and they need completely different fixes. One of them means the file was never a vector at all.',
+    crumb: 'Why your SVG is blurry',
+    cta: { label: 'Convert PNG to real SVG paths', path: '/' },
+    sections: [
+      { h: 'First suspect: it is not a vector, it is a PNG in an SVG wrapper', p: [
+        'Some converters skip tracing altogether. They take your PNG, encode it as base64 text, and wrap it in an SVG file with a single image element. The extension says .svg, your computer shows an SVG icon, and the file even scales in a browser — but inside, it is still the same grid of pixels. Zoom to 300%, print it on a banner, or upload it to Cricut Design Space or a laser cutter, and it behaves exactly like the PNG it secretly is: blurry edges and no cut paths.',
+        'The check takes five seconds and needs no software. Open the .svg file in any plain text editor — Notepad, TextEdit, VS Code. A genuine vector file is full of path data: long lines starting with path elements and coordinate commands. A fake one has a single image element followed by an enormous wall of base64 characters. If you see that wall, no setting will sharpen the file, because there is nothing to sharpen. Discard it and trace the original image properly.',
+        'I measured this with a simple test logo, a violet ring and a black bar drawn at 600 by 600 pixels. The PNG was 4,397 bytes. Wrapped as an embedded-image SVG it grew to 5,995 bytes — about 36% larger than the PNG, with zero paths — because base64 encoding inflates binary data. The same artwork as real vector shapes was 229 bytes with three shapes. So a "converted" SVG that is bigger than your PNG and contains no paths is a strong tell, and the text-editor check settles it instantly.',
+      ], img: { src: '/images/guides/svg-blurry-embedded-vs-vector.webp', alt: 'Pixelated circle from an embedded PNG inside an SVG compared with a smooth real vector circle', cap: 'Left: pixels embedded in an SVG wrapper, scaled up. Right: real vector paths, scaled up.' } },
+      { h: 'Second suspect: the source PNG was too small or too compressed', p: [
+        'A real tracer can only follow the edges you give it. Feed it a 150-pixel thumbnail or a heavily compressed JPG logo and every edge arrives wrapped in fuzzy grey anti-aliasing pixels and compression halos. The tracer reads those smudges as real mid-tone shapes and wraps extra wavy paths around them. The result is technically vector, but the outlines themselves are muddy, so it looks soft at any size.',
+        'The fix is unglamorous, and it works: start from the largest, cleanest copy you can find. Check old emails, press kits, the original design file, or the website at full size rather than a screenshot of it. As a working rule, a logo whose long side is under roughly 500 pixels will force the tracer to guess at corners and letterforms, and you will see those guesses when the SVG is used large. Upscaling the PNG first does not add information; it just gives the tracer smoother guesses to trace.',
+        'One exception helps single-colour artwork. If the logo, stamp or decal is one colour, trace it in monochrome mode. Collapsing the image to two brightness levels forces the fuzzy fringe pixels onto one crisp boundary instead of building grey halo shapes out of them. A small, slightly soft one-colour logo often traces surprisingly cleanly this way.',
+      ] },
+      { h: 'Third suspect: over-smoothing melted the corners', p: [
+        'Tracing is a balance between following the pixels and drawing clean curves. Push smoothness too far and the tracer stops respecting sharp geometry: square letter terminals round off, the apex of an A goes soft, a crisp 90-degree corner becomes a blob. Nothing is pixelated — the paths are smooth — but the artwork reads as blurry because every edge that should snap now drifts.',
+        'Judge smoothness on the sharpest feature in the design, not the average curve. Zoom into a corner that must stay square and a curve that must stay round, then lower smoothness until both hold. If no setting satisfies both, the source is too small and smoothness is only hiding that. For flat logos the useful smoothness range is usually narrow; more is not better.',
+      ] },
+      { h: 'Diagnosis checklist: which blur do you have?', table: { cap: 'Four kinds of blurry SVG and how to tell them apart', cols: ['What you see', 'Likely cause', 'The fix'], rows: [
+        ['Blurry at every zoom, file bigger than the PNG', 'Embedded PNG inside an SVG wrapper', 'Re-trace with a real tracer; verify paths in a text editor'],
+        ['Wobbly edges, grey fringe shapes around colours', 'Small or JPEG-compressed source', 'Find a larger source; fewer colours; monochrome for one-colour art'],
+        ['Rounded corners that should be sharp', 'Smoothness set too high', 'Lower smoothness; judge on the sharpest corner'],
+        ['Sharp on screen, blurry in print or PowerPoint', 'The app rasterised it, or you placed a PNG export', 'Insert the SVG itself; check the app supports SVG'],
+        ['Fine detail turned to mush, bold shapes fine', 'Detail too low or speck removal too high', 'Raise detail; lower speck removal; check letter holes'],
+      ] } },
+      { h: 'How to verify a real, sharp SVG before you rely on it', list: [
+        'Text-editor test: path elements present, no giant base64 image block.',
+        'Zoom test: at 400% the edges stay mathematically smooth, with no stair-steps and no grey fringe.',
+        'Background test: place it on black and on a saturated colour. Fringe layers and leftover white boxes confess immediately.',
+        'Size test: a simple logo should be kilobytes, not megabytes. Huge files usually mean embedded pixels or thousands of noise paths.',
+        'Use test: open it where it will actually be used — Design Space, your laser software, the website — before you delete the original.',
+      ], p: [
+        'One thing I will not pretend: tracing never recovers detail that was not in the pixels. A tracer redraws what it sees; it cannot know the curve the designer originally drew. With a clean, large, flat-colour source the redraw can be excellent. With a tiny, blurry screenshot, the best possible output is a clean version of a blurry idea, and redrawing or finding the original vector is the real fix.',
+      ] },
+    ],
+    faq: [
+      ['Why is my SVG blurry when I zoom in?', 'Either the file contains an embedded PNG instead of paths, or the trace followed a small, soft source and reproduced its wobble. Open the file in a text editor: a base64 image block means fake SVG; path data means the source or settings need work.'],
+      ['Can an SVG lose quality like a PNG?', 'A real vector cannot pixelate, because it stores shapes, not pixels. But a badly traced SVG can look soft through wobbly outlines, fringe layers or over-rounded corners — different problem, same appearance.'],
+      ['Why is my converted SVG bigger than the PNG?', 'Embedded-image SVGs grow by roughly a third from base64 encoding, and over-detailed traces carry thousands of paths. In my test a 4,397-byte PNG became a 5,995-byte wrapped SVG, while the true vector was 229 bytes.'],
+      ['Does upscaling the PNG before converting help?', 'Only cosmetically. Upscaling smooths pixels but adds no real edge information, so the tracer still guesses. A larger original file helps; an enlarged copy of a small file mostly does not.'],
+      ['How do I get a sharp SVG from a small logo?', 'Try monochrome mode if it is one colour, keep the colour count at the real palette, lower smoothness until corners hold, and check letter holes at 400% zoom. If it still looks soft, the source has hit its limit and redrawing wins.'],
+    ],
+    related: [
+      ['PNG to SVG converter', '/'],
+      ['Logo to SVG converter', '/logo-to-svg-converter/'],
+      ['Black and white image to SVG', '/black-and-white-image-to-svg-converter/'],
+      ['Tracing a logo to SVG: settings', '/guides/logo-to-svg-settings/'],
+      ['How to reduce SVG nodes', '/guides/how-to-reduce-svg-nodes/'],
+      ['SVG optimizer', '/svg-optimizer/'],
+    ],
+  },
+  cricut5000: {
+    title: 'Cricut Says File Too Large? The 5,000-Path Limit Explained',
+    desc: 'Design Space rejects SVGs over 5,000 paths. Why traced files blow the limit, how to count paths, and the fix order that saves your design — plus blurry uploads.',
+    h1: 'Cricut says "File Too Large"? It is counting paths, not megabytes',
+    lead: 'The error message is misleading. "File Too Large. To upload, reduce size, then try again" sounds like your file is too many megabytes, so people resize the design, zip the file, or rename it — and get the same error. Cricut Design Space is not measuring bytes or inches. It is counting paths, and it refuses SVGs with more than 5,000 of them.',
+    crumb: 'Cricut 5,000-path limit',
+    cta: { label: 'Open the PNG to SVG for Cricut converter', path: '/png-to-svg-for-cricut/' },
+    sections: [
+      { h: 'Paths, nodes and megabytes are three different numbers', p: [
+        'A path is one shape outline in the file: one letter, one speck, one layer piece. A node is a point along an outline; a single complicated path can carry thousands of nodes and still count as one path. File size is just bytes of text. Cricut documents the limit in paths — SVGs are restricted to 5,000 paths, and more than that causes the upload error. That is why a 400 KB file with 8,000 tiny shapes gets rejected while a much larger file with 200 clean shapes uploads without complaint, and why shrinking bytes with a compressor changes nothing.',
+        'To feel the numbers, I generated a test file: one clean triangle shape plus thousands of tiny speck paths, the way a noisy trace produces them. With 800 specks the file held 801 paths and 35,127 bytes — uploadable, but already silly. With 5,200 specks it held 5,201 paths and 227,805 bytes, over the limit, even though the visible design never changed. Delete the specks and the same design is 1 path and 122 bytes. The design was never too large. The crumbs were.',
+      ], img: { src: '/images/guides/cricut-5000-paths-specks.webp', alt: 'Triangle design buried in thousands of tiny speck paths compared with the same design cleaned to one path', cap: 'Same design, two files: thousands of speck paths versus one clean path.' } },
+      { h: 'Where thousands of paths come from', p: [
+        'Almost always, an auto-trace. A tracer reads pixels and draws an outline around every region it finds. On a clean flat logo that might be a dozen shapes. On a photo, a textured scan, a watercolour, or a JPG with compression noise, every speck, grain and colour wobble becomes its own shape. Gradients slice into bands, each band a path. Anti-aliased edges grow thin fringe rings. A design that should be 40 shapes arrives as 4,000, and a traced photo can pass 5,000 without trying.',
+        'Purchased files have their own version of the problem: alternate colourways, watermark previews and hidden layers stacked behind the design all count toward the total, even the parts you never see. So do duplicated outlines and text converted to thousands of tiny curves. Before simplifying anything, it is worth opening the file in a vector editor and looking at what is actually in there.',
+      ] },
+      { h: 'Count before you fix', list: [
+        'In Inkscape, select all and read the object count in the status bar. That is close to what Design Space counts.',
+        'In Illustrator, the Layers panel shows the object list; expand groups to see the real total.',
+        'Quick text check: open the SVG in a text editor and search for path elements. A file with thousands of matches is telling you its story.',
+        'If the count is far below 5,000 and upload still fails, the problem is something else — an embedded raster image, unsupported features, or a design larger than the mat. Do not attack a healthy file with aggressive simplification.',
+      ] },
+      { h: 'The fix order that saves the design', p: [
+        'Work on a copy, and go in this order, because each step removes geometry you do not need before touching geometry you do. First, delete what the job never cuts: hidden layers, alternate versions, off-canvas experiments, duplicates, and specks too small to survive weeding at the finished size. This alone often drops the count by most of its excess without moving a single visible edge. Second, merge overlapping shapes of the same colour into one path — union in Inkscape, unite in Illustrator — because stacked pieces that cut as one shape do not need separate outlines.',
+        'Third, if you still have the original PNG, retrace it with cut-friendly settings instead of repairing the noisy file: fewer colours (the number of vinyl colours you will actually cut), stronger speck removal, lower detail. A clean retrace lands far under the limit and usually cuts better than the repaired version. Fourth, simplify paths only if nodes are the issue — understand that simplification smooths points inside paths; it does not reduce the path count, which is why it so often changes nothing for this error. Last resort: split the design across two uploads and reassemble on the canvas. Clumsy, but it works when a design genuinely needs the detail.',
+      ] },
+      { h: 'The other Design Space complaint: blurry uploads and lost thin lines', p: [
+        'A related frustration has been filling craft forums: Design Space removed the old Simple, Moderately Complex and Complex upload choice for raster images. Makers who cut one-colour line art for years — screen-print stencils, iron-on designs — now find uploads coming out soft, with thin lines broken or missing, and only background-removal tools offered in place of the old complexity control. The current cleanup tools are Reduce Colors and Color Tolerance, and on desktop there is no despeckle or smooth tool to tidy a traced edge.',
+        'The reliable way around it is to stop asking Design Space to trace your artwork. Convert the image to SVG yourself, at the size you will cut, and upload the vector: Design Space treats SVG as cut-ready and uses it as designed, with no cleanup pass softening your lines. For one-colour art, a monochrome trace with the threshold set so thin lines stay solid gives you one clean layer. Check the preview at final size, confirm the finest line survives, and do a small test cut on scrap before committing good material.',
+      ] },
+      { h: 'When the design itself has to change', p: [
+        'Some designs should not be layered vinyl at all. Photographs, watercolour textures, gradients and hair-thin detail will fight you at every step: thousands of paths, unweedable pieces, an hour of picking at specks. That is what Print Then Cut is for. And if a file needs to stay above 5,000 paths to look right, no trick makes Design Space accept it — the design itself has to change, or the project has to change format. Knowing that early saves an evening.',
+      ] },
+    ],
+    faq: [
+      ['Why does Cricut say file too large when my SVG is only 400 KB?', 'Because the limit is 5,000 paths, not bytes. A small file full of tiny shapes fails; a bigger file with few clean shapes passes. Count paths, not megabytes.'],
+      ['Does resizing the design smaller fix the error?', 'No. The path count does not change when you scale the design. Reduce the number of shapes: delete specks and hidden layers, merge same-colour pieces, or retrace with fewer colours.'],
+      ['Will an SVG compressor fix the 5,000-path error?', 'No. Compressors shrink bytes and round numbers; the path count stays the same. You need fewer shape objects, which comes from cleanup or a cleaner trace.'],
+      ['Why did my PNG upload to Design Space come out blurry?', 'Design Space traces raster uploads itself, and since the Simple/Complex choice was removed, one-colour line art often traces soft with broken thin lines. Convert to SVG first and upload the vector, which is used as designed.'],
+      ['How many paths should a normal cut file have?', 'A typical decal or layered design is tens to a few hundred paths. If you are in the thousands, the trace captured noise, texture or hidden extras that the blade never needed.'],
+    ],
+    related: [
+      ['PNG to SVG for Cricut converter', '/png-to-svg-for-cricut/'],
+      ['Preparing an SVG cut file', '/guides/cricut-cut-file-prep/'],
+      ['Layered SVG maker', '/layered-svg-maker/'],
+      ['How to reduce SVG nodes', '/guides/how-to-reduce-svg-nodes/'],
+      ['Image to stencil generator', '/image-to-stencil-generator/'],
+      ['Black and white image to SVG', '/black-and-white-image-to-svg-converter/'],
+    ],
+  },
+  whiteBox: {
+    title: 'White Box Behind Your SVG? Remove the Traced Background',
+    desc: 'Your SVG has a white rectangle behind the artwork. Why opaque backgrounds get traced, how to diagnose the background shape, and how to remove it without losing white details.',
+    h1: 'White box behind your SVG? The background got traced too',
+    lead: 'On a white page your converted SVG looks perfect. Put it on a dark website header, a coloured shirt design or a presentation slide, and there it is: a glaring white rectangle around the artwork. Nothing is broken — the converter did exactly what it was asked. It traced everything in the image, including the background.',
+    crumb: 'White box behind SVG',
+    cta: { label: 'Open the transparent image to SVG converter', path: '/transparent-image-to-svg-converter/' },
+    sections: [
+      { h: 'Why the white box appears', p: [
+        'A PNG can have a transparent background or an opaque one, and from the outside they often look identical. If the image is a logo on solid white — no transparency at all — the tracer sees a big white region with artwork inside it, and faithfully draws both. The white becomes a full-canvas rectangle shape sitting behind everything else. On white it is invisible. Everywhere else it is a box.',
+        'The same thing happens in other colours: a logo photographed on a desk, a screenshot with a grey backdrop, artwork on a brand-coloured square. Whatever fills the corners of the image becomes a shape in the SVG unless something tells the tracer to treat it as background. The file size clue is tiny — in a test file I built, the background rectangle added just 47 bytes — which is why the box surprises people: the file looks clean in every way except visually, on the wrong background.',
+      ], img: { src: '/images/guides/svg-white-box-background.webp', alt: 'Logo with a traced white background rectangle on a dark page compared with the same logo after background removal, white text preserved', cap: 'Left: background traced as a white rectangle. Right: background removed, white lettering inside the artwork kept.' } },
+      { h: 'Diagnose it properly before deleting anything', p: [
+        'First confirm the box is really a shape and not just your preview. Place the SVG on a dark or saturated background; a traced background shows as a solid rectangle with hard corners, while a transparent file lets the colour through everywhere outside the artwork. A checkerboard preview proves the same thing from the other side: squares visible around the artwork mean transparency, solid white means a shape.',
+        'Then open the file in a vector editor and select the suspected rectangle. A true background object spans the full canvas, sits behind everything, and is one flat colour. Hide it temporarily and look at what remains. That hide-and-check step is the whole diagnosis, because the dangerous mistake is deleting every white object in the file: white lettering, highlights, the white of an eye in a mascot, and the holes inside letters are also white shapes, and they are part of the artwork. The background is one specific rectangle, not a colour.',
+      ] },
+      { h: 'Removing it without losing white details', list: [
+        'Best case, reconvert with background removal on: tell the tracer the background colour is empty before it draws anything. Edges are handled during tracing, which is cleaner than surgery afterwards.',
+        'Check interior whites after reconverting. If the artwork contains white that touches the background — white text on a badge edge, a pale highlight at the border — background removal may punch holes where they connect. Zoom into those areas before downloading.',
+        'If interior whites got eaten, trace without removal and delete only the background rectangle in an editor, using the hide-and-check method above.',
+        'For cutting machines, always remove the box: a background rectangle is a cut line, and the machine will happily cut a big square around your design or treat the whole thing as one solid block.',
+        'Verify on dark and on a mid-tone colour, and at the size it will be used. Fringe rings from the old background edge show up at this step too.',
+      ] },
+      { h: 'The fake-transparent PNG: checkerboard baked into the image', p: [
+        'A cousin of the white box deserves its own warning, because it wastes so much time. Image searches are full of "transparent PNGs" that are actually pictures of a checkerboard: someone screenshotted or saved the preview, so the grey-and-white squares are baked into the pixels. There is no transparency to preserve. Trace it and the checkerboard becomes dozens of little square shapes behind your artwork; place it anywhere and the squares travel with it.',
+        'Spot it before converting: zoom into the "transparent" area. Real transparency in an editor shows the checkerboard as a preview pattern that stays fixed while you scroll and zoom; baked-in squares scale with the image and have soft, compressed edges. If you downloaded the file and the squares are in the pixels, find a genuinely transparent source or remove the background as a solid pattern — but know that the artwork edges in such files are usually contaminated with grey, and results will be rough. A clean source beats any cleanup.',
+      ] },
+      { h: 'Prevention: start transparent, stay transparent', p: [
+        'Whenever a transparent version of the artwork exists, use it. Fully transparent pixels produce no shapes, so no background rectangle is ever drawn and the SVG drops onto any colour. If only a white-background version exists, switch on background removal during conversion rather than deleting shapes afterwards, and keep the colour count close to the real palette so near-white edge pixels get absorbed instead of forming a pale fringe ring around the artwork.',
+        'That fringe is the white box in miniature: edge pixels that blended artwork colour with white during anti-aliasing, traced as their own near-white shapes. It hides on white pages and glows on dark ones. Fewer colours, background removal, and a dark-background check before downloading catch nearly all of it. For signatures, scans and one-colour line art, monochrome mode sidesteps the whole family of problems: paper becomes empty, ink becomes shapes, and there is no background to remove.',
+      ] },
+      { h: 'When the background is actually part of the design', p: [
+        'Sometimes the rectangle should stay: a badge, a label, a sticker with a white border, artwork designed on a coloured card. The question is intent. If the shape has rounded corners, a border, or padding that looks designed, it is probably artwork. If it is a hard-edged rectangle filling the exact canvas, it is probably a traced background. And if you are sending the file to someone else — a printer, a client, a marketplace — a transparent version plus a version on white covers both uses and prevents the confused email later.',
+      ] },
+    ],
+    faq: [
+      ['Why does my SVG have a white background after converting?', 'The source PNG had an opaque white background, so the tracer drew it as a rectangle shape. Reconvert with background removal on, or delete the background rectangle in a vector editor.'],
+      ['How do I remove the white box without deleting white text?', 'Delete only the full-canvas background rectangle, not every white shape. Hide it first in an editor and check that lettering, highlights and letter holes survive before deleting.'],
+      ['My PNG was transparent but the SVG still has a box. Why?', 'The PNG may be fake-transparent, with a checkerboard baked into the pixels, or the converter filled transparency with white. Zoom into the transparent area of the source to check which one you have.'],
+      ['Will the white box affect Cricut cutting?', 'Yes. The rectangle is a shape, so the machine treats it as a cut line or one solid block. Always remove traced backgrounds from cut files and verify on a dark preview.'],
+      ['What is the pale outline around my artwork on dark backgrounds?', 'A fringe of near-white edge pixels traced as their own shapes, left over from the original white background. Lower the colour count, use background removal, and check on dark before downloading.'],
+    ],
+    related: [
+      ['Transparent image to SVG converter', '/transparent-image-to-svg-converter/'],
+      ['Transparent and white-background tracing', '/guides/transparent-background-tracing/'],
+      ['Logo to SVG converter', '/logo-to-svg-converter/'],
+      ['PNG to SVG converter', '/'],
+      ['Image to stencil generator', '/image-to-stencil-generator/'],
+      ['Why your SVG is blurry', '/guides/why-svg-blurry-after-conversion/'],
+    ],
+  },
 };
