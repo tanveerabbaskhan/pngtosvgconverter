@@ -2,9 +2,9 @@
 // than from a shared template. Same shape as ./en.js.
 module.exports = {
   logoSettings: {
-    title: 'Tracing a Logo to SVG: Settings That Keep Edges Sharp',
+    title: 'Logo to SVG: Settings That Keep Edges and Letters Sharp',
     desc: 'Trace a logo to SVG cleanly: match the real colour count, keep corners sharp, check letter holes, and know when redrawing beats tracing.',
-    h1: 'Tracing a logo to SVG: get the settings right first',
+    h1: 'Logo to SVG: Settings That Keep Edges and Letters Sharp',
     lead: 'A logo is the best case for tracing — flat colour, bold shapes, no gradients — and still the easiest trace to spoil. One slider too far and corners melt, thin strokes fatten, and a two-colour mark quietly grows a dozen grey fringe layers. This guide is about the handful of decisions that decide the result.',
     crumb: 'Logo tracing settings',
     cta: { label: 'Open the logo to SVG converter', path: '/logo-to-svg-converter/' },
@@ -13,7 +13,7 @@ module.exports = {
         'Ask where the PNG came from before you trace it. A logo pulled from a website header might be 300 px wide; the same logo in an old press kit, a PDF, or an email signature attachment could be 2000 px. Tracing follows edges, so every extra pixel is evidence about where a curve really runs. Below roughly 500 px on the long side, expect the tracer to guess at corners and letterforms, and expect to see those guesses when the SVG is used large.',
         'Check the file at 400% zoom before converting. If edges already look soft, stair-stepped or ringed with compression artefacts, the trace will faithfully reproduce that softness as wobbly paths. A slightly blurry source can still work for a small website placement; it will not become a crisp sign or vehicle graphic no matter how you set the sliders.',
       ] },
-      { h: 'Set the colour count to the real palette', p: [
+      { h: 'Set the colour count to the real palette', img: { src: '/images/guides/logo-colours-corners.webp', alt: 'Two-colour logo palette compared with sixteen colours, and a sharp corner compared with an over-smoothed rounded corner', cap: 'Match the real colour count, and treat smoothness as a trade against sharp corners.' }, p: [
         'Count the flat colours in the mark itself, not the shades along its edges. Anti-aliasing blends each colour into the background, so a navy-and-gold logo on white contains dozens of in-between pixels — but only two colours you actually want. Ask for two to four and the tracer assigns those edge pixels to the nearest real colour. Ask for twenty-four and it dutifully builds thin halo shapes out of them, which show up as dirty outlines when the logo sits on a different background.',
       ], table: { cap: 'Colour count starting points for common logo types', cols: ['Logo type', 'Colours to request', 'Watch out for'], rows: [
         ['Single-colour wordmark or icon', '2', 'Grey fringe layers if you ask for more'],
@@ -60,7 +60,7 @@ module.exports = {
   cricutPrep: {
     title: 'Preparing an SVG Cut File for Cricut and Silhouette',
     desc: 'Make an SVG that cuts cleanly: closed paths, colour layers, weeding limits, correct sizing, a test cut, and DXF for Silhouette Basic edition.',
-    h1: 'Preparing an SVG cut file that survives the mat',
+    h1: 'Preparing an SVG Cut File for Cricut and Silhouette',
     lead: 'A file can look perfect on screen and still fail on the machine: open paths the blade cannot follow, details too fine to weed, layers in the wrong order, a size that changed on import. Cut files have physical rules that screen graphics do not, and most failed cuts are decided before the mat is loaded.',
     crumb: 'Preparing an SVG cut file',
     cta: { label: 'Open the PNG to SVG for Cricut converter', path: '/png-to-svg-for-cricut/' },
@@ -69,7 +69,7 @@ module.exports = {
         'A cutting blade follows an outline and must return to its starting point, so each piece of vinyl or cardstock needs a closed path. Traced artwork usually provides this, but hand-drawn strokes, hairline outlines and single lines from a sketch trace do not — the software either ignores them, cuts them as a slit, or asks you to convert them to outlines first. If a detail matters, it needs two edges and a filled middle, however thin.',
         'Zoom in on the tightest parts of the design before uploading. Gaps between path ends, doubled outlines sitting almost on top of each other, and self-intersecting loops are where blades hesitate, drag and tear material. Fixing one bad junction in the file is cheaper than re-cutting a whole sheet.',
       ] },
-      { h: 'Layers are colours, and colours are separate cuts', p: [
+      { h: 'Layers are colours, and colours are separate cuts', img: { src: '/images/guides/cricut-colour-layers.webp', alt: 'Three stacked SVG colour layers beside a cut-ready checklist: closed paths, few colours, no tiny specks, under 5,000 paths, test cut first', cap: 'Every colour is a separate cut. The checklist that keeps a file cuttable.' }, p: [
         'On a cutting machine, each colour in the SVG becomes its own layer and its own pass on its own material. That makes colour count a practical decision, not just an aesthetic one: a six-colour design is six cuts, six weedings and six alignments. Traced files are notorious for extra near-identical shades — three reds that differ by a hair — each demanding its own mat. Merge shades that no eye can tell apart before you upload.',
       ], list: [
         'Group or attach pieces that must keep their relative positions, such as the dots over letters in a word, so the software does not rearrange them to save material.',
@@ -116,12 +116,12 @@ module.exports = {
   fileSize: {
     title: 'How to Make an SVG File Smaller for the Web',
     desc: 'Shrink an SVG for the web: fewer nodes, rounded precision, metadata removal, minify vs compress, and what gzip and Brotli already do for you.',
-    h1: 'Making an SVG smaller without wrecking it',
+    h1: 'How to Make an SVG File Smaller for the Web',
     lead: 'An SVG is text, so its size is simply how much text you ship: path coordinates, editor baggage, whitespace. That gives you several independent levers, and they are not interchangeable. Pulling the wrong one either saves almost nothing or quietly deforms the artwork.',
     crumb: 'Making an SVG smaller',
     cta: { label: 'Open the SVG optimizer', path: '/svg-optimizer/' },
     sections: [
-      { h: 'First, find out where the bytes actually are', p: [
+      { h: 'First, find out where the bytes actually are', img: { src: '/images/guides/svg-file-size-where-bytes-go.webp', alt: 'Bar chart showing node and path data as the largest part of a traced SVG file, ahead of embedded PNG data, coordinate precision and editor metadata', cap: 'Typical traced logo: nodes dominate the file size, metadata barely matters.' }, p: [
         'Open the file and look at its proportions before changing anything. A 200 KB SVG might be 190 KB of path data from an over-detailed trace, or 20 KB of paths wrapped in 180 KB of embedded fonts, editor metadata and a base64 raster image someone pasted inside. The first needs retracing or simplification; the second just needs the baggage deleted. Guessing wastes effort and risks the artwork for no gain.',
         'Also check whether the file is really vector at all. An SVG that contains an embedded PNG is a raster image in a trench coat: it will not scale cleanly and no optimizer setting will fix that. The honest move is to trace it properly or serve the raster directly.',
       ] },
@@ -167,9 +167,9 @@ module.exports = {
     ],
   },
   transparent: {
-    title: 'Tracing Transparent and White-Background Images to SVG',
+    title: 'Tracing Transparent and White-Background Images Without Halos',
     desc: 'Trace transparent or white-background images without halos: how alpha is handled, fringe fixes, mono mode for signatures, and shadow problems.',
-    h1: 'Transparent and white backgrounds: tracing without the halo',
+    h1: 'Tracing Transparent and White-Background Images Without Halos',
     lead: 'Backgrounds cause more disappointing traces than the artwork itself. A white box sneaks into the SVG, a pale fringe outlines every shape, or a soft shadow turns into grey blobs. The fix depends on what kind of background your image actually has — and they are not all the same problem.',
     crumb: 'Transparent backgrounds',
     cta: { label: 'Open the transparent image to SVG converter', path: '/transparent-image-to-svg-converter/' },
@@ -178,7 +178,7 @@ module.exports = {
         'A transparent PNG stores an alpha value per pixel: fully see-through, fully solid, or somewhere between. When tracing, fully transparent pixels simply produce no shapes, so the SVG keeps an empty, see-through background that works on any colour. That is the clean case, and if your source has real transparency, most background problems never happen.',
         'The in-between pixels are where it gets interesting. Anti-aliased edges blend the artwork colour with transparency, so edge pixels are semi-transparent versions of the shape colour. A tracer must decide which side of the boundary they belong to. Handled well, you get a smooth edge; handled badly, a fringe. This is also why a transparent PNG that looks perfect on a checkerboard can still trace with a faint outline.',
       ] },
-      { h: 'Halos and fringes: where the pale outline comes from', p: [
+      { h: 'Halos and fringes: where the pale outline comes from', img: { src: '/images/guides/transparent-halo-fringe.webp', alt: 'A violet circle on a dark background with a pale halo fringe compared with the same circle with a clean edge', cap: 'The halo is fringe pixels traced as a pale outline. It only shows on dark backgrounds.' }, p: [
         'The classic halo is a thin light outline around dark artwork, and it usually means the source was cut out from a white background at some point. The edge pixels still carry white mixed into them, and the tracer, asked for enough colours, builds a real shape out of that near-white ring. On a white page you never see it; on a dark header or a coloured shirt it glows.',
       ], list: [
         'Reduce the colour count so near-white edge shades get absorbed into the artwork or the background instead of forming their own layer.',
@@ -219,9 +219,9 @@ module.exports = {
     ],
   },
   photoLimits: {
-    title: 'Converting Photos to Vector: What Actually Happens',
+    title: 'Converting a Photo to Vector: The Honest Limits',
     desc: 'Photo-to-vector tracing, honestly: posterized bands, colour counts, gradient limits, file-size blowup, and when keeping the photo is smarter.',
-    h1: 'Converting a photo to vector: the honest version',
+    h1: 'Converting a Photo to Vector: The Honest Limits',
     lead: 'Photo-to-vector tools work, but not in the way the phrase suggests. They do not turn a photograph into a scalable photograph. They redraw it as flat colour shapes — sometimes a striking poster style, sometimes a muddy mess — and knowing which outcome you are buying saves a lot of slider time.',
     crumb: 'Photo to vector limits',
     cta: { label: 'Open the photo to vector converter', path: '/photo-to-vector-converter/' },
@@ -230,7 +230,7 @@ module.exports = {
         'A photograph is continuous tone: skin shading, sky gradients, out-of-focus backgrounds, thousands of colours changing pixel by pixel. A vector file stores flat regions with hard boundaries. Tracing a photo therefore means deciding where one flat region ends and the next begins in an image that has no such boundaries. Every result is a simplification, and the only question is whether the simplification looks intentional.',
         'This is also why traced photos never become truly resolution-independent in the way a logo does. The shapes scale, but the detail was discarded at trace time. Enlarging a traced photo gives you bigger flat bands, not a sharper photograph.',
       ] },
-      { h: 'Posterization and banding are the same thing', p: [
+      { h: 'Posterization and banding are the same thing', img: { src: '/images/guides/photo-posterized-bands.webp', alt: 'A smooth photo gradient compared with the same gradient forced into eight flat colour bands and three flat colour bands', cap: 'Fewer colours, bigger bands. That trade is the whole photo-to-vector story.' }, p: [
         'When a gradient is forced into a handful of flat colours, it breaks into visible steps called bands. In a sky or a studio backdrop, banding reads as a printing error. Across a whole image with a deliberate palette, the same effect is posterization — the screen-print, pop-art look — and it can be genuinely attractive. The difference is intent and consistency: bands that follow the forms of the subject look designed; bands that slice across a face at random do not.',
         'Faces are the hardest test. Skin is a subtle gradient with almost no hard edges, so banding lands as contour lines across cheeks and foreheads, and small colour shifts around eyes and lips get exaggerated. Portraits traced at low colour counts often look sunburned or bruised. If the photo is a person and the result must flatter them, tracing is usually the wrong process.',
       ] },
@@ -282,7 +282,7 @@ module.exports = {
   blurrySvg: {
     title: 'Why Your SVG Is Still Blurry After Converting From PNG',
     desc: 'Converted PNG to SVG and it is still blurry? Check for a fake SVG with an embedded PNG, a low-resolution source, JPEG halos, or over-smoothing — and fix each one.',
-    h1: 'Why your SVG is still blurry after converting from PNG',
+    h1: 'Why Your SVG Is Still Blurry After Converting From PNG',
     lead: 'You converted the PNG, downloaded the SVG, zoomed in — and the edges are still soft. That feels like a broken promise, because SVG is supposed to stay sharp at any size. In practice there are four different problems hiding behind that one symptom, and they need completely different fixes. One of them means the file was never a vector at all.',
     crumb: 'Why your SVG is blurry',
     cta: { label: 'Convert PNG to real SVG paths', path: '/' },
@@ -335,9 +335,9 @@ module.exports = {
     ],
   },
   cricut5000: {
-    title: 'Cricut Says File Too Large? The 5,000-Path Limit Explained',
+    title: 'Cricut Says \'File Too Large\'? The 5,000-Path Limit, Explained',
     desc: 'Design Space rejects SVGs over 5,000 paths. Why traced files blow the limit, how to count paths, and the fix order that saves your design — plus blurry uploads.',
-    h1: 'Cricut says "File Too Large"? It is counting paths, not megabytes',
+    h1: 'Cricut Says \'File Too Large\'? The 5,000-Path Limit, Explained',
     lead: 'The error message is misleading. "File Too Large. To upload, reduce size, then try again" sounds like your file is too many megabytes, so people resize the design, zip the file, or rename it — and get the same error. Cricut Design Space is not measuring bytes or inches. It is counting paths, and it refuses SVGs with more than 5,000 of them.',
     crumb: 'Cricut 5,000-path limit',
     cta: { label: 'Open the PNG to SVG for Cricut converter', path: '/png-to-svg-for-cricut/' },
@@ -385,9 +385,9 @@ module.exports = {
     ],
   },
   whiteBox: {
-    title: 'White Box Behind Your SVG? Remove the Traced Background',
+    title: 'White Box Behind Your SVG? How to Remove a Traced Background',
     desc: 'Your SVG has a white rectangle behind the artwork. Why opaque backgrounds get traced, how to diagnose the background shape, and how to remove it without losing white details.',
-    h1: 'White box behind your SVG? The background got traced too',
+    h1: 'White Box Behind Your SVG? How to Remove a Traced Background',
     lead: 'On a white page your converted SVG looks perfect. Put it on a dark website header, a coloured shirt design or a presentation slide, and there it is: a glaring white rectangle around the artwork. Nothing is broken — the converter did exactly what it was asked. It traced everything in the image, including the background.',
     crumb: 'White box behind SVG',
     cta: { label: 'Open the transparent image to SVG converter', path: '/transparent-image-to-svg-converter/' },

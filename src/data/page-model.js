@@ -108,7 +108,7 @@ function homePage(loc){
   const hero=heroMark({kw:T.h1.kw,tail:T.h1.tail,lead:T.lead,sub:false});
   const body='<!--@@HOME@@-->';PEND.home=mainContent.parts(T,'');
   const gd=guideData(loc)||{};const lp=loc==='en'?'':'/'+loc;
-  PEND.home.guides=Object.entries(GUIDE_PATHS).filter(([k])=>gd[k]).map(([k,gp])=>({href:lp+'/'+gp+'/',title:gd[k].crumb,desc:gd[k].desc}));
+  PEND.home.guides=(loc==='en'?GUIDE_ORDER:Object.keys(GUIDE_PATHS)).filter(k=>gd[k]).map(k=>({href:lp+'/'+GUIDE_PATHS[k]+'/',title:gd[k].title,desc:gd[k].desc}));
   PEND.home.guidesHref=lp+'/guides/';
   const dir=dirModule.html(null,r,T,loc==='en',loc);
   const o={locale:loc,T,path:'/',r,base:r,kind:'home',title:T.meta.title,desc:T.meta.desc,ogAlt:T.meta.alt,alt:true,hue:main.hue,homeHref:'./',uploadBtn:T.nav.upload,
@@ -209,28 +209,43 @@ const GUIDE_PUBLISHED={logoSettings:'2026-12-26',cricutPrep:'2026-12-26',fileSiz
 function guideData(loc){try{const d=require('./guides/'+loc);return loc==='en'?Object.assign({},d,require('./guides/en-extra')):d}catch(e){return null}}
 const guideLocales=key=>LOCALES.map(l=>l.code).filter(c=>{const d=guideData(c);return d&&d[key]});
 const BYLINE={en:['By','Published','Updated'],hi:['लेखक','प्रकाशित','अद्यतन'],es:['Por','Publicado','Actualizado'],ru:['Автор','Опубликовано','Обновлено'],fr:['Par','Publié le','Mis à jour le'],de:['Von','Veröffentlicht','Aktualisiert'],it:['Di','Pubblicato','Aggiornato'],pt:['Por','Publicado','Atualizado'],ja:['著者','公開日','更新日'],ko:['작성','게시','업데이트'],ms:['Oleh','Diterbitkan','Dikemas kini'],pl:['Autor','Opublikowano','Zaktualizowano'],id:['Oleh','Diterbitkan','Diperbarui'],ar:['بقلم','نُشر في','حُدّث في'],bg:['От','Публикувано','Обновено'],tr:['Yazar','Yayınlandı','Güncellendi'],sv:['Av','Publicerad','Uppdaterad']};
+const AUTHOR_ROLE={en:'SEO specialist · builder of pngtosvgconverter.com',hi:'SEO विशेषज्ञ · pngtosvgconverter.com के निर्माता',es:'Especialista SEO · creador de pngtosvgconverter.com',ru:'SEO-специалист · создатель pngtosvgconverter.com',fr:'Spécialiste SEO · créateur de pngtosvgconverter.com',de:'SEO-Spezialist · Ersteller von pngtosvgconverter.com',it:'Specialista SEO · creatore di pngtosvgconverter.com',pt:'Especialista em SEO · criador do pngtosvgconverter.com',ja:'SEOスペシャリスト · pngtosvgconverter.com の開発者',ko:'SEO 전문가 · pngtosvgconverter.com 제작자',ms:'Pakar SEO · pembina pngtosvgconverter.com',pl:'Specjalista SEO · twórca pngtosvgconverter.com',id:'Spesialis SEO · pembuat pngtosvgconverter.com',ar:'أخصائي SEO · منشئ pngtosvgconverter.com',bg:'SEO специалист · създател на pngtosvgconverter.com',tr:'SEO uzmanı · pngtosvgconverter.com kurucusu',sv:'SEO-specialist · skapare av pngtosvgconverter.com'};
 function guideByline(key,loc){
   const [by,pub,upd]=BYLINE[loc]||BYLINE.en;
   const fmt=d=>new Date(d+'T00:00:00Z').toLocaleDateString(loc==='en'?'en-GB':loc,{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
   const published=GUIDE_PUBLISHED[key]||'2026-11-25';   // matches schema datePublished in layout.js
   const buildDate=new Date().toISOString().slice(0,10);
   const modified=buildDate>published?buildDate:published; // never show Updated before Published (timezone edge)
-  return `<p class="guide-byline">${esc(by)} Tanveer Abbas · ${esc(pub)} <time datetime="${published}">${esc(fmt(published))}</time> · ${esc(upd)} <time datetime="${modified}">${esc(fmt(modified))}</time></p>`;
+  return `<div class="author-card"><img src="/images/tanveer-abbas.webp" alt="Tanveer Abbas" width="56" height="56" loading="lazy">`+
+    `<div class="author-meta"><p class="author-name">${esc(by)} <strong>Tanveer Abbas</strong></p>`+
+    `<p class="author-role">${esc(AUTHOR_ROLE[loc]||AUTHOR_ROLE.en)} · <a href="https://www.linkedin.com/in/tanveer-abbas-khan/" rel="noopener" target="_blank">LinkedIn</a></p>`+
+    `<p class="author-dates">${esc(pub)} <time datetime="${published}">${esc(fmt(published))}</time> · ${esc(upd)} <time datetime="${modified}">${esc(fmt(modified))}</time></p></div></div>`;
 }
+const slugify=(t,i)=>{const s=t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return s||'section-'+(i+1)};
 function guideBody(g,loc,key){
   const pre=loc==='en'?'':'/'+loc;
-  const tbl=t=>'<div class="sx-tblwrap"><table class="sx-tbl"><caption>'+esc(t.cap)+'</caption><thead><tr>'+t.cols.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-  let h=guideByline(key,loc);
-  for(const sec of g.sections){
-    h+='<h2>'+esc(sec.h)+'</h2>';
+  const T=loc==='en'?EN:require('./i18n/'+loc);
+  const tbl=t=>'<div class="sx-tblwrap guide-table"><table class="sx-tbl"><caption>'+esc(t.cap)+'</caption><thead><tr>'+t.cols.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  const ids=g.sections.map((sec,i)=>slugify(sec.h,i));
+  let h='<article class="guide-article">'+guideByline(key,loc);
+  if(g.sections.length>=3){
+    h+='<nav class="guide-toc" aria-label="'+esc(T.nav.toc||'On this page')+'"><p>'+esc(T.nav.toc||'On this page')+'</p><ol>'+
+      g.sections.map((sec,i)=>'<li><a href="#'+ids[i]+'">'+esc(sec.h)+'</a></li>').join('')+
+      '<li><a href="#faq">FAQ</a></li></ol></nav>';
+  }
+  g.sections.forEach((sec,i)=>{
+    h+='<h2 id="'+ids[i]+'">'+esc(sec.h)+'</h2>';
     for(const para of sec.p||[])h+='<p>'+esc(para)+'</p>';
-    if(sec.img)h+='<figure><img src="'+esc(sec.img.src)+'" alt="'+esc(sec.img.alt)+'" width="1200" height="630" loading="lazy" style="max-width:100%;height:auto;border-radius:12px">'+(sec.img.cap?'<figcaption>'+esc(sec.img.cap)+'</figcaption>':'')+'</figure>';
+    if(sec.callout)h+='<aside class="guide-callout"><p>'+esc(sec.callout)+'</p></aside>';
+    if(sec.img)h+='<figure class="guide-figure"><img src="'+esc(sec.img.src)+'" alt="'+esc(sec.img.alt)+'" width="1200" height="630" loading="lazy">'+(sec.img.cap?'<figcaption>'+esc(sec.img.cap)+'</figcaption>':'')+'</figure>';
     if(sec.list)h+='<ul>'+sec.list.map(li=>'<li>'+esc(li)+'</li>').join('')+'</ul>';
     if(sec.table)h+=tbl(sec.table);
-  }
-  h+='<p><a class="btn primary lg" href="'+pre+g.cta.path+'">'+esc(g.cta.label)+'</a></p>';
-  h+='<h2 id="faq">FAQ</h2>'+g.faq.map(([q,a])=>'<details class="sx-q"><summary><h3>'+esc(q)+'</h3></summary><div class="sx-a"><p>'+esc(a)+'</p></div></details>').join('');
-  h+='<ul>'+g.related.map(([label,path])=>'<li><a href="'+pre+path+'">'+esc(label)+'</a></li>').join('')+'</ul>';
+  });
+  h+='<div class="guide-cta"><p>'+esc(g.cta.label)+'</p><a class="btn primary lg" href="'+pre+g.cta.path+'">'+esc(g.cta.label)+'</a></div>';
+  h+='<h2 id="faq">FAQ</h2><div class="guide-faq">'+g.faq.map(([q,a])=>'<details class="sx-q"><summary><h3>'+esc(q)+'</h3></summary><div class="sx-a"><p>'+esc(a)+'</p></div></details>').join('')+'</div>';
+  const relTitle=loc==='en'?'Keep reading':(T.nav.guides||'Guides');
+  h+='<h2>'+esc(relTitle)+'</h2><ul class="guide-related">'+g.related.map(([label,path])=>'<li><a href="'+pre+path+'">'+esc(label)+'<span aria-hidden="true">→</span></a></li>').join('')+'</ul>';
+  h+='</article>';
   return h;
 }
 function guidePage(key,loc){
@@ -250,13 +265,45 @@ function guidePage(key,loc){
 }
 
 /* ---------------- guides hub (/guides/ in every locale) */
+// Problem-first grouping for the EN hub; other locales render one grid with
+// their translated guides (no untranslated group headings).
+const GUIDE_GROUPS=[
+  {label:'Fix a problem',featured:true,keys:['blurrySvg','cricut5000','whiteBox']},
+  {label:'Tracing and settings',keys:['convert','logoSettings','transparent','photoLimits','cricutPrep']},
+  {label:'File size and format',keys:['nodes','fileSize','compare']},
+];
+const GUIDE_ORDER=GUIDE_GROUPS.flatMap(g=>g.keys);
+function guideWordCount(g){
+  let text=g.lead||'';
+  for(const sec of g.sections||[]){text+=' '+(sec.h||'')+' '+(sec.p||[]).join(' ')+' '+(sec.list||[]).join(' ');
+    if(sec.table)text+=' '+sec.table.rows.flat().join(' ');}
+  for(const [q,a] of g.faq||[])text+=' '+q+' '+a;
+  return text.split(/\s+/).filter(Boolean).length;
+}
+function guideCard(k,loc,data,chip,featured){
+  const g=data[k],lp='../';
+  const [by]=BYLINE[loc]||BYLINE.en;
+  const published=GUIDE_PUBLISHED[k]||'2026-11-25';
+  const date=new Date(published+'T00:00:00Z').toLocaleDateString(loc==='en'?'en-GB':loc,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+  const mins=Math.max(1,Math.round(guideWordCount(g)/200));
+  const read=loc==='en'?mins+' min read':mins+' min';
+  return `<li class="gcard${featured?' gcard-featured':''}"><span class="gchip">${esc(chip)}</span>`+
+    `<h3><a href="${lp}${GUIDE_PATHS[k]}/">${esc(g.title)}</a></h3><p>${esc(g.desc)}</p>`+
+    `<p class="gmeta">${esc(by)} Tanveer Abbas · <time datetime="${published}">${esc(date)}</time> · ${read}</p></li>`;
+}
 function guidesHubPage(loc){
   const T=loc==='en'?EN:require('./i18n/'+loc);
   const data=guideData(loc)||{};
-  const lp=loc==='en'?'../':'../';
-  const items=Object.entries(GUIDE_PATHS).filter(([k])=>data[k]).map(([k,gp])=>
-    `<li><a href="${lp}${gp}/">${esc(data[k].crumb)}</a><p>${esc(data[k].desc)}</p></li>`).join('');
-  const body=`<ul class="guide-list">${items}</ul>`;
+  let body;
+  if(loc==='en'){
+    body=GUIDE_GROUPS.map(gr=>{
+      const cards=gr.keys.filter(k=>data[k]).map(k=>guideCard(k,loc,data,gr.label,gr.featured)).join('');
+      return cards?`<section class="ggroup"><h2>${esc(gr.label)}</h2><ul class="ggrid">${cards}</ul></section>`:'';
+    }).join('');
+  }else{
+    const cards=Object.keys(GUIDE_PATHS).filter(k=>data[k]).map(k=>guideCard(k,loc,data,T.nav.guides,false)).join('');
+    body=`<ul class="ggrid">${cards}</ul>`;
+  }
   staticPage({slug:'guides',type:'CollectionPage',title:T.nav.guides+' | pngtosvgconverter.com',
     desc:T.guidesHub.lead,h1:T.nav.guides,lead:T.guidesHub.lead,crumb:T.nav.guides,body},loc);
 }

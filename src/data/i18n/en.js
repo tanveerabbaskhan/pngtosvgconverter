@@ -6,7 +6,7 @@ module.exports={
  lead:'Convert PNG to SVG online in seconds. This free PNG to SVG converter traces your image into clean vector paths in your browser, with no upload, signup or watermark.',
  skip:'Skip to main content',
  nav:{converter:'Converter',guides:'Guides',all:'All converters',faq:'FAQ',about:'About us',contact:'Contact us',menu:'Menu',theme:'Toggle theme',upload:'Upload image',main:'Main navigation',toc:'On this page'},
- guidesHub:{lead:'Practical guides on tracing, settings, file size and cut files — written from how the tools actually behave.'},
+ guidesHub:{lead:'Problem-first guides: why your SVG is blurry, why Cricut rejects the file, why a white box appears — and how to fix each one, with measured tests.'},
  toc:{how:'How it works',proc:'Conversion process',chart:'Chart and features',faq:'FAQ',all:'All converters'},
  ui:{
   toolH2:'PNG to SVG converter tool',step1:'Add your image',dropAria:'Upload an image',drop:'Drop your PNG here, or click to browse',paste:'You can also paste with Ctrl+V. Nothing is uploaded.',

@@ -3,9 +3,9 @@
 // in ./<loc>.js with the same keys; wording and examples are adapted per language.
 module.exports = {
   convert: {
-    title: 'How to Convert PNG to SVG — Settings That Keep It Clean',
+    title: 'How to Convert PNG to SVG Without a Messy Trace',
     desc: 'Convert PNG to SVG step by step: the right preset, colour count and smoothness for logos, icons, line art and photos, plus the mistakes that make traces messy.',
-    h1: 'How to convert PNG to SVG without a messy trace',
+    h1: 'How to Convert PNG to SVG Without a Messy Trace',
     lead: 'A PNG is a grid of pixels; an SVG is shapes. Converting means tracing those pixels into paths, and the settings decide whether the result is a clean logo or a thousand wobbly blobs. This guide walks through the exact choices, in order.',
     crumb: 'How to convert PNG to SVG',
     cta: { label: 'Open the free PNG to SVG converter', path: '/' },
@@ -14,7 +14,7 @@ module.exports = {
         'Flat artwork traces well: logos, icons, clipart, signatures and diagrams with a handful of solid colours. Photographs and soft gradients trace badly, because a vector file can only store flat colour regions — a sky gradient becomes visible bands. If your image is a photo and you need it to stay photographic, keep the PNG.',
         'Start from the largest version you have. A 2000 px logo gives the tracer clean edges to follow; the same logo at 200 px forces it to guess where curves were, and the guess shows up as lumps. If the PNG has a white box around the artwork, use a transparent version if one exists — the background is otherwise traced as a shape too.',
       ] },
-      { h: 'The five steps', list: [
+      { h: 'The five steps', img: { src: '/images/guides/convert-five-steps.webp', alt: 'Five-step PNG to SVG workflow: start with a clean PNG, pick a preset, set colours, zoom in to check edges, download real vector paths', cap: 'The five steps in order. Most messy traces are decided at step one.' }, list: [
         'Drop the PNG onto the converter (or paste it with Ctrl+V). Nothing is uploaded; tracing runs in your browser.',
         'Pick the preset that matches the artwork: Logo for flat marks, Illustration for cartoons, Line art for sketches and signatures, Photo for posterised photo art.',
         'Set the colour count to the number of flat colours actually in the image. A two-colour logo traced with 24 colours gains noise layers; a cartoon traced with 4 loses its shading.',
@@ -63,9 +63,9 @@ module.exports = {
     ],
   },
   compare: {
-    title: 'PNG vs SVG — Which One Should You Use? (With Examples)',
+    title: 'PNG vs SVG: Which Format Should You Actually Use?',
     desc: 'PNG vs SVG compared honestly: scaling, file size, transparency, editing and print. See when each format wins, and when converting PNG to SVG is worth it.',
-    h1: 'PNG vs SVG: which format should you actually use?',
+    h1: 'PNG vs SVG: Which Format Should You Actually Use?',
     lead: 'Neither format is “better”. PNG stores pixels and is unbeatable for photographs; SVG stores shapes and is unbeatable for logos, icons and anything that must scale. The right choice depends on what the image is and where it will live.',
     crumb: 'PNG vs SVG',
     cta: { label: 'Convert a PNG to SVG free', path: '/' },
@@ -73,7 +73,7 @@ module.exports = {
       { h: 'The one-sentence difference', p: [
         'A PNG is a grid of coloured pixels with a fixed size: enlarge it and the pixels stretch into blur. An SVG is a list of mathematical shapes — lines, curves and fills — that the browser or printer redraws at whatever size you ask for, so it is sharp at 16 px and at billboard size from the same file.',
       ] },
-      { h: 'Side by side', table: { cap: 'PNG and SVG compared on the things that decide real projects', cols: ['Feature', 'PNG (raster)', 'SVG (vector)'], rows: [
+      { h: 'Side by side', img: { src: '/images/guides/png-vs-svg-zoom.webp', alt: 'A circle enlarged eight times as blocky PNG pixels compared with the same circle as one smooth SVG curve', cap: 'Enlarged 8x: PNG shows its pixel grid, SVG stays a smooth curve.' }, table: { cap: 'PNG and SVG compared on the things that decide real projects', cols: ['Feature', 'PNG (raster)', 'SVG (vector)'], rows: [
         ['Scaling', 'Blurs or pixelates when enlarged', 'Scales to any size with no loss'],
         ['File size', 'Grows with pixel count and detail', 'Grows with shape complexity; tiny for flat art'],
         ['Photographs', 'Excellent — millions of colours, smooth gradients', 'Poor — gradients become flat bands'],
@@ -124,12 +124,12 @@ module.exports = {
   nodes: {
     title: 'How to Reduce SVG Nodes Without Breaking the Shape',
     desc: 'Too many nodes make SVGs slow, huge and uncuttable. Five ways to reduce SVG nodes — retracing, simplifying, precision — and how to check nothing broke.',
-    h1: 'How to reduce SVG nodes without breaking the shape',
+    h1: 'How to Reduce SVG Nodes Without Breaking the Shape',
     lead: 'Every point on a path is a node. A clean logo needs a few hundred; a careless trace can produce tens of thousands, and the file gets slow to render, painful to edit and refused by cutting software. Here is how to bring the count down safely.',
     crumb: 'How to reduce SVG nodes',
     cta: { label: 'Open the SVG optimizer', path: '/svg-optimizer/' },
     sections: [
-      { h: 'Why node count matters', p: [
+      { h: 'Why node count matters', img: { src: '/images/guides/svg-nodes-before-after.webp', alt: 'A curve traced with 61 jagged nodes compared with the same curve simplified to 5 smooth nodes', cap: 'Same shape: pixel-step tracing needs dozens of nodes, a clean curve needs a handful.' }, p: [
         'Nodes are the anchor points a path is built from. Browsers must compute every one on each render, editors slow down when selecting them, and Cricut Design Space refuses SVGs with more than about 5,000 paths. File size follows the same curve: each node is numbers in the file, so halving the nodes roughly halves the path data.',
         'The goal is not the smallest possible number. Remove too many and curves turn faceted, corners round off and thin details collapse. The goal is the fewest nodes that still look identical at the size the artwork will be used.',
       ] },
