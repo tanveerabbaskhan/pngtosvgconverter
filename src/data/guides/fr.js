@@ -7,17 +7,17 @@ module.exports = {
     h1: 'Comment vectoriser un PNG sans tracé brouillon',
     lead: 'Un PNG est une grille de pixels ; un SVG, un ensemble de formes. Convertir, c’est tracer ces pixels en chemins vectoriels, et ce sont les réglages qui décident si le résultat est un logo impeccable ou mille taches tremblantes. Voici les choix à faire, dans l’ordre.',
     crumb: 'Convertir un PNG en SVG',
-    cta: { label: 'Ouvrir le convertisseur PNG vers SVG gratuit', path: '/' },
+    cta: { label: 'Ouvrir le convertisseur gratuit PNG en SVG', path: '/' },
     sections: [
       { h: 'Avant de commencer : votre PNG est-il vectorisable ?', p: [
         'Les visuels plats se vectorisent très bien : logos, icônes, dessins, signatures et schémas aux couleurs unies peu nombreuses. Les photos et les dégradés doux, eux, passent mal, car un fichier vectoriel ne stocke que des zones de couleur unie — le dégradé d’un ciel devient des bandes visibles. Si votre image est une photo et doit rester photographique, gardez le PNG.',
-        'Partez toujours de la plus grande version dont vous disposez. Un logo de 2000 px offre au traceur des contours nets à suivre ; le même logo à 200 px l’oblige à deviner où passaient les courbes, et cette devinette se voit sous forme de bosses. Si le PNG comporte un cadre blanc autour du dessin et qu’une version transparente existe, prenez-la : sinon, le fond sera lui aussi tracé comme une forme.',
+        'Partez toujours de la plus grande version dont vous disposez. Un logo de 2000 px offre au traceur des contours nets à suivre ; le même logo à 200 px l’oblige à deviner où passaient les courbes, et ces approximations se voient sous forme de bosses. Si le PNG comporte un cadre blanc autour du dessin et qu’une version transparente existe, prenez-la : sinon, le fond sera lui aussi tracé comme une forme.',
       ] },
       { h: 'Les cinq étapes', list: [
         'Déposez le PNG dans le convertisseur (ou collez-le avec Ctrl+V). Rien n’est envoyé : le tracé se fait dans votre navigateur.',
-        'Choisissez le préréglage adapté au visuel : Logo pour les marques plates, Illustration pour les dessins, Trait pour les croquis et signatures, Photo pour l’art photo postérisé.',
+        'Choisissez le préréglage adapté au visuel : Logo pour les marques plates, Illustration pour les dessins, Dessin au trait pour les croquis et signatures, Photo pour l’art photo postérisé.',
         'Réglez le nombre de couleurs sur celles réellement présentes. Un logo bicolore tracé avec 24 couleurs gagne des calques de bruit ; un dessin tracé avec 4 perd ses ombres.',
-        'Ajustez le lissage jusqu’à ce que les angles sonnent juste : bas, il garde les angles vifs ; haut, il arrondit les marches d’escalier des pixels. Bougez un curseur à la fois en regardant l’aperçu en direct.',
+        'Ajustez le lissage jusqu’à ce que les angles paraissent justes : bas, il garde les angles vifs ; haut, il arrondit les marches d’escalier des pixels. Bougez un curseur à la fois en regardant l’aperçu en direct.',
         'Comparez à 200–400 % de zoom avec la poignée, vérifiez le nombre de nœuds et le poids du fichier, puis téléchargez le SVG ou copiez son code.',
       ] },
       { h: 'Réglages selon le type d’image', p: [
@@ -26,15 +26,15 @@ module.exports = {
         ['Logo', 'Logo', '4–8', '70%', '25–30%', '12 px²'],
         ['Icône', 'Logo', '3–6', '70%', '20%', '12 px²'],
         ['Illustration plate', 'Illustration', '12–20', '75%', '45%', '8 px²'],
-        ['Trait / croquis', 'Trait (Mono)', '2 (encre)', '85%', '35%', '4 px²'],
+        ['Dessin au trait / croquis', 'Dessin au trait (Mono)', '2 (encre)', '85%', '35%', '4 px²'],
         ['Signature', 'Mono, seuil 160', '2 (encre)', '85%', '55%', '3 px²'],
-        ['Document scanné', 'Mono + Denoise 1.5', '2 (encre)', '85%', '40%', '40 px²'],
+        ['Document numérisé', 'Mono + réduction du bruit 1,5', '2 (encre)', '85%', '40%', '40 px²'],
         ['Photographie', 'Photo', '32–48', '55%', '60%', '24 px²'],
       ] } },
       { h: 'Les quatre erreurs qui ruinent un tracé', list: [
-        'Trop de couleurs. Les contours anticrénelés cachent des teintes intermédiaires ; demander 64 couleurs les transforme en halos autour de chaque forme. Calquez le nombre sur la vraie palette.',
+        'Trop de couleurs. Les contours anticrénelés cachent des teintes intermédiaires ; demander 64 couleurs les transforme en halos autour de chaque forme. Alignez le nombre de couleurs sur la palette réelle.',
         'Tout lisser. Un lissage élevé fait fondre les angles vifs du logo et les traits fins des lettres. Un logo veut en général 20–30 %, pas 80 %.',
-        'Ignorer les taches. Poussière, bruit façon JPEG et grain du papier deviennent des centaines de chemins minuscules qui gonflent le fichier et bloquent les machines de découpe. Montez « Supprimer les taches » jusqu’à leur disparition, puis arrêtez : trop loin, et les points des i et les points finaux disparaissent aussi.',
+        'Ignorer les taches. Poussière, bruit façon JPEG et grain du papier deviennent des centaines de chemins minuscules qui gonflent le fichier et bloquent les machines de découpe. Montez « Supprimer les taches » jusqu’à leur disparition, puis arrêtez : trop loin, et les points des i et les points en fin de phrase disparaissent aussi.',
         'Tracer depuis un original minuscule. Agrandir un favicon de 64 px n’invente pas de détail. Attendez-vous à un rendu doux, ou redessinez la marque en plus grand avant de tracer.',
       ] },
       { h: 'Vérifiez le résultat avant de télécharger', p: [
@@ -49,7 +49,7 @@ module.exports = {
       ['Convertir un PNG en SVG améliore-t-il la qualité ?', 'Cela n’ajoute pas un détail qui n’a jamais existé, mais supprime la pixellisation : les formes tracées s’agrandissent à toute taille sans flou. Un PNG grand et propre donne un SVG propre ; un PNG petit et flou donne un SVG doux mais simplifié.'],
       ['Pourquoi mon SVG est-il plus lourd que le PNG ?', 'Photos et dégradés exigent beaucoup de formes, ce qui peut dépasser un PNG bien compressé. Réduisez les couleurs, baissez le détail, montez « Supprimer les taches », ou acceptez que cette image reste en PNG.'],
       ['Le texte de mon PNG restera-t-il modifiable ?', 'Non. Les lettres sont tracées en contours : elles s’agrandissent parfaitement mais ne sont plus du texte vivant. Retapez le texte important dans votre outil de design si vous devez le modifier plus tard.'],
-      ['Puis-je convertir un PNG à fond transparent ?', 'Oui. Les pixels transparents ne deviennent jamais des formes, le SVG garde donc son fond transparent. Pour un fond blanc, activez « Supprimer le fond » dans le convertisseur.'],
+      ['Puis-je convertir un PNG à fond transparent ?', 'Oui. Les pixels transparents ne deviennent jamais des formes, le SVG garde donc son fond transparent. Pour un fond blanc, activez « Supprimer l’arrière-plan » dans le convertisseur.'],
       ['Est-ce gratuit, et mon fichier est-il envoyé ?', 'Le convertisseur est gratuit, sans inscription ni filigrane, et le PNG est tracé entièrement dans votre navigateur — le fichier n’atteint jamais un serveur.'],
     ],
     related: [
@@ -63,12 +63,12 @@ module.exports = {
     title: 'PNG ou SVG : lequel choisir selon votre image ?',
     desc: 'PNG vs SVG comparés sans langue de bois : agrandissement, poids, transparence, retouche et découpe. Voyez quel format gagne pour chaque usage.',
     h1: 'PNG vs SVG : quel format utiliser, au juste ?',
-    lead: 'Aucun des deux n’est « meilleur » dans l’absolu. Le PNG stocke des pixels et reste imbattable pour les photographies ; le SVG stocke des formes et reste imbattable pour les logos, les icônes et tout ce qui doit changer de taille. Le bon choix dépend de l’image et de l’endroit où elle vivra.',
+    lead: 'Aucun des deux n’est « meilleur » dans l’absolu. Le PNG stocke des pixels et reste imbattable pour les photographies ; le SVG stocke des formes et reste imbattable pour les logos, les icônes et tout ce qui doit changer de taille. Le bon choix dépend de l’image et de l’usage que vous en ferez.',
     crumb: 'PNG vs SVG',
     cta: { label: 'Convertir un PNG en SVG gratuitement', path: '/' },
     sections: [
       { h: 'La différence en une phrase', p: [
-        'Un PNG est une grille de pixels colorés de taille fixe : agrandissez-le et les pixels s’étirent en flou. Un SVG est une liste de formes mathématiques — lignes, courbes et remplissages — que le navigateur ou l’imprimante redessine à la taille demandée : net à 16 px comme sur un panneau publicitaire, avec le même fichier.',
+        'Un PNG est une grille de pixels colorés de taille fixe : agrandissez-le et les pixels deviennent flous. Un SVG est une liste de formes mathématiques — lignes, courbes et remplissages — que le navigateur ou l’imprimante redessine à la taille demandée : net à 16 px comme sur un panneau publicitaire, avec le même fichier.',
       ] },
       { h: 'Côte à côte', table: { cap: 'PNG et SVG comparés sur ce qui décide des vrais projets', cols: ['Critère', 'PNG (matriciel)', 'SVG (vectoriel)'], rows: [
         ['Agrandissement', 'Flou ou pixellisé quand on l’agrandit', 'S’agrandit à toute taille sans perte'],
@@ -83,19 +83,19 @@ module.exports = {
         ['Impression et signalétique', 'Exige un original haute résolution', 'Indépendant de la résolution, à toute taille d’impression'],
       ] } },
       { h: 'Quand le PNG gagne', list: [
-        'Photographies et visuels d’allure photo : dégradés, ombres et texture.',
+        'Photographies et visuels de type photographique : dégradés, ombres et texture.',
         'Captures d’écran et images au petit texte qui doit rester exact au pixel près.',
         'Partout où le SVG n’est pas accepté : beaucoup de réseaux sociaux, clients e-mail et logiciels anciens veulent encore du PNG ou du JPG.',
         'Images complexes dont le tracé SVG serait plus lourd que le PNG d’origine.',
       ] },
       { h: 'Quand le SVG gagne', list: [
         'Logos, icônes, illustrations et schémas — tout visuel plat qui apparaît en plusieurs tailles.',
-        'Sites web : un petit fichier, net sur écrans retina, recolorable en CSS.',
+        'Sites web : un petit fichier, net sur écrans retina, dont les couleurs se changent en CSS.',
         'Impression, signalétique, produits dérivés et broderie, où le même visuel est produit en beaucoup de tailles.',
         'Découpe et gravure : Cricut, Silhouette, laser et vinyle exigent des chemins vectoriels.',
       ] },
       { h: 'Le mythe du poids de fichier', p: [
-        '« Le SVG est toujours plus léger » n’est vrai que pour les visuels plats. Un logo simple peut peser 3 Ko en SVG contre 80 Ko en grand PNG. Tracez une photographie, en revanche, et le SVG peut atteindre des mégaoctets de chemins minuscules pendant que le PNG reste à quelques centaines de kilo-octets. C’est la complexité qui décide : les formes coûtent peu, les pixels aussi — gagne le format dont votre image contient le moins.',
+        '« Le SVG est toujours plus léger » n’est vrai que pour les visuels plats. Un logo simple peut peser 3 Ko en SVG contre 80 Ko en grand PNG. Tracez une photographie, en revanche, et le SVG peut atteindre des mégaoctets de chemins minuscules pendant que le PNG reste à quelques centaines de kilo-octets. C’est la complexité qui décide : les formes coûtent peu, les pixels aussi — le format gagnant est celui qui a le moins d’éléments à stocker.',
       ] },
       { h: 'Décision rapide', list: [
         'C’est une photo ou plein de dégradés ? Gardez le PNG (ou JPG/WebP).',
@@ -113,7 +113,7 @@ module.exports = {
     ],
     related: [
       ['Convertir un PNG en SVG', '/guides/how-to-convert-png-to-svg/'],
-      ['Convertisseur matriciel vers vectoriel', '/raster-to-vector-converter/'],
+      ['Convertisseur d’image matricielle en vectoriel', '/raster-to-vector-converter/'],
       ['Convertisseur SVG vers PNG', '/svg-to-png-converter/'],
       ['Réduire les nœuds d’un SVG', '/guides/how-to-reduce-svg-nodes/'],
     ],
@@ -137,13 +137,13 @@ module.exports = {
         'Retracez avec moins de couleurs et moins de détail. C’est le levier principal pour les visuels tracés : chaque calque de couleur et chaque cran de détail ajoute des chemins. Un logo tracé en 8 couleurs au lieu de 32 perd souvent la plupart de ses nœuds sans changement visible.',
         'Montez « Supprimer les taches » et le lissage pendant le tracé. Poussière et franges d’anticrénelage deviennent des chemins minuscules ; les éliminer au tracé est plus propre que les supprimer après.',
         'Simplifiez les chemins existants. La simplification (dans Inkscape, Illustrator ou un optimiseur) retire les nœuds qui modifient à peine la courbe. Travaillez sur une copie et comparez à 200 % de zoom.',
-        'Arrondissez la précision des nombres. Des coordonnées comme 123.456789 n’ont aucun sens visible ; deux décimales suffisent pour l’écran et la plupart des impressions. Le fichier maigrit sans retirer un seul nœud.',
+        'Réduisez la précision des coordonnées. Des coordonnées comme 123.456789 n’ont aucun sens visible ; deux décimales suffisent pour l’écran et la plupart des impressions. Le fichier maigrit sans retirer un seul nœud.',
         'Supprimez ce que personne ne voit : calques masqués, groupes vides, métadonnées de l’éditeur et formes entièrement couvertes par d’autres. Fusionner les chemins de même remplissage réduit aussi le superflu.',
       ] },
-      { h: 'Optimiseur, compresseur ou minifieur ?', table: { cap: 'Ce que chaque outil de nettoyage fait à votre SVG', cols: ['Outil', 'Retire des nœuds ?', 'Arrondit les nombres ?', 'Idéal pour'], rows: [
+      { h: 'Optimiseur, compresseur ou minificateur ?', table: { cap: 'Ce que chaque outil de nettoyage fait à votre SVG', cols: ['Outil', 'Retire des nœuds ?', 'Réduit la précision ?', 'Idéal pour'], rows: [
         ['Optimiseur SVG', 'Indirectement, via le nettoyage', 'Oui, en sécurité', 'Nettoyage quotidien qui garde le visuel identique'],
         ['Compresseur SVG', 'Agressivement, avec perte de précision', 'Oui, fortement', 'Le fichier le plus petit possible pour le web'],
-        ['Minifieur SVG', 'Non', 'En option', 'Retrait sans perte des espaces et commentaires'],
+        ['Minificateur SVG', 'Non', 'En option', 'Retrait sans perte des espaces et commentaires'],
         ['Retracer l’image source', 'Oui, à la source', 'Sans objet', 'Tracés trop détaillés dès le départ'],
       ] } },
       { h: 'Vérifiez que vous n’avez rien cassé', p: [

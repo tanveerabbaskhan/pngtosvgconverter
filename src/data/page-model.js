@@ -106,13 +106,13 @@ function homePage(loc){
   let T;try{T=loc==='en'?EN:require('./i18n/'+loc)}catch(e){console.warn('MISSING LOCALE FILE',loc);return}
   const r=loc==='en'?'':'../';
   const hero=heroMark({kw:T.h1.kw,tail:T.h1.tail,lead:T.lead,sub:false});
-  const body='<!--@@HOME@@-->';PEND.home=mainContent.parts(T,'');
+  const body='<!--@@HOME@@-->';PEND.home=mainContent.parts(T,'',loc);
   const gd=guideData(loc)||{};const lp=loc==='en'?'':'/'+loc;
   PEND.home.guides=(loc==='en'?GUIDE_ORDER:Object.keys(GUIDE_PATHS)).filter(k=>gd[k]).map(k=>({href:lp+'/'+GUIDE_PATHS[k]+'/',title:gd[k].title,desc:gd[k].desc}));
   PEND.home.guidesHref=lp+'/guides/';
   const dir=dirModule.html(null,r,T,loc==='en',loc);
   const o={locale:loc,T,path:'/',r,base:r,kind:'home',title:T.meta.title,desc:T.meta.desc,ogAlt:T.meta.alt,alt:true,hue:main.hue,homeHref:'./',uploadBtn:T.nav.upload,
-    app:{name:T.h1.kw,desc:T.meta.desc},faq:mainContent.faqPlain(T),faqName:T.faq.title,itemList:dirModule.itemList(),directory:true,
+    app:{name:T.h1.kw,desc:T.meta.desc},faq:mainContent.faqPlain(T,loc),faqName:T.faq.title,itemList:dirModule.itemList(),directory:true,
     main:`${hero}\n${rasterTool(main,T)}\n${body}\n${dir}`,
     afterFooter:`<input type="file" id="file" accept="image/*" hidden>`,scripts:toolScripts(r,main,T)};
   page(loc==='en'?'index.html':`${loc}/index.html`,o);
@@ -173,7 +173,7 @@ const staticLocales=['en',...LOCALES.map(l=>l.code).filter(c=>c!=='en'&&fs.exist
 function staticPage(def,loc='en'){
   const r=loc==='en'?'../':'../../',url=urlOf('/'+def.slug+'/',loc);
   const T=loc==='en'?EN:require('./i18n/'+loc);
-  const o={locale:loc,T,path:'/'+def.slug+'/',r,base:r,kind:'static',alt:staticLocales.length>1,avail:staticLocales,title:def.title,desc:def.desc,pageType:def.type,about:def.about,hue:258,homeHref:loc==='en'?'../':'../',
+  const o={locale:loc,T,ogAlt:T.meta.alt,path:'/'+def.slug+'/',r,base:r,kind:'static',alt:staticLocales.length>1,avail:staticLocales,title:def.title,desc:def.desc,pageType:def.type,about:def.about,hue:258,homeHref:loc==='en'?'../':'../',
     crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name:def.crumb||def.h1,url}],scripts:`<script src="${r}${assetUrl('site.js')}" defer></script>`};
   o.def=def;o.crumbBase=loc==='en'?r:'../';
   page(loc==='en'?`${def.slug}/index.html`:`${loc}/${def.slug}/index.html`,o);
@@ -217,8 +217,8 @@ function guideData(loc){try{const d=require('./guides/'+loc);if(loc!=='en')retur
     if(tbl&&!tbl.rows.some(r=>r[0]===p.extraSymptomRows[0][0]))tbl.rows=tbl.rows.concat(p.extraSymptomRows)}
   g[k]=merged}return g}catch(e){return null}}
 const guideLocales=key=>LOCALES.map(l=>l.code).filter(c=>{const d=guideData(c);return d&&d[key]});
-const BYLINE={en:['By','Published','Updated'],hi:['लेखक','प्रकाशित','अद्यतन'],es:['Por','Publicado','Actualizado'],ru:['Автор','Опубликовано','Обновлено'],fr:['Par','Publié le','Mis à jour le'],de:['Von','Veröffentlicht','Aktualisiert'],it:['Di','Pubblicato','Aggiornato'],pt:['Por','Publicado','Atualizado'],ja:['著者','公開日','更新日'],ko:['작성','게시','업데이트'],ms:['Oleh','Diterbitkan','Dikemas kini'],pl:['Autor','Opublikowano','Zaktualizowano'],id:['Oleh','Diterbitkan','Diperbarui'],ar:['بقلم','نُشر في','حُدّث في'],bg:['От','Публикувано','Обновено'],tr:['Yazar','Yayınlandı','Güncellendi'],sv:['Av','Publicerad','Uppdaterad']};
-const AUTHOR_ROLE={en:'SEO specialist · builder of pngtosvgconverter.com',hi:'SEO विशेषज्ञ · pngtosvgconverter.com के निर्माता',es:'Especialista SEO · creador de pngtosvgconverter.com',ru:'SEO-специалист · создатель pngtosvgconverter.com',fr:'Spécialiste SEO · créateur de pngtosvgconverter.com',de:'SEO-Spezialist · Ersteller von pngtosvgconverter.com',it:'Specialista SEO · creatore di pngtosvgconverter.com',pt:'Especialista em SEO · criador do pngtosvgconverter.com',ja:'SEOスペシャリスト · pngtosvgconverter.com の開発者',ko:'SEO 전문가 · pngtosvgconverter.com 제작자',ms:'Pakar SEO · pembina pngtosvgconverter.com',pl:'Specjalista SEO · twórca pngtosvgconverter.com',id:'Spesialis SEO · pembuat pngtosvgconverter.com',ar:'أخصائي SEO · منشئ pngtosvgconverter.com',bg:'SEO специалист · създател на pngtosvgconverter.com',tr:'SEO uzmanı · pngtosvgconverter.com kurucusu',sv:'SEO-specialist · skapare av pngtosvgconverter.com'};
+const BYLINE={en:['By','Published','Updated'],hi:['लेखक','प्रकाशित','अद्यतन'],es:['Por','Publicado','Actualizado'],ru:['Автор','Опубликовано','Обновлено'],fr:['Par','Publié le','Mis à jour le'],de:['Von','Veröffentlicht am','Aktualisiert am'],it:['Di','Pubblicato','Aggiornato'],pt:['Por','Publicado','Atualizado'],ja:['著者','公開日','更新日'],ko:['작성','게시','업데이트'],ms:['Oleh','Diterbitkan','Dikemas kini'],pl:['Autor','Opublikowano','Zaktualizowano'],id:['Oleh','Diterbitkan','Diperbarui'],ar:['بقلم','نُشر في','حُدّث في'],bg:['От','Публикувано','Обновено'],tr:['Yazar','Yayınlandı','Güncellendi'],sv:['Av','Publicerad','Uppdaterad']};
+const AUTHOR_ROLE={en:'SEO specialist · builder of pngtosvgconverter.com',hi:'SEO विशेषज्ञ · pngtosvgconverter.com के निर्माता',es:'Especialista SEO · creador de pngtosvgconverter.com',ru:'SEO-специалист · создатель pngtosvgconverter.com',fr:'Spécialiste SEO · créateur de pngtosvgconverter.com',de:'SEO-Spezialist · Entwickler von pngtosvgconverter.com',it:'Specialista SEO · creatore di pngtosvgconverter.com',pt:'Especialista em SEO · criador do pngtosvgconverter.com',ja:'SEOスペシャリスト · pngtosvgconverter.comの開発者',ko:'SEO 전문가 · pngtosvgconverter.com 제작자',ms:'Pakar SEO · pembina pngtosvgconverter.com',pl:'Specjalista SEO · twórca pngtosvgconverter.com',id:'Spesialis SEO · pembuat pngtosvgconverter.com',ar:'أخصائي SEO · منشئ pngtosvgconverter.com',bg:'SEO специалист · създател на pngtosvgconverter.com',tr:'SEO uzmanı · pngtosvgconverter.com kurucusu',sv:'SEO-specialist · skapare av pngtosvgconverter.com'};
 function guideByline(key,loc){
   const [by,pub,upd]=BYLINE[loc]||BYLINE.en;
   const fmt=d=>new Date(d+'T00:00:00Z').toLocaleDateString(loc==='en'?'en-GB':loc,{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
@@ -244,7 +244,7 @@ function guideBody(g,loc,key){
   if(g.sections.length>=3){
     h+='<nav class="guide-toc" aria-label="'+esc(T.nav.toc||'On this page')+'"><p>'+esc(T.nav.toc||'On this page')+'</p><ol>'+
       g.sections.map((sec,i)=>'<li><a href="#'+ids[i]+'">'+esc(sec.h)+'</a></li>').join('')+
-      '<li><a href="#faq">FAQ</a></li></ol></nav>';
+      '<li><a href="#faq">'+esc(T.nav.faq||'FAQ')+'</a></li></ol></nav>';
   }
   g.sections.forEach((sec,i)=>{
     h+='<h2 id="'+ids[i]+'">'+esc(sec.h)+'</h2>';
@@ -259,7 +259,7 @@ function guideBody(g,loc,key){
   });
   if(g.checklist)h+='<section class="guide-checklist"><h2>Final checklist</h2><ul>'+g.checklist.map(x=>'<li><label><input type="checkbox"> <span>'+esc(x)+'</span></label></li>').join('')+'</ul></section>';
   h+='<div class="guide-cta"><p>'+esc(g.cta.label)+'</p><a class="btn primary lg" href="'+pre+g.cta.path+'">'+esc(g.cta.label)+'</a></div>';
-  h+='<h2 id="faq">FAQ</h2><div class="guide-faq">'+g.faq.map(([q,a])=>'<details class="sx-q"><summary><h3>'+esc(q)+'</h3></summary><div class="sx-a"><p>'+esc(a)+'</p></div></details>').join('')+'</div>';
+  h+='<h2 id="faq">'+esc(T.nav.faq||'FAQ')+'</h2><div class="guide-faq">'+g.faq.map(([q,a])=>'<details class="sx-q"><summary><h3>'+esc(q)+'</h3></summary><div class="sx-a"><p>'+esc(a)+'</p></div></details>').join('')+'</div>';
   if(g.sources)h+='<section class="guide-sources"><h2>Sources</h2><ul>'+g.sources.map(([label,url])=>'<li><a href="'+esc(url)+'" rel="noopener" target="_blank">'+esc(label)+'</a></li>').join('')+'</ul><p>Checked 30 December 2026.</p></section>';
   const relTitle=loc==='en'?'Keep reading':(T.nav.guides||'Guides');
   h+='<h2>'+esc(relTitle)+'</h2><ul class="guide-related">'+g.related.map(([label,path])=>'<li><a href="'+pre+path+'">'+esc(label)+'<span aria-hidden="true">→</span></a></li>').join('')+'</ul>';
@@ -271,7 +271,7 @@ function guidePage(key,loc){
   const g=data[key],path='/'+GUIDE_PATHS[key]+'/',url=urlOf(path,loc);
   const T=loc==='en'?EN:require('./i18n/'+loc);
   const r=loc==='en'?'../../':'../../../';
-  const o={locale:loc,T,path,r,base:r,kind:'static',alt:true,avail:guideLocales(key),
+  const o={locale:loc,T,ogAlt:T.meta.alt,path,r,base:r,kind:'static',alt:true,avail:guideLocales(key),
     title:g.title,desc:g.desc,pageType:'Article',hue:GUIDE_HUES[key],datePublished:GUIDE_PUBLISHED[key],
     homeHref:loc==='en'?'../../':'/'+loc+'/',uploadBtn:T.nav.upload,
     crumbs:[{name:S.NAME,url:urlOf('/',loc)},{name:g.crumb,url}],
@@ -304,7 +304,7 @@ function guideCard(k,loc,data,chip,featured){
   const published=GUIDE_PUBLISHED[k]||'2026-11-25';
   const date=new Date(published+'T00:00:00Z').toLocaleDateString(loc==='en'?'en-GB':loc,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
   const mins=Math.max(1,Math.round(guideWordCount(g)/200));
-  const read=loc==='en'?mins+' min read':mins+' min';
+  const READ_UNIT={ru:'мин',ja:'分',ko:'분',fr:'min',de:'Min.'};const read=loc==='en'?mins+' min read':mins+' '+(READ_UNIT[loc]||'min');
   return `<li class="gcard${featured?' gcard-featured':''}"><span class="gchip">${esc(chip)}</span>`+
     `<h3><a href="${lp}${GUIDE_PATHS[k]}/">${esc(g.title)}</a></h3><p>${esc(g.desc)}</p>`+
     `<p class="gmeta">${esc(by)} Tanveer Abbas · <time datetime="${published}">${esc(date)}</time> · ${read}</p></li>`;
@@ -352,12 +352,17 @@ const urlset=(items)=>`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="ht
 const STATICS=['about-us','contact-us','terms','privacy','sitemap','guides'];
 const sx=s=>staticLocales.length>1?staticLocales.map(c=>'    <xhtml:link rel="alternate" hreflang="'+c+'" href="'+urlOf('/'+s+'/',c)+'"/>').join('\n')+'\n    <xhtml:link rel="alternate" hreflang="x-default" href="'+urlOf('/'+s+'/','en')+'"/>':'';
 const xhtmlFor=(p,locs)=>locs.map(c=>`    <xhtml:link rel="alternate" hreflang="${c}" href="${urlOf(p,c)}"/>`).join('\n')+`\n    <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(p,'en')}"/>`;
-const guideItems=Object.entries(GUIDE_PATHS).flatMap(([k,gp])=>guideLocales(k).map(c=>ent(urlOf('/'+gp+'/',c),xhtmlFor('/'+gp+'/',guideLocales(k)),'0.7',GUIDE_PUBLISHED[k]||'2026-12-21')));
-const pagesItems=[...LOCALES.map(l=>ent(urlOf('/',l.code),xhtml('/'),l.code==='en'?'1.0':'0.9')),...guideItems,...STATICS.map(s=>ent(urlOf('/'+s+'/'),sx(s),'0.5')),...staticLocales.filter(c=>c!=='en').flatMap(c=>STATICS.map(s=>ent(urlOf('/'+s+'/',c),sx(s),'0.4')))];
+// Last real content/design change across the site (logo, author cards, guide
+// rewrites, related-tools directory, contextual links: 2026-12-29/30).
+// Bump this manually when content changes; never use the build date, or
+// every deploy would claim every page changed.
+const SITE_UPDATED='2026-12-30';
+const guideItems=Object.entries(GUIDE_PATHS).flatMap(([k,gp])=>guideLocales(k).map(c=>ent(urlOf('/'+gp+'/',c),xhtmlFor('/'+gp+'/',guideLocales(k)),'0.7',SITE_UPDATED)));
+const pagesItems=[...LOCALES.map(l=>ent(urlOf('/',l.code),xhtml('/'),l.code==='en'?'1.0':'0.9',SITE_UPDATED)),...guideItems,...STATICS.map(s=>ent(urlOf('/'+s+'/'),sx(s),'0.5',SITE_UPDATED)),...staticLocales.filter(c=>c!=='en').flatMap(c=>STATICS.map(s=>ent(urlOf('/'+s+'/',c),sx(s),'0.4',SITE_UPDATED)))];
 write('sitemap-pages.xml',urlset(pagesItems));
 const tx=slug=>{const ls=toolTranslations.locales(slug);return ls.map(c=>'    <xhtml:link rel="alternate" hreflang="'+c+'" href="'+urlOf('/'+slug+'/',c)+'"/>').join('\n')+'\n    <xhtml:link rel="alternate" hreflang="x-default" href="'+urlOf('/'+slug+'/','en')+'"/>'};
-write('sitemap-tools.xml',urlset(all.flatMap(p=>toolTranslations.locales(p.slug).map(loc=>ent(urlOf('/'+p.slug+'/',loc),tx(p.slug),'0.8')))));
-const idx=`<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${DOMAIN}/sitemap-pages.xml</loc></sitemap>\n  <sitemap><loc>${DOMAIN}/sitemap-tools.xml</loc></sitemap>\n</sitemapindex>\n`;
+write('sitemap-tools.xml',urlset(all.flatMap(p=>toolTranslations.locales(p.slug).map(loc=>ent(urlOf('/'+p.slug+'/',loc),tx(p.slug),'0.8',SITE_UPDATED)))));
+const idx=`<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${DOMAIN}/sitemap-pages.xml</loc><lastmod>${SITE_UPDATED}</lastmod></sitemap>\n  <sitemap><loc>${DOMAIN}/sitemap-tools.xml</loc><lastmod>${SITE_UPDATED}</lastmod></sitemap>\n</sitemapindex>\n`;
 write('sitemap-index.xml',idx);
 write('sitemap.xml',idx);   // legacy URL kept valid
 write('robots.txt',`User-agent: *\nAllow: /\nDisallow: /404.html\n\nUser-agent: Mediapartners-Google\nAllow: /\n\nSitemap: ${DOMAIN}/sitemap-index.xml\n`);

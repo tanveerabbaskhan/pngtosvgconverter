@@ -1,9 +1,11 @@
 // Homepage content sections, rendered from a locale dictionary T (see i18n/en.js).
 const NAMES={'photo-to-vector-converter':'Photo to Vector Converter','jpg-to-svg-converter':'JPG to SVG Converter','webp-to-svg-converter':'WebP to SVG Converter','transparent-image-to-svg-converter':'Transparent Image to SVG Converter'};
+const toolNames=require('./i18n/tool-names');
+const namesFor=loc=>{const n=loc&&loc!=='en'?toolNames.names(loc):null;return n?Object.assign({},NAMES,n):NAMES};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const rich=(s,base)=>esc(s).replace(/\[\[([a-z0-9-]+)\]\]/g,(m,slug)=>`<a href="${base}${slug}/">${NAMES[slug]||slug}</a>`);
-const plain=s=>String(s).replace(/\[\[([a-z0-9-]+)\]\]/g,(m,slug)=>NAMES[slug]||slug);
+const rich=(s,base,loc)=>{const N=namesFor(loc);return esc(s).replace(/\[\[([a-z0-9-]+)\]\]/g,(m,slug)=>`<a href="${base}${slug}/">${N[slug]||slug}</a>`)};
+const plain=(s,loc)=>{const N=namesFor(loc);return String(s).replace(/\[\[([a-z0-9-]+)\]\]/g,(m,slug)=>N[slug]||slug)};
 const fill=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
 
 /* stage illustrations (language-neutral) */
@@ -27,10 +29,10 @@ const CHART=[5,5,5,4,4,4,3,2];
 const FEAT_ICONS=[ic('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),ic('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>'),ic('<path d="M4 20C8 4 16 20 20 4"/>'),ic('<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>'),ic('<circle cx="8" cy="9" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="12" cy="15" r="4"/>'),ic('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>'),ic('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18M12 3v18"/>'),ic('<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5M11 8v6M8 11h6"/>'),ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),ic('<path d="m5 12 5 5L20 7"/>')];
 
 function faqCount(T){return T.faq.groups.reduce((a,g)=>a+g[1].length,0)}
-function faqPlain(T){return T.faq.groups.flatMap(g=>g[1]).map(([q,a])=>({q,a:plain(a)}))}
+function faqPlain(T,loc){return T.faq.groups.flatMap(g=>g[1]).map(([q,a])=>({q,a:plain(a,loc)}))}
 function stepsPlain(T){return T.proc.steps.map(([h,d])=>({name:h,text:d}))}
 
-function parts(T,base){
+function parts(T,base,loc){
   const n=faqCount(T);
   const chartRows=T.chart.bars.map((l,i)=>{const v=CHART[i],y=14+i*34,w=v/5*300;return `<g><text x="0" y="${y+15}" font-family="system-ui,sans-serif" font-size="13" font-weight="600" style="fill:var(--text)">${esc(l)}</text><rect x="150" y="${y}" width="300" height="20" rx="10" style="fill:var(--track)"/><rect x="150" y="${y}" width="${w}" height="20" rx="10" style="fill:url(#cg)"/><text x="${150+w+10}" y="${y+15}" font-family="system-ui,sans-serif" font-size="12" font-weight="800" style="fill:var(--accent)">${v}/5</text></g>`}).join('');
   const chart=`<svg viewBox="0 0 520 ${14+CHART.length*34}" role="img" aria-labelledby="chart-t chart-d" class="sx-chart"><title id="chart-t">${esc(T.chart.barsAlt)}</title><desc id="chart-d">${T.chart.bars.map((l,i)=>`${esc(l)} ${CHART[i]}/5`).join('; ')}.</desc><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-2)"/></linearGradient></defs>${chartRows}</svg>`;
@@ -41,6 +43,6 @@ function parts(T,base){
   const t1rows=T.chart.t1.rows.map((r,i)=>{const nm=NUM[i].map(c=>fill(c,W));return `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td>${nm.map((c,j)=>`<td${j===4?' class="rt"':''}>${esc(c)}</td>`).join('')}</tr>`}).join('');
 
   const rows=T.chart.t1.rows.map((r,i)=>({head:r[0],second:r[1],cells:NUM[i].map(c=>fill(c,W))}));
-  return {n,chart,privacy,mocks,stageArt:STAGE_ART,featIcons:FEAT_ICONS,rows,faq:T.faq.groups.map(([g,qs])=>[g,qs.map(([q,a])=>[q,rich(a,base)])]),faqDef:fill(T.faq.def,{n})};
+  return {n,chart,privacy,mocks,stageArt:STAGE_ART,featIcons:FEAT_ICONS,rows,faq:T.faq.groups.map(([g,qs])=>[g,qs.map(([q,a])=>[q,rich(a,base,loc)])]),faqDef:fill(T.faq.def,{n})};
 }
 module.exports={parts,faqPlain,stepsPlain,faqCount,fill,plain};

@@ -7,32 +7,34 @@ const N='pngtosvgconverter.com';
 
 const about={slug:'about-us',type:'AboutPage',about:true,
  title:'À propos | '+N,
- desc:'Découvrez qui gère pngtosvgconverter.com, pourquoi il existe, comment fonctionne le convertisseur PNG en SVG gratuit dans votre navigateur et ses principes.',
+ desc:'Qui gère pngtosvgconverter.com, pourquoi le site existe, comment le convertisseur PNG en SVG fonctionne dans votre navigateur, et les principes du projet.',
  h1:'À propos de '+N,
- lead:'Une boîte à outils gratuite et privée pour transformer des images en SVG net et redimensionnable, conçue pour fonctionner entièrement dans votre navigateur.',
+ lead:'Une boîte à outils gratuite, respectueuse de la vie privée, pour transformer des images en fichiers SVG nets et redimensionnables, conçue pour fonctionner entièrement dans votre navigateur.',
  crumb:'À propos',
  body:`<h2>Qui gère ce site</h2>
-<p>${N} est un projet indépendant d’outils web maintenu par Tanveer Abbas. Nous créons de petits utilitaires graphiques ciblés pour les designers, développeurs, créateurs et toute personne qui a besoin de la version vectorielle d’une image sans installer de logiciel.</p>
+<p><img src="/images/tanveer-abbas.webp" alt="Tanveer Abbas, créateur de pngtosvgconverter.com" width="160" height="160" loading="lazy" style="border-radius:12px;float:left;margin:0 16px 8px 0"></p>
+<p>pngtosvgconverter.com est créé et maintenu par <strong>Tanveer Abbas</strong>, spécialiste SEO avec plus de 4 ans d’expérience, qui conçoit des outils SVG gratuits fonctionnant dans le navigateur. Le site est un projet indépendant d’outils web qui propose de petits outils graphiques spécialisés pour les designers, développeurs, créateurs et toute personne qui a besoin de la version vectorielle d’une image sans installer de logiciel ni créer de compte.</p>
+<p>Retrouvez Tanveer sur <a href="https://www.linkedin.com/in/tanveer-abbas-khan/" rel="noopener" target="_blank">LinkedIn</a>.</p>
 <h2>Pourquoi il existe</h2>
-<p>Transformer une image de pixels en vecteur oblige souvent à payer un logiciel de bureau ou à envoyer un travail privé sur le serveur d’un inconnu. Nous voulions mieux : un convertisseur gratuit, rapide, qui affiche le résultat pendant que vous réglez les paramètres et ne reçoit jamais vos fichiers.</p>
+<p>Transformer une image de pixels en vecteur oblige souvent à payer un logiciel de bureau ou à envoyer vos fichiers confidentiels sur le serveur d’un tiers. Nous voulions mieux : un convertisseur gratuit, rapide, qui affiche le résultat pendant que vous réglez les paramètres et ne reçoit jamais vos fichiers.</p>
 <h2>Ce que vous pouvez faire ici</h2>
 <ul>
-<li><strong>Image vers SVG :</strong> convertissez PNG, JPG, WebP, GIF, BMP, AVIF et plus en vecteurs redimensionnables, avec des préréglages pour logos, icônes, dessins au trait, signatures, scans, clipart et pixel art.</li>
-<li><strong>SVG vers image :</strong> exportez un SVG en PNG, JPG, WebP, PDF ou ICO multi-tailles.</li>
+<li><strong>Image en SVG :</strong> convertissez PNG, JPG, WebP, GIF, BMP, AVIF, etc., en vecteurs redimensionnables, avec des préréglages pour logos, icônes, dessins au trait, signatures, numérisations, images clipart et pixel art.</li>
+<li><strong>SVG en image :</strong> exportez un SVG en PNG, JPG, WebP, PDF ou ICO multi-tailles.</li>
 <li><strong>Outils SVG :</strong> compressez, optimisez, redimensionnez, recadrez, recolorez, validez, mettez en forme, minifiez et inspectez du code SVG.</li>
 </ul>
 <p>Chaque outil a sa propre page, listée dans le <a href="../sitemap/">plan du site</a> et sur la <a href="../#all">page d’accueil</a>.</p>
 <h2>Comment fonctionne la technologie</h2>
-<p>Le convertisseur PNG en SVG repose sur des techniques documentées, pas sur une boîte noire. Les couleurs sont réduites par une palette à coupe médiane affinée par k-means. Chaque couleur devient un calque empilé dont le contour est trouvé par « marching squares » avec une précision inférieure au pixel, puis ajusté par des courbes de Bézier cubiques. Tout se passe dans votre navigateur.</p>
+<p>Le convertisseur PNG en SVG repose sur des techniques documentées, pas sur une boîte noire. Les couleurs sont réduites par une palette à coupe médiane affinée par k-means. Chaque couleur devient un calque empilé dont le contour est trouvé par « marching squares » avec une précision sous-pixel, puis ajusté par des courbes de Bézier cubiques. Tout se passe dans votre navigateur.</p>
 <h2>Nos principes</h2>
 <ul>
 <li><strong>La confidentialité d’abord.</strong> La conversion se fait sur votre appareil. Vos images et fichiers SVG ne sont jamais envoyés. Consultez notre <a href="../privacy/">politique de confidentialité</a>.</li>
-<li><strong>Des résultats honnêtes.</strong> Les vecteurs conviennent surtout aux logos, icônes, illustrations et dessins au trait. Nous le disons clairement : les photos deviennent un art stylisé et postérisé, et nous affichons la taille du fichier pour que vous jugiez par vous-même.</li>
+<li><strong>Transparence sur les résultats.</strong> Les vecteurs conviennent surtout aux logos, icônes, illustrations et dessins au trait. Nous le disons clairement : les photos deviennent un art stylisé et postérisé, et nous affichons la taille du fichier pour que vous jugiez par vous-même.</li>
 <li><strong>Gratuit et simple.</strong> Pas de compte, pas de filigrane, pas de limite quotidienne.</li>
 <li><strong>Accessible et rapide.</strong> Les pages sont légères, fonctionnent sur mobile et au clavier, et utilisent des formats de fichier standards et ouverts.</li>
 </ul>
 <h2>Qualité et mises à jour</h2>
-<p>Nous testons le convertisseur sur une bibliothèque d’exemples intégrés (logos, icônes, illustrations, pages scannées, signatures, pixel art) et améliorons sans cesse le moteur de tracé et les explications de chaque page. Si quelque chose ne va pas avec votre fichier, dites-le-nous.</p>
+<p>Nous testons le convertisseur sur une bibliothèque d’exemples intégrés (logos, icônes, illustrations, pages numérisées, signatures, pixel art) et améliorons sans cesse le moteur de tracé et les explications de chaque page. Si quelque chose ne va pas avec votre fichier, dites-le-nous.</p>
 <h2>Comment les outils sont conçus et testés</h2>
 <p>Chaque outil est du JavaScript écrit à la main qui s’exécute dans votre navigateur : vos fichiers sont donc traités sur votre propre appareil et ne sont jamais téléversés. Avant de publier un changement, nous le testons sur une bibliothèque d’exemples intégrés couvrant logos, icônes, illustrations, signatures, numérisations et pixel art.</p>
 <p>Nos contrôles portent notamment sur le nombre de nœuds et la taille du fichier, la fermeture des tracés pour les machines de découpe et le rendu du résultat dans les navigateurs actuels. Lorsque le moteur de conversion change, nous mettons à jour les guides et les conseils sur les réglages dans les pages des outils. Si vous trouvez un bug ou un fichier qui se convertit mal, signalez-le-nous via la <a href="../contact-us/">page de contact</a>.</p>
@@ -70,7 +72,7 @@ const terms={slug:'terms',type:'WebPage',
 <h2>2. Vos fichiers et contenus</h2>
 <p>Vous conservez tous les droits sur les fichiers que vous traitez. Les fichiers ouverts dans les outils sont traités localement sur votre appareil et ne sont pas envoyés à nos serveurs. Vous devez vous assurer d’avoir le droit d’utiliser et de convertir les fichiers choisis, y compris les droits d’auteur et de marque qui pourraient s’y appliquer.</p>
 <h2>3. Usage acceptable</h2>
-<p>Vous vous engagez à ne pas utiliser le Service pour porter atteinte aux droits d’autrui, enfreindre la loi, perturber ou surcharger le Service, tester ou contourner sa sécurité, ni l’extraire à un rythme nuisible aux autres utilisateurs.</p>
+<p>Vous vous engagez à ne pas utiliser le Service pour porter atteinte aux droits d’autrui, enfreindre la loi, perturber ou surcharger le Service, tester ou contourner sa sécurité, ni en extraire les données à un rythme nuisible aux autres utilisateurs.</p>
 <h2>4. Résultats et exactitude</h2>
 <p>Convertir une image matricielle en vecteur est une approximation. Les résultats dépendent de votre image source et des réglages choisis et peuvent différer de l’original. Vérifiez le résultat avant de vous y fier, notamment pour l’impression, la production ou un usage juridique.</p>
 <h2>5. Propriété intellectuelle</h2>
